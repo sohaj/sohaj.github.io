@@ -30,8 +30,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap">
-  <link rel="stylesheet" href="../css/site.css?v=5b6bfbea">
-  <script defer src="../js/site.js?v=5b6bfbea"></script>
+  <link rel="stylesheet" href="../css/site.css?v=1d110c5f">
+  <script defer src="../js/site.js?v=1d110c5f"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -86,18 +86,20 @@
             <li><a href="#role">My role</a></li>
             <li><a href="#journey">What I did</a></li>
             <li><a href="#outcomes">Impact</a></li>
+            <li><a href="#lessons">What I learned</a></li>
           </ol>
         </nav>
         <div class="cs-content">
           <section id="tldr">
             <div class="tldr">
               <span class="eyebrow">TL;DR</span>
-              <p>I’ve led design at Help-Full since 2017, from the brand and website to the platform our pilots ran on, where 1,200 people traded 7,600+ hours of help. I then designed the mobile app from the ground up, and in 2024 it won Red Dot, SF Design Week’s Best UX in Health and six Indigo Design Awards. In 2026, Help-Full won a $500K NIH grant to build that app for family caregivers of people living with dementia. I still lead its design.</p>
+              <p>I’ve led design at Help-Full since 2017, from the brand and website to the platform our three pilots ran on, with two healthcare providers and an independent living community, where 1,200 people traded 7,600+ hours of help. I then designed the mobile app from the ground up, and in 2024 it won Red Dot, SF Design Week’s Best UX in Health and six Indigo Design Awards. In 2026, Help-Full won a $500K NIH grant to build that app for family caregivers of people living with dementia. I still lead its design.</p>
             </div>
           </section>
 
           <section id="context">
             <h2>The help that falls through the cracks</h2>
+            <p>Loneliness carries health risks often compared to smoking 15 cigarettes a day. Nine in ten older adults want to age at home, which costs far less than moving into care, but affordable help and social connection get harder to find with age.</p>
             <p>Older adults need help that the healthcare system doesn’t cover well: rides, errands, check-ins, or finding a local resource they can trust. Neighbors want to help, but there wasn’t a safe and simple way to connect them, especially for people with low digital literacy or limited English.</p>
             <p>Help-Full’s answer is a community where older adults both ask for and give help, balanced by Time Tokens: giving help earns credit toward receiving it. It’s a beautiful idea, and a hard one to design, because the people it serves have every level of comfort with technology.</p>
           </section>
@@ -105,6 +107,9 @@
           <section id="role">
             <h2>Designing the whole system</h2>
             <p>I joined as Head of Design in 2017 and have been responsible for everything people see and touch: the brand, the logo, the website, the design system, participant materials and the product itself. That meant the trust people felt in a printed flyer had to carry through to the last screen.</p>
+            <figure class="figure">
+              <div class="figure-media"><img src="../assets/img/help-full-app-overview.jpg" alt="A spread of Help-Full app screens: onboarding, requests for help, member profiles, messages and a completed visit." loading="lazy"></div>
+            </figure>
           </section>
 
           <section id="journey">
@@ -113,6 +118,11 @@
             <p>In 2018, Help-Full took over a community platform built by a healthcare provider. It still had that provider’s look and wasn’t built around how community help actually works. I redesigned it, from the brand through the interface, and kept refining it as the pilots ran on it, alongside the website and materials I created.</p>
             <h3>Designing the app from the ground up</h3>
             <p>Research and usability testing during the pandemic showed us what the next version needed. I designed the mobile app from scratch: the design system, information architecture, user journeys, interactions and visual interface. The hardest part was making asking for help, and offering it, feel simple and even enjoyable, while building the trust and reciprocity the whole model depends on.</p>
+            <p>The flow I landed on is simple. Members pass a background check, then post a request to give or get help, and Help-Full suggests good matches. They meet in person or online, and afterward the person who got help sends Time Tokens to the person who gave it. Tokens can pay for help later, be gifted to family and friends, or be redeemed for a thank-you gift.</p>
+            <figure class="figure">
+              <div class="figure-media"><img src="../assets/img/help-full-app-flow.jpg" alt="Five Help-Full screens annotated: recommended matches, in-app conversations, creating a request with AI, member info, and collecting Time Tokens." loading="lazy"></div>
+              <figcaption>Matches, conversations, requests written with AI, member profiles and Time Tokens.</figcaption>
+            </figure>
             <ol class="decisions">
               <li>
                 <h3>Design for the lowest literacy first</h3>
@@ -134,6 +144,20 @@
                 </video>
               </div>
             </figure>
+            <h3>Voice, a surprise from research</h3>
+            <p>When I interviewed older adults, about half of them already had an Alexa or another voice assistant at home, and most of the rest were curious. One woman told me something I still think about.</p>
+            <blockquote class="quote quote--inline">
+              <p>“When I fell in my room, I was able to call my daughter from the Amazon Echo on the other side of the room. If I couldn’t speak to it, I’m not sure what would have happened to me.”</p>
+              <footer><span><strong>Samantha</strong>90 years old</span></footer>
+            </blockquote>
+            <p>Voice is hands-free and doesn’t ask people to read small text or tap tiny targets. The catch was that nobody knew what their device could actually do. So we designed a voice experience for asking for help, and a printed reference guide that shows the exact phrases to say, like “Hey Google, send a caregiver to do laundry at 2pm tomorrow.”</p>
+            <figure class="figure">
+              <div class="figure-media"><img src="../assets/img/help-full-voice-storyboard.jpg" alt="Storyboard: an older woman who can no longer garden opens her reference guide, books a helper through Google Home, gardens with her helper, then teaches her helper Spanish in return." loading="lazy"></div>
+              <figcaption>One story we designed for: getting help by voice, then giving help back.</figcaption>
+            </figure>
+            <figure class="figure">
+              <div class="figure-media"><img src="../assets/img/help-full-voice-guide.jpg" alt="An open reference guide page titled Caregiver, listing voice commands for Google Home." loading="lazy"></div>
+            </figure>
           </section>
 
           <section id="outcomes">
@@ -144,6 +168,28 @@
               <div class="metric"><strong>$500K</strong><span>NIH grant in 2026 to build the app I designed</span></div>
             </div>
             <p>The pilots proved the model works, and the first proof of concept brought in Help-Full’s first revenue. The app design then won international awards in 2024, and in 2026 the National Institute on Aging funded building it for family caregivers of people living with dementia. I’m still leading its design as we test it with them. Read the earlier case study on <a href="https://medium.com/@sohajsinghbrar/help-full-a35665aa4b2d" target="_blank" rel="noopener">Medium</a>.</p>
+          </section>
+
+          <section id="lessons">
+            <h2>What I learned</h2>
+            <ol class="decisions">
+              <li>
+                <h3>Question the myth about older adults and tech</h3>
+                <p>A lot of people assume older adults don’t want to use technology. Our research kept showing the opposite.</p>
+              </li>
+              <li>
+                <h3>Accessibility goes beyond the screen</h3>
+                <p>Sound frequency and volume, color contrast, font size, and even whether something comes as a card, a magazine or a sticker all changed whether people could use it.</p>
+              </li>
+              <li>
+                <h3>Simple is hardest without a screen</h3>
+                <p>With voice, there’s no button to fall back on. Every prompt and every error has to be clear the first time.</p>
+              </li>
+              <li>
+                <h3>Voice works best with something to look at</h3>
+                <p>The biggest opportunity I see is pairing voice with visual feedback, in the app or on paper.</p>
+              </li>
+            </ol>
           </section>
         </div>
       </div>

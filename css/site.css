@@ -707,6 +707,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.02em; line-heig
 .quote footer img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; filter: grayscale(1); }
 .quote footer strong { color: var(--ink); font-weight: 600; display: block; }
 @media (max-width: 700px) { .quotes { grid-template-columns: 1fr; } }
+.quote--inline { margin: 24px 0 28px; }
 
 .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 96px); }
 @media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } }
