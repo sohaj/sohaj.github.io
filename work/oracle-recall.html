@@ -65,7 +65,7 @@
           </div>
           <dl class="cs-facts">
             <div><dt>Role</dt><dd>Senior UX Designer, design lead</dd></div>
-            <div><dt>Team</dt><dd>Oracle Supply Chain</dd></div>
+            <div><dt>Team</dt><dd>Oracle Supply Chain, 1 to 10 designers</dd></div>
             <div><dt>Timeline</dt><dd>2018 to 2020</dd></div>
             <div><dt>Users</dt><dd>Hospital supply chain teams</dd></div>
           </dl>
@@ -84,31 +84,53 @@
             <li><a href="#tldr">TL;DR</a></li>
             <li><a href="#context">A race against the clock</a></li>
             <li><a href="#role">My role</a></li>
+            <li><a href="#process">Learning without customers</a></li>
             <li><a href="#decisions">What I did</a></li>
             <li><a href="#outcomes">Impact</a></li>
+            <li><a href="#lessons">What I’d change</a></li>
           </ol>
         </nav>
         <div class="cs-content">
           <section id="tldr">
             <div class="tldr">
               <span class="eyebrow">TL;DR</span>
-              <p>I led research and design for Oracle’s key supply chain products, including a redesign of Contract and Purchasing and a new Recall Management vision for healthcare. Our demos at Oracle OpenWorld ’19 led Oracle to form new product and engineering teams for Procurement. I then shipped the Self-Serve Procurement app on mobile and web, and mentored a team of four interaction designers.</p>
+              <p>I was the first designer on Oracle’s supply chain design team, which grew to 10. I led research and design across Contract and Purchasing, and designed a new Recall Management vision for hospitals from scratch. It got a standing ovation from Oracle’s 200+ designers, went on stage at Oracle OpenWorld ’19, and led to three new teams building Recall, Order Management and Procurement. I then shipped the Self-Serve Procurement app on mobile and web, and mentored four interaction designers along the way.</p>
             </div>
           </section>
 
           <section id="context">
             <h2>A race against the clock</h2>
-            <p>Recalls are urgent and high stakes. When one hits, a hospital supply team has to find every affected item, pull it, line up a substitute and tell the people who use it, often within hours.</p>
-            <p>They did all of that with reports and systems built for routine purchasing, not emergencies. The information existed, but it was scattered across tools, and piecing it together took exactly the time they didn’t have.</p>
+            <p>Oracle’s supply chain tools served thousands of customers across 15+ industries, from manufacturing to food to healthcare, with one product for all of them. Because every industry works differently, it didn’t fit any of them well, and customers were starting to look at newer, friendlier tools.</p>
+            <p>Healthcare recalls were the clearest gap. When a medicine or device breaks FDA rules and the manufacturer pulls it, a hospital supply team has to find every affected item, pull it, line up a substitute and tell the people who use it, often within hours. Oracle had no recall solution at all, so teams pieced it together from reports and systems built for routine purchasing.</p>
           </section>
 
           <section id="role">
-            <h2>From redesigns to a bigger question</h2>
-            <p>I was the design lead for Oracle’s supply chain products, leading research and design across Contract and Purchasing and mentoring a team of four interaction designers. For OpenWorld 2019, I took on a bigger question: what would recall management look like if it were designed for urgency from the start?</p>
+            <h2>First designer on the team</h2>
+            <p>I joined as the first designer on the team, and we grew to 10. Oracle was also building a brand-new design system, Redwood, which gave us a rare chance to rethink the experience for each industry instead of patching the old one.</p>
+            <p>For recalls, I owned the work end to end: understanding the landscape with subject matter experts, designing the first concepts and prototypes, validating them with healthcare customers, bringing new designers onto the project, and working with an outside agency on the 3D models and animation.</p>
+          </section>
+
+          <section id="process">
+            <h2>Learning before we could reach customers</h2>
+            <p>The hardest part early on was talking to real hospitals. Contracts with large health systems took months, and we couldn’t wait. So I did deep desk research on recalls and ran workshops with supply chain experts, and we started sketching a rough story while we learned.</p>
+            <p>I mapped the whole healthcare supply chain, from suppliers and distribution centers to each hospital building and the people inside it. That map showed us where to focus: the Inventory Manager, who keeps stock right across every location in a hospital and carries most of the weight when a recall hits.</p>
+            <figure class="figure">
+              <div class="figure-media"><img src="../assets/img/oracle-ecosystem.jpg" alt="Map of the healthcare supply chain: suppliers, distribution centers, purchasing, material management and finance teams, and hospital buildings with their departments." loading="lazy"></div>
+              <figcaption>Mapping who touches a product on its way into a hospital.</figcaption>
+            </figure>
           </section>
 
           <section id="decisions">
             <h2>Designing for the worst day</h2>
+            <p>My manager and I turned the workshops into rough sketches told from the Inventory Manager’s point of view. Seeing the story got everyone aligned fast, and it showed how 3D floor maps, AI, phone barcode scanning and voice could come together in one recall experience. We also set design principles, like approachable, focused and trustworthy, to keep the big ideas grounded.</p>
+            <div class="figure-row">
+              <figure class="figure">
+                <div class="figure-media"><img src="../assets/img/oracle-sketch-recall.jpg" alt="Sketch of a recall screen: a map of where recalled syringes are stored, other suppliers offering the same item, and the people alerted." loading="lazy"></div>
+              </figure>
+              <figure class="figure">
+                <div class="figure-media"><img src="../assets/img/oracle-sketch-map.jpg" alt="Sketch of a clinic floor map highlighting overstocked, partly filled and recalled locations, with a suggestion to adjust stock." loading="lazy"></div>
+              </figure>
+            </div>
             <ol class="decisions">
               <li>
                 <h3>Tell people right away</h3>
@@ -123,6 +145,23 @@
                 <p>Each alert comes with clear actions, like find substitutes, see affected lots or create a purchase order, so the work gets finished inside the product.</p>
               </li>
             </ol>
+            <h3>Designing how the system thinks</h3>
+            <p>With another designer, I built a framework for the intelligence behind it: what data we’d collect, how it would train the system, and how it would turn into suggestions. The key idea was a spectrum. Some work the system just does and shows you, some it suggests for a quick review, and every correction you make teaches it.</p>
+            <figure class="figure">
+              <div class="figure-media"><img src="../assets/img/oracle-intelligence.jpg" alt="Framework with three modes: automation with no action needed, intervention where people train the system, and augmentation where people review and act with minimal effort." loading="lazy"></div>
+            </figure>
+            <h3>Turning it into one story</h3>
+            <p>Once the agency delivered the 3D models, I pulled everything into a single prototype that followed the Inventory Manager through a recall. Redwood was changing underneath us the whole time, so the look and feel went through many rounds. I didn’t just use Redwood, I contributed components back to it.</p>
+            <div class="figure-row">
+              <figure class="figure">
+                <div class="figure-media"><img src="../assets/img/oracle-proto-3d.jpg" alt="Prototype: a 3D view of hospital buildings showing where a partial order is stored, with a timeline and supplier options." loading="lazy"></div>
+                <figcaption>Map view</figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="figure-media"><img src="../assets/img/oracle-proto-list.jpg" alt="Prototype: a list of boxes removed from three locations in a building, with who removed them and when." loading="lazy"></div>
+                <figcaption>List view</figcaption>
+              </figure>
+            </div>
             <figure class="figure">
               <div class="figure-media">
                 <video data-autoplay muted loop playsinline preload="none" poster="../assets/img/oracle_recall_poster.jpg" aria-label="Oracle recall vision walkthrough">
@@ -130,18 +169,38 @@
                   <source data-src="../assets/video/oracle_recall.mp4" type="video/mp4">
                 </video>
               </div>
-              <figcaption>The vision walkthrough we showed at Oracle OpenWorld ’19.</figcaption>
+              <figcaption>The final prototype we showed at Oracle OpenWorld ’19. <a href="https://www.youtube.com/watch?v=-yOgleUhvTM" target="_blank" rel="noopener">Watch with sound ↗</a></figcaption>
             </figure>
           </section>
 
           <section id="outcomes">
             <h2>A demo that created teams</h2>
+            <p>We aimed for a prototype polished enough for a big stage but rough enough to say “work in progress.” Before OpenWorld, we walked Oracle’s design community of 200+ designers through it, and they gave it a standing ovation. That gave us the confidence to take it to Oracle OpenWorld ’19, one of the biggest tech conferences in the world.</p>
+            <figure class="figure">
+              <div class="figure-media"><img src="../assets/img/oracle-openworld.jpg" alt="The main stage at Oracle OpenWorld 2019 in San Francisco, with a packed audience." loading="lazy"></div>
+              <figcaption>Oracle OpenWorld 2019, San Francisco.</figcaption>
+            </figure>
             <div class="metrics">
               <div class="metric"><strong>OpenWorld ’19</strong><span>shown to an audience of 60K+</span></div>
-              <div class="metric"><strong>New teams</strong><span>Procurement product and engineering teams formed</span></div>
+              <div class="metric"><strong>3 teams</strong><span>spun off to build Recall, Order Management and Procurement</span></div>
+              <div class="metric"><strong>Redwood</strong><span>the design system I helped build, Best UX at SF Design Week</span></div>
               <div class="metric"><strong>Shipped</strong><span>Self-Serve Procurement on mobile and web</span></div>
             </div>
-            <p>The vision did more than land on stage. It made the opportunity concrete enough that Oracle formed new product and engineering teams for Procurement, and I went on to ship the Self-Serve Procurement app on mobile and web. There’s a longer write-up on <a href="https://medium.com/@sohajsinghbrar/oracle-supply-chain-management-b04fc3859d21" target="_blank" rel="noopener">Medium</a>.</p>
+            <p>The vision did more than land on stage. It started real conversations with supply chain customers, a direct line from design to sales, and it made the opportunity concrete enough that Oracle spun off three teams to build it. I went on to ship the Self-Serve Procurement app on mobile and web. There’s a longer write-up on <a href="https://medium.com/@sohajsinghbrar/oracle-supply-chain-management-b04fc3859d21" target="_blank" rel="noopener">Medium</a>.</p>
+          </section>
+
+          <section id="lessons">
+            <h2>What I’d do differently</h2>
+            <ol class="decisions">
+              <li>
+                <h3>Start with smaller customers</h3>
+                <p>While we waited on contracts with big health systems, I’d have reached out to smaller healthcare organizations. Talking to customers earlier would have saved us rounds of rework.</p>
+              </li>
+              <li>
+                <h3>Save the polish for last</h3>
+                <p>With the design system changing in parallel, I’d have kept the prototypes rougher for longer and focused on visuals at the end.</p>
+              </li>
+            </ol>
           </section>
         </div>
       </div>
