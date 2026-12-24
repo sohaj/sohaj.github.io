@@ -1,0 +1,63 @@
+/* Growing plant hero. Uses the site's own tokens so it follows light and dark mode. */
+.hai {
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: calc(100svh - 64px);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: clamp(32px, 5vw, 64px) 0 clamp(72px, 8vw, 104px);
+}
+
+.hai-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--col-gap); align-items: center; }
+
+.hai .hero-status { margin-bottom: 0; text-decoration: none; }
+.hai h1 { margin: 0; font-size: clamp(48px, 6.4vw, 108px); line-height: 0.95; letter-spacing: -0.05em; }
+.hai h1 .serif { font-size: 1.06em; }
+.hai-sub { margin: 24px 0 0; max-width: 44ch; font-size: clamp(16px, 1.15vw, 18px); line-height: 1.55; color: var(--ink-2); }
+.hai-sub .nowrap { white-space: nowrap; }
+.hai-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+
+.hai-stage { position: relative; height: min(80vh, 780px); }
+.hai-stage::before {
+  content: ""; position: absolute; inset: 4% 8% 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side at 50% 60%, var(--surface-2), transparent);
+}
+.hai-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.hai-stage canvas:active { cursor: grabbing; }
+
+.hai-hud { position: absolute; right: 0; top: 50%; z-index: 2; transform: translateY(-50%); }
+.hai:not(.is-3d) .hai-hud { visibility: hidden; }
+.hai-years { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.hai-years button { position: relative; padding: 6px 14px 6px 10px; border: 0; background: none; font: inherit; color: var(--ink-3); cursor: pointer; transition: color 0.2s; }
+.hai-years button::after { content: ""; position: absolute; right: 0; top: 7px; bottom: 7px; width: 2px; border-radius: 2px; background: var(--accent); opacity: 0; transform: scaleY(0.3); transition: opacity 0.25s, transform 0.25s var(--ease); }
+.hai-years button.past { color: var(--ink-2); }
+.hai-years button.on, .hai-years button:hover { color: var(--ink); }
+.hai-years button.on::after { opacity: 1; transform: none; }
+
+.hai-card {
+  position: absolute; right: calc(100% + 14px); top: var(--card-y, 50%);
+  display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-items: center; width: 300px;
+  padding: 10px 14px 10px 10px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px -8px rgba(0, 0, 0, 0.16);
+  opacity: 0; visibility: hidden; transform: translate(8px, -50%);
+  transition: opacity 0.2s, transform 0.25s var(--ease), visibility 0s 0.25s;
+}
+.hai-hud.is-open .hai-card { opacity: 1; visibility: visible; transform: translate(0, -50%); transition: opacity 0.2s, transform 0.25s var(--ease); }
+.hai-card img { width: 56px; height: 56px; object-fit: cover; border-radius: 9px; background: var(--surface-2); }
+.hai-card .y { font-size: 12px; font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; }
+.hai-card b { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.hai-card p { margin: 3px 0 0; min-height: 2.8em; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+
+.hai-scroll { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); font-size: 13px; color: var(--ink-3); text-decoration: none; }
+.hai-scroll:hover { color: var(--ink); }
+
+@media (max-width: 760px) {
+  .hai-grid { grid-template-columns: 1fr; }
+  .hai-stage { height: 460px; margin-top: 8px; }
+  .hai-card { width: min(260px, calc(100vw - 130px)); }
+}
+
+.hai-card { align-items: start; }
+.hai-card p { min-height: 0; }
+.hai-wins { list-style: none; margin: 8px 0 2px; padding: 8px 0 0; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+.hai-wins li { position: relative; padding-left: 16px; font-size: 12px; line-height: 1.35; color: var(--ink); }
+.hai-wins li::before { content: ""; position: absolute; left: 1px; top: 0.32em; width: 8px; height: 8px; border-radius: 50% 0 50% 50%; background: var(--c, var(--accent)); transform: rotate(-45deg); }
