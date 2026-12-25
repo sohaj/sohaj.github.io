@@ -14,7 +14,7 @@
 .hai-sub { margin: 24px 0 0; max-width: 44ch; font-size: clamp(16px, 1.15vw, 18px); line-height: 1.55; color: var(--ink-2); }
 .hai-sub .nowrap { white-space: nowrap; }
 .hai-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-.hai-stats { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: clamp(20px, 2.4vw, 36px); margin: 36px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
+.hai-stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: clamp(20px, 2.4vw, 36px); margin: 36px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
 .hai-stats dt { white-space: nowrap; font-size: clamp(20px, 1.7vw, 26px); font-weight: 600; letter-spacing: -0.03em; color: var(--ink); line-height: 1.1; }
 .hai-stats dd { margin: 4px 0 0; max-width: 13ch; font-size: 13px; line-height: 1.35; color: var(--ink-3); }
 
@@ -57,7 +57,6 @@
   .hai-grid { grid-template-columns: 1fr; }
   .hai-stage { height: 460px; margin-top: 8px; }
   .hai-card { width: min(260px, calc(100vw - 130px)); }
-  .hai-stats { grid-template-columns: repeat(2, auto); row-gap: 18px; }
 }
 
 .hai-card { align-items: start; }
