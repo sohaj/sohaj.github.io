@@ -64,3 +64,8 @@
 .hai-wins { list-style: none; margin: 8px 0 2px; padding: 8px 0 0; border-top: 1px solid var(--line); display: grid; gap: 4px; }
 .hai-wins li { position: relative; padding-left: 16px; font-size: 12px; line-height: 1.35; color: var(--ink); }
 .hai-wins li::before { content: ""; position: absolute; left: 1px; top: 0.32em; width: 8px; height: 8px; border-radius: 50% 0 50% 50%; background: var(--c, var(--accent)); transform: rotate(-45deg); }
+.hai-hud.is-flower .hai-card { right: auto; left: var(--card-x); top: var(--card-fy); pointer-events: none; }
+.hai-wins.has-hot li { color: var(--ink-3); }
+.hai-wins li.is-hot { color: var(--ink); font-weight: 600; }
+.hai-go { display: none; margin-top: 6px; font-size: 12px; font-weight: 500; color: var(--accent); }
+.hai-hud.is-flower .hai-go:not(:empty) { display: block; }
