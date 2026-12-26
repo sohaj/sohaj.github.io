@@ -30,8 +30,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap">
-  <link rel="stylesheet" href="../css/site.css?v=e0f59ae5">
-  <script defer src="../js/site.js?v=e0f59ae5"></script>
+  <link rel="stylesheet" href="../css/site.css?v=6ee03b3c">
+  <script defer src="../js/site.js?v=6ee03b3c"></script>
 </head>
 <body class="theme-am">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -127,31 +127,20 @@
             <h2>Small steps toward a bigger picture</h2>
             <p>Our vision was to make Ads Manager more valuable for advertisers through small, data-driven improvements, and to help teams adopt growth habits along the way. I paired it with a three-year north star, so every small step had somewhere to go.</p>
             <figure class="figure">
-              <div class="figure-media"><img src="../assets/img/ads-manager-northstar.png" alt="Concept of an Ads Manager campaigns table with status, results and a campaign score, plus Fix and Tip actions." loading="lazy"></div>
-              <figcaption>From the north star vision: campaigns grouped by goal, with a score and a clear next step, like Fix or Tip.</figcaption>
+              <div class="figure-media figure-stage ns">
+                <div><span class="eyebrow">Ads Manager at the time</span><img src="../assets/img/am-northstar-before.jpg" alt="The Ads Manager campaigns table: rows of campaign names with budgets, results, reach and impressions, and many buttons along the top." loading="lazy"></div>
+                <div><span class="eyebrow">Three-year north star</span><img src="../assets/img/am-northstar-after.jpg" alt="Concept of a simpler campaigns view: campaigns grouped by goal, each with an image, a status, a score and a clear next step like Publish, Fix or Tip." loading="lazy"></div>
+              </div>
+              <figcaption>From a dense table to a view that shows what each campaign looks like, how it’s doing, and what to do next. Every experiment was a small step in this direction.</figcaption>
             </figure>
-            <p>Five principles guided every experiment:</p>
-            <ol class="decisions">
-              <li>
-                <h3>Design incrementally</h3>
-                <p>Change one thing at a time, so we know exactly what worked and returning users never feel lost.</p>
-              </li>
-              <li>
-                <h3>Launch fast, learn fast</h3>
-                <p>A small test that ships this week teaches more than a perfect redesign that ships next year.</p>
-              </li>
-              <li>
-                <h3>Build for small businesses, test for all</h3>
-                <p>Design for the people who struggle most, then make sure it works for experts too.</p>
-              </li>
-              <li>
-                <h3>Keep quality high</h3>
-                <p>Moving fast is no excuse for a messy product. Every test had to meet the same design bar.</p>
-              </li>
-              <li>
-                <h3>Spread the bets</h3>
-                <p>Early on it’s hard to know what will work, so we tested many different kinds of ideas instead of going deep on a few.</p>
-              </li>
+            <h3>Five growth principles</h3>
+            <p>I wrote five principles for how we’d get there. They became the opening of every brainstorm and the first page of every review.</p>
+            <ol class="principles">
+              <li><b>Design in small steps</b><span>Change one thing at a time, so we know what worked and returning users never feel lost.</span></li>
+              <li><b>Launch fast, learn fast</b><span>A small test that ships this week teaches more than a perfect redesign next year.</span></li>
+              <li><b>Build for small businesses, test for all</b><span>Design for the people who struggle most, then make sure experts are fine too.</span></li>
+              <li><b>Keep quality high</b><span>Moving fast is no excuse for a messy product. Every test meets the same bar.</span></li>
+              <li><b>Spread the bets</b><span>Early on nobody knows what will work, so try many kinds of ideas before going deep.</span></li>
             </ol>
           </section>
 
@@ -163,117 +152,84 @@
             <p>Every new campaign started out as “New Campaign,” so accounts filled up with identical names. We named campaigns after their goal instead, like “New Traffic Campaign.” Advertisers could find their campaigns again, and went on to edit and improve them more.</p>
             <figure class="figure">
               <div class="figure-media ba">
-                <div class="ba-pane"><span class="eyebrow">Before</span>
-                  <div class="mock mock-tree"><div><i></i>New Campaign</div><div><i></i>New Ad Set</div><div><i></i>New Ad<span class="mock-warn">⚠</span></div></div>
-                </div>
-                <div class="ba-pane ba-pane--after"><span class="eyebrow">After</span>
-                  <div class="mock mock-tree"><div><i></i>New <mark>Traffic</mark> Campaign</div><div><i></i>New <mark>Traffic</mark> Ad Set</div><div><i></i>New <mark>Traffic</mark> Ad</div></div>
-                </div>
-              </div>
-            </figure>
-
-            <h3>Show the ad, not just its name</h3>
-            <p>The campaigns table was a wall of text, and small businesses think about their ads visually. Adding a small preview of each ad helped people recognize their work at a glance. It was one of our most valuable experiments, and people used Ads Manager more afterward.</p>
-            <figure class="figure">
-              <div class="figure-media ba">
-                <div class="ba-pane"><span class="eyebrow">Before</span>
-                  <div class="mock mock-table">
-                    <div class="mock-head"><span></span><span>Campaign</span><span>Status</span></div>
-                    <div><span class="mock-toggle"></span><span class="mock-name">Instagram post: Summer sale…</span><span class="mock-dim">Active</span></div>
-                    <div><span class="mock-toggle"></span><span class="mock-name">Instagram post: New arrivals…</span><span class="mock-dim">Active</span></div>
-                    <div><span class="mock-toggle is-off"></span><span class="mock-name">Instagram post</span><span class="mock-dim">Off</span></div>
-                  </div>
-                </div>
-                <div class="ba-pane ba-pane--after"><span class="eyebrow">After</span>
-                  <div class="mock mock-table">
-                    <div class="mock-head"><span></span><span>Campaign</span><span>Status</span></div>
-                    <div><span class="mock-toggle"></span><span class="mock-name"><span class="mock-thumb"></span>Summer sale</span><span class="mock-dim">Active</span></div>
-                    <div><span class="mock-toggle"></span><span class="mock-name"><span class="mock-thumb mock-thumb--b"></span>New arrivals</span><span class="mock-dim">Active</span></div>
-                    <div><span class="mock-toggle is-off"></span><span class="mock-name"><span class="mock-thumb mock-thumb--c"></span>Weekend offer</span><span class="mock-dim">Off</span></div>
-                  </div>
-                </div>
+                <div class="ba-pane"><span class="eyebrow">Before</span><img src="../assets/img/am-naming-before.jpg" alt="Ad creation with a campaign, ad set and ad all called New Campaign, New Ad Set and New Ad." loading="lazy"></div>
+                <div class="ba-pane ba-pane--after"><span class="eyebrow">After</span><img src="../assets/img/am-naming-after.jpg" alt="The same screen with names based on the goal: New Traffic Campaign, New Traffic Ad Set and New Traffic Ad." loading="lazy"></div>
               </div>
             </figure>
 
             <h3>Make key actions clear</h3>
             <p>The column of on and off switches in the campaigns table had no label. Many small businesses weren’t sure what it did, so they avoided it. Adding a simple “On / Off” header with a short explanation turned out to be one of the biggest wins of the whole program, a reminder that clarity is often worth more than new features.</p>
             <figure class="figure">
-              <div class="figure-media ba">
-                <div class="ba-pane"><span class="eyebrow">Before</span>
-                  <div class="mock mock-table" style="min-height: 204px">
-                    <div class="mock-head"><span></span><span>Campaign name</span><span>Delivery</span></div>
-                    <div><span class="mock-toggle"></span><span class="mock-name">Spring event</span><span class="mock-dim">Active</span></div>
-                    <div><span class="mock-toggle is-off"></span><span class="mock-name">Studio photos</span><span class="mock-dim">Off</span></div>
-                  </div>
-                </div>
-                <div class="ba-pane ba-pane--after"><span class="eyebrow">After</span>
-                  <div class="mock mock-table" style="min-height: 204px">
-                    <div class="mock-head"><span>On / Off</span><span>Campaign name</span><span>Delivery</span></div>
-                    <div><span class="mock-toggle"></span><span class="mock-name">Spring event</span><span class="mock-dim">Active</span></div>
-                    <div><span class="mock-toggle is-off"></span><span class="mock-name">Studio photos</span><span class="mock-dim">Off</span></div>
-                    <span class="mock-ring" aria-hidden="true"></span>
-                    <span class="mock-tip">This column shows whether your campaign is running. Switch it off to pause it.</span>
-                  </div>
-                </div>
+              <div class="figure-media ba" style="grid-template-columns: 417fr 384fr">
+                <div class="ba-pane"><span class="eyebrow">Before</span><img src="../assets/img/am-onoff-before.jpg" alt="The campaigns table with a column of switches and no header." loading="lazy"></div>
+                <div class="ba-pane ba-pane--after"><span class="eyebrow">After</span><img src="../assets/img/am-onoff-after.jpg" alt="The same table with an On / Off header and a tooltip explaining that the switch turns a campaign on or off." loading="lazy"></div>
               </div>
             </figure>
 
             <h3>Simplify ad creation</h3>
             <p>Creating an ad meant juggling several stacked sidebars and panels at once. We cut it down to a single outline of the campaign next to the form you’re working on. More advertisers made it all the way to publishing their ads.</p>
             <figure class="figure">
-              <div class="figure-media ba">
-                <div class="ba-pane"><span class="eyebrow">Before</span>
-                  <div class="mock"><div class="mock-wire mock-wire--busy"><span></span><span></span><span></span><span></span><span></span></div></div>
-                </div>
-                <div class="ba-pane ba-pane--after"><span class="eyebrow">After</span>
-                  <div class="mock"><div class="mock-wire mock-wire--clean"><span></span><span></span></div></div>
-                </div>
+              <div class="figure-media ba" style="grid-template-columns: 275fr 433fr">
+                <div class="ba-pane"><span class="eyebrow">Before</span><img src="../assets/img/am-nav-before.jpg" alt="Ad creation with several stacked sidebars and panels, outlined in different colors." loading="lazy"></div>
+                <div class="ba-pane ba-pane--after"><span class="eyebrow">After</span><img src="../assets/img/am-nav-after.jpg" alt="Simplified ad creation: one outline of the campaign on the left and the form on the right." loading="lazy"></div>
               </div>
-              <figcaption>Simplified sketches of each change. The real screens contain advertiser data, so I’ve redrawn them.</figcaption>
             </figure>
+
+            <h3>Show the ad, not just its name</h3>
+            <p>The campaigns table was a wall of text, and campaign names were often just the first words of a post. Small businesses think about their ads visually, so we added a small preview of each ad next to its name. It was one of our most valuable experiments, and people used Ads Manager more afterward.</p>
+            <figure class="figure">
+              <div class="figure-media figure-stage shot-solo"><img src="../assets/img/am-preview.jpg" alt="The campaigns table with names like Instagram post: The real fight is not… and Instagram Post, hard to tell apart without seeing the ad." loading="lazy"></div>
+              <figcaption>The table the test started from. Names like “Instagram Post” are hard to tell apart without seeing the ad.</figcaption>
+            </figure>
+            <p class="note">Screens are from the experiments. Advertiser names and account details are blurred.</p>
           </section>
 
           <section id="practice">
             <h2>Turning one team’s habits into a practice</h2>
-            <p>I wrote down how the strongest team worked and turned it into a shared way of running growth design, from first idea to full rollout. It grew from one team to five, and I led 7 designers through it.</p>
+            <p>I wrote down how the strongest team worked and turned it into a shared way of running growth design, from first idea to full rollout. I ran this process end to end, and it grew from one team to five, with 7 designers I led through it.</p>
             <figure class="figure">
-              <div class="pipeline">
-                <div><strong>100+</strong><b>ideas to understand</b><p>Research with advertisers, brainstorms with partner teams, and prioritizing the best ideas.</p></div>
-                <div><strong>30+</strong><b>designs to execute</b><p>Design sprints, critiques, prototypes and quick user testing, then building with engineers.</p></div>
-                <div><strong>~25</strong><b>changes rolled out</b><p>Testing with a small share of advertisers first, reading the results together, and sharing what we learned.</p></div>
+              <div class="pipeline pipeline--steps">
+                <div><strong>100+</strong><b>ideas · Understand</b><ul><li>Research with advertisers</li><li>Brainstorms with partner teams</li><li>Using our own product</li><li>Prioritizing themes and ideas</li><li>A short plan with engineering</li></ul></div>
+                <div><strong>30+</strong><b>designs · Execute</b><ul><li>A kickoff sprint and one design owner</li><li>Exploring several solutions</li><li>Critiques and quick user testing</li><li>Prototypes</li><li>Building it with engineers</li></ul></div>
+                <div><strong>~25</strong><b>rolled out · Learn</b><ul><li>Quality check before a small test</li><li>Watching results as it grows</li><li>A review together at 50%</li><li>Adjusting the design if needed</li><li>Sharing what we learned</li></ul></div>
               </div>
               <figcaption>The growth design process, from idea to rollout, with numbers from one cycle.</figcaption>
             </figure>
-            <div class="trio">
-              <div>
-                <span class="eyebrow">Speed</span>
-                <h3>A quick self-review</h3>
-                <ul class="plain-list">
-                  <li>Every experiment started with a clear problem and hypothesis.</li>
-                  <li>Teams reviewed their own work against it, instead of waiting in line for approvals.</li>
-                  <li>This self-review became the norm across Ads Manager teams.</li>
-                </ul>
+
+            <h3>A quality bar teams could check themselves</h3>
+            <p>Speed and quality usually pull against each other. I set up a light self-review so teams didn’t wait in line for approvals: every experiment started with a clear problem and a hypothesis, and designers checked their own work against a shared checklist built on the five principles. It was used across all five teams, and self-review became the norm across Ads Manager.</p>
+            <figure class="figure">
+              <div class="figure-media figure-stage shot-solo shot-solo--doc"><img src="../assets/img/am-checklist.jpg" alt="The Growth design excellence checklist, starting with clean, fast and incremental experimentation and building for intermediate advertisers." loading="lazy"></div>
+              <figcaption>The growth design excellence checklist, used before any design went to engineering.</figcaption>
+            </figure>
+
+            <h3>Teaching growth design across Meta</h3>
+            <p>To spread the mindset beyond Ads Manager, I created and ran advanced growth classes for designers across Meta. Over several three-hour sessions, 100+ people learned how growth design differs from product design, how to keep experiments clean and simple, why “growth hacks” backfire, and how to bring partners in early.</p>
+            <figure class="figure">
+              <div class="figure-media figure-stage slides">
+                <img src="../assets/img/am-class-1.jpg" alt="Slide: incremental, data-informed experimentation, where most tests fail and a few win." loading="lazy">
+                <img src="../assets/img/am-class-2.jpg" alt="Slide: product designer versus growth designer, working deep on one area versus across many." loading="lazy">
+                <img src="../assets/img/am-class-3.jpg" alt="Slide: keep experiments clean, simple and iterative." loading="lazy">
+                <img src="../assets/img/am-class-4.jpg" alt="Slide: don’t growth hack the interface for quick, short-term wins." loading="lazy">
+                <img src="../assets/img/am-class-5.jpg" alt="Slide: put more effort into sourcing and prioritizing the right experiments." loading="lazy">
+                <img src="../assets/img/am-class-6.jpg" alt="Slide: bring your partners in early and often." loading="lazy">
               </div>
-              <div>
-                <span class="eyebrow">Quality</span>
-                <h3>A design quality checklist</h3>
-                <ul class="plain-list">
-                  <li>Show before and after, and keep each change small.</li>
-                  <li>Make it clear for intermediate advertisers, and test it for everyone.</li>
-                  <li>Cover every state, use the design system, write in plain language.</li>
-                </ul>
+              <figcaption>Slides from the advanced growth class, attended by 100+ people across Meta.</figcaption>
+            </figure>
+
+            <h3>Ways to work together</h3>
+            <p>Not every team wanted the same level of involvement, so I defined three simple ways to partner with us. Teams could pick the one that fit, and move between them over time. That flexibility is how the practice grew from one team to five.</p>
+            <figure class="figure">
+              <div class="figure-media figure-draw">
+                <div class="collab">
+                  <div><span class="collab-bar" style="--g: 75%"></span><b>We lead</b><span>Partners share ideas or brainstorm with us. We design together, and our team builds it.</span></div>
+                  <div><span class="collab-bar" style="--g: 25%"></span><b>Partner leads</b><span>We share our ideas and design together. The partner team builds it.</span></div>
+                  <div><span class="collab-bar" style="--g: 50%"></span><b>Shared team</b><span>One virtual team that designs and builds the experiment together.</span></div>
+                </div>
+                <p class="collab-key"><i></i>Growth team <i class="is-partner"></i>Partner team</p>
               </div>
-              <div>
-                <span class="eyebrow">Learning</span>
-                <h3>Advanced growth classes</h3>
-                <ul class="plain-list">
-                  <li>Three-hour classes on running clean, simple experiments.</li>
-                  <li>How growth design differs from product design.</li>
-                  <li>Attended by 100+ people across Meta.</li>
-                </ul>
-              </div>
-            </div>
-            <p>To bring more teams in, I set up simple ways to work together: partner teams could share ideas, brainstorm with us, co-design an experiment, or co-own it end to end. That flexibility is how the practice grew from one team to five.</p>
+              <figcaption>Three collaboration models. The bar shows who owns the work.</figcaption>
+            </figure>
           </section>
 
           <section id="mbs">
