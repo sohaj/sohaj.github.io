@@ -693,7 +693,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.02em; line-heig
 .theme-sikh .cs-cover.work-media--tint-sand, .theme-sikh .figure-stage { background: var(--sk-wash); }
 .phone-shots { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); align-items: start; padding: clamp(28px, 4vw, 56px); }
 .phone-shots figure { margin: 0; text-align: center; }
-.phone-shots img { width: 100%; border-radius: 10% / 4.6%; box-shadow: 0 24px 40px -24px rgba(60, 40, 10, 0.4); transition: transform 0.3s var(--ease); }
+.phone-shots img { width: 100%; border: clamp(3px, 0.45vw, 6px) solid #0b0b0b; border-radius: 14% / 6.4%; background: #0b0b0b; box-shadow: 0 24px 40px -24px rgba(60, 40, 10, 0.4); transition: transform 0.3s var(--ease); }
 .phone-shots img:hover { transform: translateY(-4px); }
 .phone-shots figure figcaption { margin-top: 12px; font-size: 13px; line-height: 1.35; color: var(--ink-2); }
 @media (max-width: 700px) { .phone-shots { --n: 3 !important; } }
