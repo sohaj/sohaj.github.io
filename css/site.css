@@ -682,6 +682,21 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.02em; line-heig
   background: radial-gradient(closest-side at 50% 55%, rgba(255, 255, 255, 0.6), transparent), linear-gradient(160deg, #efeaff, #ddd2ff);
 }
 .theme-ig .figure-stage { background: var(--ig-wash); }
+/* Sikh AI theme: the app's own cream and saffron. */
+.theme-sikh {
+  --accent: #8a6a14; --accent-soft: #f6eed8;
+  --sk-wash: linear-gradient(160deg, #faf6ee, #f3ead6);
+}
+@media (prefers-color-scheme: dark) {
+  .theme-sikh { --accent: #e0bd62; --accent-soft: #2a2416; --sk-wash: linear-gradient(160deg, #1d1a14, #252016); }
+}
+.theme-sikh .cs-cover.work-media--tint-sand, .theme-sikh .figure-stage { background: var(--sk-wash); }
+.phone-shots { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); align-items: start; padding: clamp(28px, 4vw, 56px); }
+.phone-shots figure { margin: 0; text-align: center; }
+.phone-shots img { width: 100%; border-radius: 10% / 4.6%; box-shadow: 0 24px 40px -24px rgba(60, 40, 10, 0.4); transition: transform 0.3s var(--ease); }
+.phone-shots img:hover { transform: translateY(-4px); }
+.phone-shots figure figcaption { margin-top: 12px; font-size: 13px; line-height: 1.35; color: var(--ink-2); }
+@media (max-width: 700px) { .phone-shots { --n: 3 !important; } }
 .float-phone {
   width: min(300px, 62%); aspect-ratio: 750 / 1624;
   border: 8px solid #111; border-radius: 44px; overflow: hidden; background: #fff;
