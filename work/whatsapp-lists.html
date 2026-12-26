@@ -30,10 +30,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap">
-  <link rel="stylesheet" href="../css/site.css?v=71290034">
-  <script defer src="../js/site.js?v=71290034"></script>
+  <link rel="stylesheet" href="../css/site.css?v=4048a8e9">
+  <script defer src="../js/site.js?v=4048a8e9"></script>
 </head>
-<body>
+<body class="theme-wa">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="nav">
@@ -87,8 +87,10 @@
           <ol>
             <li><a href="#tldr">TL;DR</a></li>
             <li><a href="#problem">A chat list doing every job</a></li>
+            <li><a href="#gaps">Where Labels fell short</a></li>
             <li><a href="#role">My role</a></li>
             <li><a href="#approach">What I designed</a></li>
+            <li><a href="#design">The design</a></li>
             <li><a href="#decisions">Key decisions</a></li>
             <li><a href="#outcomes">Impact</a></li>
           </ol>
@@ -97,14 +99,113 @@
           <section id="tldr">
             <div class="tldr">
               <span class="eyebrow">TL;DR</span>
-              <p>I designed two connected 0-to-1 features for WhatsApp Business. Automatic Events keeps track of what’s happening in customer chats so the owner doesn’t have to, and Lists replaced Labels as the way businesses organize their customers, with lists they make themselves or ones the app creates for them. Automatic Events was presented at WhatsApp Conversations 2024, and WhatsApp Business later featured Lists in its own channels.</p>
+              <p>I designed two connected 0-to-1 features for WhatsApp Business. Automatic Events keeps track of what’s happening in customer chats so the owner doesn’t have to, and Lists replaced Labels as the way businesses organize their customers, with lists they make themselves or ones the app suggests for them. Lists also brought the Business app in line with WhatsApp, so both apps organize chats the same way. Automatic Events was presented at WhatsApp Conversations 2024, and WhatsApp Business later featured Lists in its own channels.</p>
             </div>
           </section>
 
           <section id="problem">
             <h2>A chat list doing every job</h2>
             <p>For a small business, every customer lives in the same chat list as friends and family. A new lead, a pending order and a repeat customer all look the same, and important conversations get buried within a day.</p>
-            <p>WhatsApp Business already had Labels, but they depended on the owner tagging every chat by hand. Busy owners don’t do that. They’re cooking, driving or serving the next customer, so the labels went stale and the chat list stayed a mess.</p>
+            <p>In research, we saw that labels were the backbone of how many businesses run. Teams used them at every step of a customer conversation, and the most common ones read like a sales pipeline: New order, Follow up, Pending payment, Paid, Order complete.</p>
+            <figure class="figure">
+              <div class="figure-media figure-draw">
+                <div class="volume" aria-hidden="true">
+                  <svg viewBox="0 0 1000 150" preserveAspectRatio="none">
+                    <path class="volume-area" d="M0 150 C 60 150, 90 10, 150 10 C 230 10, 250 95, 330 105 C 480 122, 700 132, 1000 138 L 1000 150 Z"/>
+                    <path class="volume-line" d="M0 150 C 60 150, 90 10, 150 10 C 230 10, 250 95, 330 105 C 480 122, 700 132, 1000 138"/>
+                  </svg>
+                  <p class="volume-note" style="left: 30%">One owner told us she spends hours every night sorting through <b>hundreds of messages a day.</b></p>
+                </div>
+                <ol class="journey journey--4">
+                  <li>
+                    <h3>Organize</h3>
+                    <p>A chat comes in from an ad or a status post, and someone marks it as a lead.</p>
+                    <ul><li>New lead</li></ul>
+                  </li>
+                  <li>
+                    <h3>Qualify</h3>
+                    <p>The team sorts real buyers from everyone else.</p>
+                    <ul><li>Qualified</li><li>Unqualified</li><li>Junk</li></ul>
+                  </li>
+                  <li>
+                    <h3>Converse</h3>
+                    <p>They track where each deal stands and what the customer wants.</p>
+                    <ul><li>Discovery</li><li>Proposal</li><li>Negotiation</li></ul>
+                  </li>
+                  <li>
+                    <h3>Transact</h3>
+                    <p>They close the deal and note what was sold.</p>
+                    <ul><li>Paid</li><li>Closed won</li><li>Closed lost</li></ul>
+                  </li>
+                </ol>
+              </div>
+              <figcaption>How businesses use labels across a customer conversation. Message volume peaks early, when sorting matters most.</figcaption>
+            </figure>
+            <p>But Labels depended on the owner tagging every chat by hand. Busy owners don’t do that. They’re cooking, driving or serving the next customer, so the labels went stale and the chat list stayed a mess.</p>
+          </section>
+
+          <section id="gaps">
+            <h2>Where Labels fell short</h2>
+            <p>Beyond manual tagging, three problems kept coming up.</p>
+            <div class="trio">
+              <div>
+                <span class="eyebrow">Mental models</span>
+                <h3>Two apps, two ideas</h3>
+                <ul class="plain-list">
+                  <li>The Business app said “add a label to a chat.” WhatsApp said “add chats to a list.”</li>
+                  <li>Names, icons and visuals were different for the same job.</li>
+                  <li>Many owners start on WhatsApp, so switching apps meant relearning.</li>
+                </ul>
+              </div>
+              <div>
+                <span class="eyebrow">Power users</span>
+                <h3>The busiest users hit walls</h3>
+                <ul class="plain-list">
+                  <li>Default filters like Unread and Groups couldn’t be removed or reordered.</li>
+                  <li>Their own labels were hidden at the end of a horizontal scroll.</li>
+                  <li>It was hard to tell which label was on a chat after a teammate took over.</li>
+                </ul>
+              </div>
+              <div>
+                <span class="eyebrow">Platforms</span>
+                <h3>Different on iOS and Android</h3>
+                <ul class="plain-list">
+                  <li>Labels looked different on each platform.</li>
+                  <li>iOS couldn’t filter chats by custom labels.</li>
+                  <li>Labeling many chats at once only worked on Android.</li>
+                </ul>
+              </div>
+            </div>
+            <figure class="figure">
+              <div class="figure-media figure-draw">
+                <div class="models">
+                  <div class="model">
+                    <span class="eyebrow">Business app, before</span>
+                    <h3>Add a label to a chat</h3>
+                    <div class="model-viz" aria-hidden="true">
+                      <div class="model-chat"><i></i>Angel Ramirez</div>
+                      <span class="model-arrow">+</span>
+                      <span class="model-tag">Lead</span>
+                    </div>
+                    <p>A tag on each chat. Easy to forget, and hard to see later.</p>
+                  </div>
+                  <div class="model is-chosen">
+                    <span class="eyebrow">WhatsApp, and now both apps</span>
+                    <h3>Add chats to a list</h3>
+                    <div class="model-viz" aria-hidden="true">
+                      <div class="model-list">
+                        <b>Lead</b>
+                        <div class="model-chat"><i></i>Angel Ramirez</div>
+                        <div class="model-chat"><i></i>Bryan Willis</div>
+                        <div class="model-chat"><i></i>Maria Torres</div>
+                      </div>
+                    </div>
+                    <p>A place to go. One tap at the top of Chats shows everyone in it.</p>
+                  </div>
+                </div>
+              </div>
+              <figcaption>The same job, two mental models. We moved the Business app to the one people already knew from WhatsApp.</figcaption>
+            </figure>
           </section>
 
           <section id="role">
@@ -117,7 +218,66 @@
             <h3>Automatic Events</h3>
             <p>Automatic Events notices the key moments in a customer conversation and keeps track of them for the business. Instead of asking owners to remember where every customer stands, the app does the bookkeeping in the background.</p>
             <h3>From Labels to Lists</h3>
-            <p>Lists replaced Labels as the home for customer organization. Owners can build their own lists, and the app can create and fill lists for them using Automatic Events. Lists sit right at the top of the chat list, so getting to “customers waiting on me” is one tap, not a search.</p>
+            <p>Lists replaced Labels as the home for customer organization. Owners can build their own lists, start from suggestions made for businesses, or let the app fill lists for them using Automatic Events. All of them work the same way, as filters at the top of Chats.</p>
+            <figure class="figure">
+              <div class="figure-media figure-draw">
+                <div class="kinds">
+                  <div><b>Your lists</b><span>Made by the owner, for how they work.</span><ul><li>Qualified lead</li><li>Wednesday</li></ul></div>
+                  <div><b>Suggested lists</b><span>Ready-made for common business needs.</span><ul><li>New order</li><li>Paid</li></ul></div>
+                  <div><b>Automatic lists</b><span>Fill themselves based on rules.</span><ul><li>Unread</li><li>Groups</li></ul></div>
+                  <div><b>Favorites</b><span>The people who matter most.</span><ul><li>Favorites</li></ul></div>
+                </div>
+                <div class="kinds-base">One Lists system</div>
+              </div>
+              <figcaption>Four kinds of lists, one system underneath, so new features can build on it instead of adding another way to organize.</figcaption>
+            </figure>
+          </section>
+
+          <section id="design">
+            <h2>The design</h2>
+            <h3>Add chats to a list from anywhere</h3>
+            <p>Owners can add a chat to a list from the chat list, from inside the conversation, or by picking a few chats at once. Suggestions for businesses sit right under their own lists, so a good starting point is always one tap away.</p>
+            <figure class="figure">
+              <div class="figure-media figure-stage phone-shots" style="--n: 3">
+                <figure>
+                  <div class="float-phone"><video data-autoplay muted loop playsinline preload="none" poster="../assets/img/wa-lists-add-chats-poster.jpg" aria-label="Selecting a chat and adding it to the Lead list"><source data-src="../assets/video/wa-lists-add-chats.mp4" type="video/mp4"></video></div>
+                  <figcaption>From the chat list</figcaption>
+                </figure>
+                <figure>
+                  <div class="float-phone"><video data-autoplay muted loop playsinline preload="none" poster="../assets/img/wa-lists-add-suggested-poster.jpg" aria-label="Adding a chat to the suggested Paid list"><source data-src="../assets/video/wa-lists-add-suggested.mp4" type="video/mp4"></video></div>
+                  <figcaption>With suggestions for businesses</figcaption>
+                </figure>
+                <figure>
+                  <div class="float-phone"><video data-autoplay muted loop playsinline preload="none" poster="../assets/img/wa-lists-add-in-chat-poster.jpg" aria-label="Adding a contact to a list from inside the chat"><source data-src="../assets/video/wa-lists-add-in-chat.mp4" type="video/mp4"></video></div>
+                  <figcaption>From inside a chat</figcaption>
+                </figure>
+              </div>
+            </figure>
+            <h3>Create and manage lists in a few taps</h3>
+            <p>A new list only needs a name. Owners can create one on its own or in the middle of adding a chat, without losing their place. Long-pressing the filters at the top of Chats lets them edit, delete or reorder lists, including the defaults they don’t use.</p>
+            <figure class="figure">
+              <div class="figure-media figure-stage phone-shots" style="--n: 3">
+                <figure>
+                  <div class="float-phone"><video data-autoplay muted loop playsinline preload="none" poster="../assets/img/wa-lists-create-poster.jpg" aria-label="Creating a New client list and adding people to it"><source data-src="../assets/video/wa-lists-create.mp4" type="video/mp4"></video></div>
+                  <figcaption>Create a list and add people</figcaption>
+                </figure>
+                <figure>
+                  <div class="float-phone"><video data-autoplay muted loop playsinline preload="none" poster="../assets/img/wa-lists-create-while-adding-poster.jpg" aria-label="Creating a new list while adding a chat to a list"><source data-src="../assets/video/wa-lists-create-while-adding.mp4" type="video/mp4"></video></div>
+                  <figcaption>Create one while adding a chat</figcaption>
+                </figure>
+                <figure>
+                  <div class="float-phone"><video data-autoplay muted loop playsinline preload="none" poster="../assets/img/wa-lists-manage-poster.jpg" aria-label="Long-pressing the filters to edit, delete and reorder lists"><source data-src="../assets/video/wa-lists-manage.mp4" type="video/mp4"></video></div>
+                  <figcaption>Long-press to edit or reorder</figcaption>
+                </figure>
+              </div>
+            </figure>
+            <h3>Always one tap away</h3>
+            <p>Lists live as filters at the top of Chats, so getting to “customers waiting on me” is one tap, not a search. The filters scroll out of the way to give the chats room, and come back with a swipe down.</p>
+            <figure class="figure">
+              <div class="figure-media figure-stage">
+                <div class="float-phone" style="aspect-ratio: 718 / 1598"><video data-autoplay muted loop playsinline preload="none" poster="../assets/img/wa-lists-filters-poster.jpg" aria-label="Scrolling Chats, with list filters appearing on a swipe down"><source data-src="../assets/video/wa-lists-filters.mp4" type="video/mp4"></video></div>
+              </div>
+            </figure>
           </section>
 
           <section id="decisions">
@@ -128,8 +288,16 @@
                 <p>Manual tagging was the root problem, so automation became the default and manual organizing the backup. Structure shows up on its own while owners run their business.</p>
               </li>
               <li>
+                <h3>One mental model across WhatsApp</h3>
+                <p>Many owners use WhatsApp before they switch to the Business app. So we used the same idea, names and icons as WhatsApp’s Lists, and added suggestions for businesses on top. Nothing to relearn.</p>
+              </li>
+              <li>
                 <h3>A place to go, not a tag to remember</h3>
                 <p>A label is metadata you forget about. A list is somewhere you return to every day. Putting lists in the chat list itself made organization part of the daily workflow.</p>
+              </li>
+              <li>
+                <h3>Give power users control</h3>
+                <p>The businesses that rely on lists most were the ones hitting walls. They can now reorder lists, hide the defaults they don’t use, and manage everything from the filters they already look at.</p>
               </li>
               <li>
                 <h3>Keep owners in control</h3>
