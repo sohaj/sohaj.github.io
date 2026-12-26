@@ -30,8 +30,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap">
-  <link rel="stylesheet" href="../css/site.css?v=d4ad2862">
-  <script defer src="../js/site.js?v=d4ad2862"></script>
+  <link rel="stylesheet" href="../css/site.css?v=1c729ecc">
+  <script defer src="../js/site.js?v=1c729ecc"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -86,7 +86,10 @@
           <ol>
             <li><a href="#tldr">TL;DR</a></li>
             <li><a href="#context">An ad with two owners</a></li>
+            <li><a href="#problems">Advertiser problems</a></li>
+            <li><a href="#strategy">Strategy</a></li>
             <li><a href="#vision">One shared picture</a></li>
+            <li><a href="#journey">What I led</a></li>
             <li><a href="#setup">Ad setup</a></li>
             <li><a href="#hub">Partnership ads hub</a></li>
             <li><a href="#format">A top ad format</a></li>
@@ -97,31 +100,144 @@
           <section id="tldr">
             <div class="tldr">
               <span class="eyebrow">TL;DR</span>
-              <p>I was the design lead for Partnership Ads for three years. A clickable vision I built was shared by Meta’s CPO at a company Q&amp;A and helped us get a dedicated team. From there I aligned Instagram, Facebook and Monetization on one direction, redesigned how Partnership Ads are set up in Ads Manager, and helped build the Partnership ads hub that Meta launched at Advertising Week 2024. In 2023 we beat our revenue goal with $200M+ in estimated business value, revenue grew roughly 2× year over year, and the collection format I designed for dynamic ads became one of Meta’s best performing.</p>
+              <p>I was the design lead for Partnership Ads for three years. I made the case for moving creator marketing from organic posts to ads, and a clickable vision I built was shared by Meta’s CPO at a company Q&amp;A and helped us get a dedicated team. From there I set design principles and aligned Instagram, Facebook and Monetization on one direction, redesigned how Partnership Ads are set up in Ads Manager, and helped build the Partnership ads hub that Meta launched at Advertising Week 2024. In 2023 we beat our revenue goal with $200M+ in estimated business value, revenue grew roughly 2× year over year, and the collection format I designed for dynamic ads became one of Meta’s best performing.</p>
             </div>
           </section>
 
           <section id="context">
             <h2>An ad with two owners</h2>
             <p>A Partnership Ad runs from both a brand’s and a creator’s account. People trust the creators they follow, so these ads feel more natural and usually perform better.</p>
+            <figure class="figure">
+              <div class="figure-media figure-stage">
+                <div class="anatomy">
+                  <div class="anatomy-device">
+                    <div class="anatomy-frame"><img src="../assets/img/partnership-ads-collection.jpg" alt="A Partnership Ad on Instagram from a creator and a skincare brand." loading="lazy"></div>
+                    <span class="anatomy-pin" style="--y: 16%">1</span>
+                    <span class="anatomy-pin" style="--y: 42%">2</span>
+                    <span class="anatomy-pin" style="--y: 73%">3</span>
+                  </div>
+                  <ol class="anatomy-key">
+                    <li><span class="anatomy-pin">1</span><div><b>Dual header</b><span>Both the creator and the brand, each linked to their profile, so people know who’s behind the ad.</span></div></li>
+                    <li><span class="anatomy-pin">2</span><div><b>The creator’s content</b><span>Made by the creator, in their own voice, so it feels like a post rather than an ad.</span></div></li>
+                    <li><span class="anatomy-pin">3</span><div><b>The brand’s goal</b><span>Products and a clear call to action, so the ad can drive sales, not just awareness.</span></div></li>
+                  </ol>
+                </div>
+              </div>
+              <figcaption>Anatomy of a Partnership Ad: one ad, two owners.</figcaption>
+            </figure>
+            <p>The product started as Branded Content Ads. Renaming it Partnership Ads marked a bigger shift: from awareness and engagement toward goals like sales and app installs.</p>
             <p>But the product had grown one feature at a time. Brands, agencies and creators each saw a different piece of it, and every new format added more edge cases. Without a shared picture of where we were going, each team was polishing its own step, and nobody owned the whole journey.</p>
+          </section>
+
+          <section id="problems">
+            <h2>Why brands struggled to turn creators into ads</h2>
+            <p>Talking to advertisers and digging into the data, the same three problems kept coming up.</p>
+            <div class="trio">
+              <div>
+                <span class="eyebrow">Ad-first sourcing</span>
+                <h3>Creator content wasn’t made for ads</h3>
+                <ul class="plain-list">
+                  <li>Only a tiny share of creator content ever became an ad.</li>
+                  <li>Finding smaller creators took a lot of time.</li>
+                  <li>It was hard to find creators making authentic, ad-ready content.</li>
+                </ul>
+              </div>
+              <div>
+                <span class="eyebrow">Simpler ad setup</span>
+                <h3>Setting up the ad was complex</h3>
+                <ul class="plain-list">
+                  <li>Most advertisers dropped off before publishing.</li>
+                  <li>Dynamic ads didn’t work with creators at all.</li>
+                  <li>Managing partner content outside Meta led to errors.</li>
+                </ul>
+              </div>
+              <div>
+                <span class="eyebrow">A faster flywheel</span>
+                <h3>A long process with low return</h3>
+                <ul class="plain-list">
+                  <li>Working with a single creator took weeks.</li>
+                  <li>Contracts added even more back and forth.</li>
+                  <li>Creators often missed campaign timelines.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section id="strategy">
+            <h2>The bet: move creator marketing from organic to ads</h2>
+            <p>Most of what brands spent on creators went to organic posts, paid outside of Meta’s ad tools. Paid media budgets are many times larger, and ads are where Meta is strongest. So the strategic goal was to shift creator marketing from organic teams to ads teams.</p>
+            <figure class="figure">
+              <div class="figure-media figure-draw">
+                <svg class="strategy-svg" viewBox="0 0 800 400" role="img" aria-label="A small circle for organic creator budgets overlapping a much larger circle for paid media budgets, with an arrow showing the shift from organic to ads.">
+                  <text class="t-label" x="230" y="60" text-anchor="middle">Organic creator budgets</text>
+                  <text class="t-sub" x="230" y="82" text-anchor="middle">Posts paid for outside ad tools</text>
+                  <text class="t-label" x="540" y="30" text-anchor="middle">Paid media budgets</text>
+                  <text class="t-sub" x="540" y="52" text-anchor="middle">Many times larger</text>
+                  <circle class="c-organic" cx="230" cy="220" r="95"/>
+                  <circle class="c-ads" cx="540" cy="220" r="150"/>
+                  <text class="t-in" x="230" y="226" text-anchor="middle">Organic</text>
+                  <text class="t-in t-in--ads" x="560" y="226" text-anchor="middle">Ads</text>
+                  <path class="arrow" d="M245 330 C 320 390, 420 390, 470 350" marker-end="url(#pa-arrow)"/>
+                  <defs><marker id="pa-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="arrow-head"/></marker></defs>
+                  <text class="t-sub" x="360" y="396" text-anchor="middle">The shift we designed for</text>
+                </svg>
+              </div>
+              <figcaption>Where creator marketing money sat, and where we wanted it to go. Not to scale.</figcaption>
+            </figure>
+            <p>To make the case, I ran a competitive analysis of the creator marketing industry and presented it to Meta’s VP of Monetization. It looked at why creators create (only some are in it to build a business, and those are the creators brands can partner with) and how every major platform helps creators earn. Teams across the company still use it for creator initiatives.</p>
           </section>
 
           <section id="vision">
             <h2>Giving everyone the same picture</h2>
             <p>When I took over design in 2022, there was no dedicated engineering team and no agreed direction. So my first job wasn’t a screen. It was getting leadership and every feature team to see the same future.</p>
             <p>I built a prototype of the full experience for brands and creators. It made the idea easy to react to instead of debate. Meta’s CPO shared it at a company Q&amp;A, it helped us get engineers to build it, and Partnership Ads became a regular part of quarterly reviews with Monetization leadership.</p>
+            <p>Later, I co-led a multi-year north star vision for creator marketing with the Instagram team, and defined the interface strategy behind it. One big idea: bring content management onto Meta’s tools, so brands and creators stop juggling posts, permissions and codes in spreadsheets and messages. It was presented to Instagram and Monetization leadership and shared with Meta’s CPO.</p>
             <p>A vision only sticks if the teams building it agree on it. I led design workshops across Instagram, Facebook and Monetization to align product and design direction, working through how a creator and a brand should show up in every format and surface.</p>
             <figure class="figure">
               <div class="figure-media"><img src="../assets/img/partnership-ads-workshop.jpg" alt="A Figma board from a workshop, mapping how creator identity appears across Feed, Reels and Stories ad formats, with votes on the preferred options." loading="lazy"></div>
               <figcaption>From one of the workshops: mapping how the creator and brand show up across Feed, Reels and Stories, and voting on the direction together.</figcaption>
             </figure>
+            <p>To keep every team’s decisions pointing the same way, I defined design principles that worked across Instagram and Facebook:</p>
+            <ol class="decisions">
+              <li><h3>Build for scale</h3><p>Support every placement, and more creator content in a single carousel ad.</p></li>
+              <li><h3>Reduce creator risk</h3><p>Avoid anything ambiguous, especially when several creators appear in one ad.</p></li>
+              <li><h3>Be consistent</h3><p>Build on Partnership Ad formats that people and creators already know.</p></li>
+              <li><h3>Be clear about who’s behind the ad</h3><p>A dual header for every partnership, linking to the partner’s profile.</p></li>
+              <li><h3>Automation first</h3><p>Let ranking pick the right content for each person, with formats flexible enough to support it.</p></li>
+            </ol>
             <p>I split the three-year vision into milestones each team could own, so we shipped something real every half. Along the way I mentored the designers on the team as their scope grew, from single Ads Manager projects to experiences that span Ads Manager, Commerce Manager and Instagram.</p>
+          </section>
+
+          <section id="journey">
+            <h2>Seven initiatives across the advertiser journey</h2>
+            <p>I mapped what advertisers need at each stage of working with creators, then led design for the initiatives that removed the biggest blockers.</p>
+            <ol class="journey">
+              <li class="is-quiet"><h3>Awareness</h3><p>Knowing creator ads are an option</p></li>
+              <li><h3>Discovery and dealmaking</h3><p>“Help me find creators who fit my campaign.”</p><ul><li>Creator marketplace</li></ul></li>
+              <li><h3>Creative production</h3><p>“Help me get creators to make ads that perform.”</p><ul><li>Ad partnerships tool</li><li>Avatar ads (test)</li></ul></li>
+              <li><h3>Campaign setup</h3><p>“Help me set up and run my campaigns.”</p><ul><li>Partnership ads creation</li><li>Content eligibility and error fixing</li><li>Dynamic Partnership ads format</li></ul></li>
+              <li><h3>Performance</h3><p>“Help me drive and measure my return.”</p><ul><li>Creator trust signals</li></ul></li>
+              <li class="is-quiet"><h3>Creator payment</h3><p>Paying creators a fair value for their work</p></li>
+            </ol>
           </section>
 
           <section id="setup">
             <h2>Designing for two people at once</h2>
             <p>Most ad tools assume one advertiser. Here there are two: the brand paying for the ad and the creator whose name is on it. Before the redesign, setting up a Partnership Ad meant hunting for permissions, post codes and partner accounts across different places.</p>
+            <p>The old flow asked advertisers to pick two identities and find a post before they could even see their ad, and most gave up along the way. I wrote an ad setup strategy with five changes to cut drop-off at every step, starting with making Partnership Ads easy to find in the first place.</p>
+            <figure class="figure">
+              <div class="figure-media figure-draw">
+                <svg class="funnel-svg" viewBox="0 0 800 230" role="img" aria-label="The old ad setup flow in five steps, with the share of advertisers shrinking sharply at the first steps.">
+                  <defs><linearGradient id="pa-funnel" x1="0" x2="1"><stop offset="0" class="f-a"/><stop offset="1" class="f-b"/></linearGradient></defs>
+                  <path d="M40 150 L40 20 C 140 30, 180 100, 220 112 L400 124 L580 132 L760 138 L760 150 Z" fill="url(#pa-funnel)"/>
+                  <line class="base" x1="40" y1="150" x2="760" y2="150"/>
+                  <g class="dots"><circle cx="40" cy="150" r="6"/><circle cx="220" cy="150" r="6"/><circle cx="400" cy="150" r="6"/><circle cx="580" cy="150" r="6"/><circle class="end" cx="760" cy="150" r="7"/></g>
+                  <g class="t-sub"><text x="40" y="182" text-anchor="start">Entry point</text><text x="220" y="182" text-anchor="middle">First identity</text><text x="400" y="182" text-anchor="middle">Second identity</text><text x="580" y="182" text-anchor="middle">Content</text><text x="760" y="182" text-anchor="end">Publish</text></g>
+                  <text class="t-label" x="120" y="214" text-anchor="middle">Biggest drop</text>
+                </svg>
+              </div>
+              <figcaption>The old setup flow: advertisers left at every step before publishing, most of all at the start. Not to scale.</figcaption>
+            </figure>
             <p>I redesigned ad setup in Ads Manager around that partnership. One switch turns an ad into a Partnership Ad. From there, brands can pick a partner’s post, manage every partnership request and its status in one place, and choose both identities that appear on the ad.</p>
             <figure class="figure">
               <div class="figure-media">
@@ -153,7 +269,7 @@
 
           <section id="format">
             <h2>Improving the ad, not just the tool</h2>
-            <p>A smoother creation flow only matters if the ads perform. I designed the collection format for Partnership Ads with dynamic ads: the creator’s video on top, and products from the brand’s catalog right underneath, ready to shop. It became one of Meta’s best performing ad formats.</p>
+            <p>A smoother creation flow only matters if the ads perform. Dynamic ads, which pull products from a brand’s catalog, didn’t work with creators at all. I designed the dynamic Partnership ads format in a collection layout: the creator’s video on top, and products from the brand’s catalog right underneath, ready to shop. It became one of Meta’s best performing ad formats.</p>
             <figure class="figure">
               <div class="figure-media figure-stage">
                 <div class="float-phone"><img src="../assets/img/partnership-ads-collection.jpg" alt="A Partnership Ad on Instagram from a creator and a skincare brand, with a row of shoppable products under the video and a Shop now button." loading="lazy"></div>
@@ -171,7 +287,7 @@
               <div class="metric"><strong>Launched</strong><span>Partnership ads hub at Advertising Week 2024</span></div>
             </div>
             <p>A patchwork of features became a product with one direction and its own team. Much of the 2023 revenue came from the campaign setup work I led.</p>
-            <p>The bigger change was in how brands work with creators. Moving creator content from organic posts to ads first changed how brands plan budgets, structure teams and run creator programs. Every design decision we made shaped how that industry operates.</p>
+            <p>The bigger change was in how brands work with creators. As creator content moved from organic posts to ads, brands started changing how they plan budgets, structure teams and run creator programs. Every design decision we made shaped how that industry operates.</p>
             <p>The biggest lesson I took with me: a prototype people can click moves an organization faster than any deck.</p>
             <div class="callout">I’ve left out internal numbers and kept details high level. Happy to walk you through the full story live. <a href="mailto:sohaj.1991@gmail.com">Email me</a>.</div>
           </section>
