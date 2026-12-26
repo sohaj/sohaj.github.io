@@ -656,7 +656,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.02em; line-heig
 .metric span { display: block; margin-top: 4px; font-size: 14px; color: var(--ink-3); line-height: 1.4; }
 
 .figure { margin: 32px 0; }
-.figure-media { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); }
+.figure-media { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); }
 .figure-media img, .figure-media video { width: 100%; height: auto; }
 .figure-media iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
 .figure-media--phone { display: grid; place-items: center; padding: clamp(24px, 3vw, 48px); }
