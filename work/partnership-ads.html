@@ -30,10 +30,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap">
-  <link rel="stylesheet" href="../css/site.css?v=1c729ecc">
-  <script defer src="../js/site.js?v=1c729ecc"></script>
+  <link rel="stylesheet" href="../css/site.css?v=33817811">
+  <script defer src="../js/site.js?v=33817811"></script>
 </head>
-<body>
+<body class="theme-ig">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="nav">
@@ -109,21 +109,23 @@
             <p>A Partnership Ad runs from both a brand’s and a creator’s account. People trust the creators they follow, so these ads feel more natural and usually perform better.</p>
             <figure class="figure">
               <div class="figure-media figure-stage">
-                <div class="anatomy">
+                <div class="anatomy" data-anatomy>
                   <div class="anatomy-device">
-                    <div class="anatomy-frame"><img src="../assets/img/partnership-ads-collection.jpg" alt="A Partnership Ad on Instagram from a creator and a skincare brand." loading="lazy"></div>
-                    <span class="anatomy-pin" style="--y: 16%">1</span>
-                    <span class="anatomy-pin" style="--y: 42%">2</span>
-                    <span class="anatomy-pin" style="--y: 73%">3</span>
+                    <div class="anatomy-frame">
+                      <img src="../assets/img/partnership-ads-anatomy.jpg" alt="A Partnership Ad on Instagram from a skincare brand and a creator, with both names in the header." loading="lazy">
+                      <span class="anatomy-zone" data-zone="1" style="--t: 12.4%; --h: 6.4%"></span>
+                      <span class="anatomy-zone" data-zone="2" style="--t: 18.8%; --h: 44.6%"></span>
+                      <span class="anatomy-zone" data-zone="3" style="--t: 63.4%; --h: 4.6%"></span>
+                    </div>
                   </div>
                   <ol class="anatomy-key">
-                    <li><span class="anatomy-pin">1</span><div><b>Dual header</b><span>Both the creator and the brand, each linked to their profile, so people know who’s behind the ad.</span></div></li>
-                    <li><span class="anatomy-pin">2</span><div><b>The creator’s content</b><span>Made by the creator, in their own voice, so it feels like a post rather than an ad.</span></div></li>
-                    <li><span class="anatomy-pin">3</span><div><b>The brand’s goal</b><span>Products and a clear call to action, so the ad can drive sales, not just awareness.</span></div></li>
+                    <li><button type="button" data-zone="1"><span class="anatomy-pin">1</span><span><b>Dual header</b><span>Both the brand and the creator, each linked to their profile, so people know who’s behind the ad.</span></span></button></li>
+                    <li><button type="button" data-zone="2"><span class="anatomy-pin">2</span><span><b>The creator’s content</b><span>Made by the creator, in their own voice, so it feels like a post rather than an ad.</span></span></button></li>
+                    <li><button type="button" data-zone="3"><span class="anatomy-pin">3</span><span><b>The brand’s goal</b><span>A clear call to action, so the ad can drive sales, not just awareness.</span></span></button></li>
                   </ol>
                 </div>
               </div>
-              <figcaption>Anatomy of a Partnership Ad: one ad, two owners.</figcaption>
+              <figcaption>Anatomy of a Partnership Ad: one ad, two owners. Hover or tap each part.</figcaption>
             </figure>
             <p>The product started as Branded Content Ads. Renaming it Partnership Ads marked a bigger shift: from awareness and engagement toward goals like sales and app installs.</p>
             <p>But the product had grown one feature at a time. Brands, agencies and creators each saw a different piece of it, and every new format added more edge cases. Without a shared picture of where we were going, each team was polishing its own step, and nobody owned the whole journey.</p>
@@ -168,19 +170,16 @@
             <p>Most of what brands spent on creators went to organic posts, paid outside of Meta’s ad tools. Paid media budgets are many times larger, and ads are where Meta is strongest. So the strategic goal was to shift creator marketing from organic teams to ads teams.</p>
             <figure class="figure">
               <div class="figure-media figure-draw">
-                <svg class="strategy-svg" viewBox="0 0 800 400" role="img" aria-label="A small circle for organic creator budgets overlapping a much larger circle for paid media budgets, with an arrow showing the shift from organic to ads.">
-                  <text class="t-label" x="230" y="60" text-anchor="middle">Organic creator budgets</text>
-                  <text class="t-sub" x="230" y="82" text-anchor="middle">Posts paid for outside ad tools</text>
-                  <text class="t-label" x="540" y="30" text-anchor="middle">Paid media budgets</text>
-                  <text class="t-sub" x="540" y="52" text-anchor="middle">Many times larger</text>
-                  <circle class="c-organic" cx="230" cy="220" r="95"/>
-                  <circle class="c-ads" cx="540" cy="220" r="150"/>
-                  <text class="t-in" x="230" y="226" text-anchor="middle">Organic</text>
-                  <text class="t-in t-in--ads" x="560" y="226" text-anchor="middle">Ads</text>
-                  <path class="arrow" d="M245 330 C 320 390, 420 390, 470 350" marker-end="url(#pa-arrow)"/>
-                  <defs><marker id="pa-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="arrow-head"/></marker></defs>
-                  <text class="t-sub" x="360" y="396" text-anchor="middle">The shift we designed for</text>
-                </svg>
+                <div class="bubbles" data-bubbles>
+                  <button type="button" class="bubble bubble--organic" data-note="Brands paid creators directly for posts, outside of Meta’s ad tools. Hard to target, measure or scale.">
+                    <span class="bubble-label">Organic</span><span class="bubble-sub">Where creator budgets sat</span>
+                  </button>
+                  <svg class="bubbles-flow" viewBox="0 0 160 80" aria-hidden="true"><path id="pa-flow" d="M4 60 C 50 0, 110 0, 156 40"/><circle r="3.5"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#pa-flow"/></animateMotion></circle><circle r="3.5"><animateMotion dur="2.8s" begin="0.93s" repeatCount="indefinite"><mpath href="#pa-flow"/></animateMotion></circle><circle r="3.5"><animateMotion dur="2.8s" begin="1.86s" repeatCount="indefinite"><mpath href="#pa-flow"/></animateMotion></circle></svg>
+                  <button type="button" class="bubble bubble--paid" data-note="Paid media budgets are many times larger, and this is where Meta is strongest: targeting, measurement and scale.">
+                    <span class="bubble-label">Paid</span><span class="bubble-sub">Where we wanted them</span>
+                  </button>
+                </div>
+                <p class="viz-note" data-bubbles-note aria-live="polite">Hover or tap a circle to see why.</p>
               </div>
               <figcaption>Where creator marketing money sat, and where we wanted it to go. Not to scale.</figcaption>
             </figure>
@@ -224,19 +223,25 @@
           <section id="setup">
             <h2>Designing for two people at once</h2>
             <p>Most ad tools assume one advertiser. Here there are two: the brand paying for the ad and the creator whose name is on it. Before the redesign, setting up a Partnership Ad meant hunting for permissions, post codes and partner accounts across different places.</p>
-            <p>The old flow asked advertisers to pick two identities and find a post before they could even see their ad, and most gave up along the way. I wrote an ad setup strategy with five changes to cut drop-off at every step, starting with making Partnership Ads easy to find in the first place.</p>
+            <p>The old flow asked advertisers to pick two identities and find a post before they could even see their ad, and most gave up along the way. I wrote an ad setup strategy with a change for every step, starting with making Partnership Ads easy to find in the first place.</p>
             <figure class="figure">
               <div class="figure-media figure-draw">
-                <svg class="funnel-svg" viewBox="0 0 800 230" role="img" aria-label="The old ad setup flow in five steps, with the share of advertisers shrinking sharply at the first steps.">
-                  <defs><linearGradient id="pa-funnel" x1="0" x2="1"><stop offset="0" class="f-a"/><stop offset="1" class="f-b"/></linearGradient></defs>
-                  <path d="M40 150 L40 20 C 140 30, 180 100, 220 112 L400 124 L580 132 L760 138 L760 150 Z" fill="url(#pa-funnel)"/>
-                  <line class="base" x1="40" y1="150" x2="760" y2="150"/>
-                  <g class="dots"><circle cx="40" cy="150" r="6"/><circle cx="220" cy="150" r="6"/><circle cx="400" cy="150" r="6"/><circle cx="580" cy="150" r="6"/><circle class="end" cx="760" cy="150" r="7"/></g>
-                  <g class="t-sub"><text x="40" y="182" text-anchor="start">Entry point</text><text x="220" y="182" text-anchor="middle">First identity</text><text x="400" y="182" text-anchor="middle">Second identity</text><text x="580" y="182" text-anchor="middle">Content</text><text x="760" y="182" text-anchor="end">Publish</text></g>
-                  <text class="t-label" x="120" y="214" text-anchor="middle">Biggest drop</text>
-                </svg>
+                <div class="funnel" data-funnel>
+                  <div class="funnel-cols">
+                  <button type="button" class="funnel-col" style="--v: 100%" data-step="1" data-title="Entry point" data-before="Partnership ads were buried inside the identity settings, so many advertisers never found them." data-after="Its own card with a single switch, right at the top of the ad."><span class="funnel-bar"></span><span class="funnel-name">Entry point</span></button>
+                  <button type="button" class="funnel-col" style="--v: 44%" data-step="2" data-title="First identity" data-before="Advertisers had to set up their own identity again before anything else." data-after="The brand’s identity is filled in for them."><span class="funnel-bar"></span><span class="funnel-name">First identity</span></button>
+                  <button type="button" class="funnel-col" style="--v: 30%" data-step="3" data-title="Second identity" data-before="Finding a partner meant leaving Ads Manager to chase permissions." data-after="Every partnership and its status in one place."><span class="funnel-bar"></span><span class="funnel-name">Second identity</span></button>
+                  <button type="button" class="funnel-col" style="--v: 22%" data-step="4" data-title="Content" data-before="Locating the right post needed codes and IDs shared over messages." data-after="Pick a partner’s post directly, or paste an ad code."><span class="funnel-bar"></span><span class="funnel-name">Content</span></button>
+                  <button type="button" class="funnel-col" style="--v: 18%" data-step="5" data-title="Publish" data-before="Errors showed up at the very end, after all the work." data-after="Issues are flagged early, where they can be fixed."><span class="funnel-bar"></span><span class="funnel-name">Publish</span></button>
+                  </div>
+                  <div class="funnel-detail" aria-live="polite">
+                    <span class="eyebrow" data-f-step>Step 1 · Entry point</span>
+                    <p><b>Why people left</b><span data-f-before>Partnership ads were buried inside the identity settings, so many advertisers never found them.</span></p>
+                    <p><b>What we changed</b><span data-f-after>Its own card with a single switch, right at the top of the ad.</span></p>
+                  </div>
+                </div>
               </div>
-              <figcaption>The old setup flow: advertisers left at every step before publishing, most of all at the start. Not to scale.</figcaption>
+              <figcaption>The old setup flow, and the change at each step. Bars show how many advertisers were left at each step. Illustrative, not to scale.</figcaption>
             </figure>
             <p>I redesigned ad setup in Ads Manager around that partnership. One switch turns an ad into a Partnership Ad. From there, brands can pick a partner’s post, manage every partnership request and its status in one place, and choose both identities that appear on the ad.</p>
             <figure class="figure">

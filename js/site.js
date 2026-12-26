@@ -102,6 +102,65 @@
     growEl.addEventListener('pointerleave', function () { growEl.classList.remove('is-lit'); });
   }
 
+  /* ---------- Case study diagrams: hover, focus or tap to explore ---------- */
+  function onPick(el, fn) {
+    el.addEventListener('mouseenter', fn);
+    el.addEventListener('focus', fn);
+    el.addEventListener('click', fn);
+  }
+
+  document.querySelectorAll('[data-anatomy]').forEach(function (fig) {
+    var buttons = fig.querySelectorAll('button[data-zone]');
+    var zones = fig.querySelectorAll('.anatomy-zone');
+    var current = 0;
+    var timer = null;
+    function show(n) {
+      current = n;
+      buttons.forEach(function (b) { b.classList.toggle('is-on', b.dataset.zone === String(n)); });
+      zones.forEach(function (z) { z.classList.toggle('is-on', z.dataset.zone === String(n)); });
+    }
+    function stop() { clearInterval(timer); timer = null; }
+    buttons.forEach(function (b) { onPick(b, function () { stop(); show(Number(b.dataset.zone)); }); });
+    show(1);
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    var interacted = false;
+    fig.addEventListener('pointerdown', function () { interacted = true; });
+    fig.addEventListener('mouseenter', function () { interacted = true; stop(); });
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && !interacted && !timer) {
+          timer = setInterval(function () { show(current % buttons.length + 1); }, 2800);
+        } else if (!entry.isIntersecting) stop();
+      });
+    }, { threshold: 0.5 }).observe(fig);
+  });
+
+  document.querySelectorAll('[data-bubbles]').forEach(function (wrap) {
+    var note = wrap.parentElement.querySelector('[data-bubbles-note]');
+    var bubbles = wrap.querySelectorAll('.bubble');
+    bubbles.forEach(function (b) {
+      onPick(b, function () {
+        bubbles.forEach(function (x) { x.classList.toggle('is-on', x === b); });
+        if (note) note.textContent = b.dataset.note;
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-funnel]').forEach(function (fig) {
+    var cols = fig.querySelectorAll('.funnel-col');
+    var stepEl = fig.querySelector('[data-f-step]');
+    var beforeEl = fig.querySelector('[data-f-before]');
+    var afterEl = fig.querySelector('[data-f-after]');
+    function show(col) {
+      cols.forEach(function (c) { c.classList.toggle('is-on', c === col); });
+      stepEl.textContent = 'Step ' + col.dataset.step + ' · ' + col.dataset.title;
+      beforeEl.textContent = col.dataset.before;
+      afterEl.textContent = col.dataset.after;
+    }
+    cols.forEach(function (c) { onPick(c, function () { show(c); }); });
+    if (cols.length) show(cols[0]);
+  });
+
   /* ---------- Ask Sohaj's AI ---------- */
   var AI_ENDPOINT = 'https://curly-snow-5c1b.sohaj-1991.workers.dev';
   var dialog = document.getElementById('ask-dialog');
