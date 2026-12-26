@@ -30,8 +30,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap">
-  <link rel="stylesheet" href="../css/site.css?v=53c300c9">
-  <script defer src="../js/site.js?v=53c300c9"></script>
+  <link rel="stylesheet" href="../css/site.css?v=e0f59ae5">
+  <script defer src="../js/site.js?v=e0f59ae5"></script>
 </head>
 <body class="theme-wa">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -177,34 +177,39 @@
               </div>
             </div>
             <figure class="figure">
-              <div class="figure-media figure-draw">
-                <div class="models">
-                  <div class="model">
-                    <span class="eyebrow">Business app, before</span>
-                    <h3>Add a label to a chat</h3>
-                    <div class="model-viz" aria-hidden="true">
-                      <div class="model-chat"><i></i>Angel Ramirez</div>
-                      <span class="model-arrow">+</span>
-                      <span class="model-tag">Lead</span>
-                    </div>
-                    <p>A tag on each chat. Easy to forget, and hard to see later.</p>
+              <div class="figure-media figure-stage lvl">
+                <div class="lvl-side">
+                  <span class="eyebrow">Before: Labels</span>
+                  <div class="lvl-phone" aria-hidden="true">
+                    <div class="wa-status"><span>12:30</span></div>
+                    <div class="wa-title">Chats</div>
+                    <ul class="wa-rows">
+                      <li><i style="--c: #f4c7a1">AR</i><div><b>Angel Ramirez</b><span>I’m interested in learning more</span></div><em>09:20</em><span class="wa-tag" style="--c: #25a35a">Lead</span></li>
+                      <li><i style="--c: #a9d3f0">BW</i><div><b>Bryan Willis</b><span>Your gift should arrive today</span></div><em>09:01</em><span class="wa-tag" style="--c: #f5b13d">New order</span></li>
+                      <li><i style="--c: #f3b9c4">GL</i><div><b>Gustavo Lima</b><span>Thanks Gus, see you soon</span></div><em>Yesterday</em></li>
+                      <li><i style="--c: #c9b8f0">MT</i><div><b>Maria Torres</b><span>Can you share the price list?</span></div><em>Yesterday</em><span class="wa-tag" style="--c: #25a35a">Lead</span></li>
+                      <li><i style="--c: #f5dba0">KA</i><div><b>Khaled Al-Saleh</b><span>Thank you, it was delicious</span></div><em>Saturday</em><span class="wa-tag" style="--c: #53bdeb">Paid</span></li>
+                      <li><i style="--c: #a8dcc4">RA</i><div><b>Riina Adani</b><span>Do you deliver on weekends?</span></div><em>Friday</em><span class="wa-tag" style="--c: #25a35a">Lead</span></li>
+                    </ul>
                   </div>
-                  <div class="model is-chosen">
-                    <span class="eyebrow">WhatsApp, and now both apps</span>
-                    <h3>Add chats to a list</h3>
-                    <div class="model-viz" aria-hidden="true">
-                      <div class="model-list">
-                        <b>Lead</b>
-                        <div class="model-chat"><i></i>Angel Ramirez</div>
-                        <div class="model-chat"><i></i>Bryan Willis</div>
-                        <div class="model-chat"><i></i>Maria Torres</div>
-                      </div>
-                    </div>
-                    <p>A place to go. One tap at the top of Chats shows everyone in it.</p>
+                  <p>Each chat gets a tag. To find every lead, you scroll and look.</p>
+                </div>
+                <div class="lvl-side">
+                  <span class="eyebrow">After: Lists</span>
+                  <div class="lvl-phone" aria-hidden="true">
+                    <div class="wa-status"><span>12:30</span></div>
+                    <div class="wa-title">Chats</div>
+                    <div class="wa-chips"><span>All</span><span>Unread</span><span class="is-on">Lead</span><span>New order</span><span>Paid</span></div>
+                    <ul class="wa-rows">
+                      <li><i style="--c: #f4c7a1">AR</i><div><b>Angel Ramirez</b><span>I’m interested in learning more</span></div><em>09:20</em></li>
+                      <li><i style="--c: #c9b8f0">MT</i><div><b>Maria Torres</b><span>Can you share the price list?</span></div><em>Yesterday</em></li>
+                      <li><i style="--c: #a8dcc4">RA</i><div><b>Riina Adani</b><span>Do you deliver on weekends?</span></div><em>Friday</em></li>
+                    </ul>
                   </div>
+                  <p>Leads become a list. One tap at the top of Chats shows all of them.</p>
                 </div>
               </div>
-              <figcaption>The same job, two mental models. We moved the Business app to the one people already knew from WhatsApp.</figcaption>
+              <figcaption>The same six chats, two ways to organize them. Simplified redraw of the Business app.</figcaption>
             </figure>
           </section>
 
@@ -222,12 +227,14 @@
             <figure class="figure">
               <div class="figure-media figure-draw">
                 <div class="kinds">
-                  <div><b>Your lists</b><span>Made by the owner, for how they work.</span><ul><li>Qualified lead</li><li>Wednesday</li></ul></div>
-                  <div><b>Suggested lists</b><span>Ready-made for common business needs.</span><ul><li>New order</li><li>Paid</li></ul></div>
-                  <div><b>Automatic lists</b><span>Fill themselves based on rules.</span><ul><li>Unread</li><li>Groups</li></ul></div>
-                  <div><b>Favorites</b><span>The people who matter most.</span><ul><li>Favorites</li></ul></div>
+                  <div style="--c: #53bdeb"><b>Your lists</b><span>Made by the owner, for how they work.</span><p><span style="--c: #53bdeb">Qualified lead</span><span style="--c: #53bdeb">Wednesday</span></p></div>
+                  <div style="--c: #f5b13d"><b>Suggested lists</b><span>Ready-made for common business needs.</span><p><span style="--c: #f5b13d">New order</span><span style="--c: #f5b13d">Paid</span></p></div>
+                  <div style="--c: #8e9aa3"><b>Automatic lists</b><span>Fill themselves based on rules.</span><p><span style="--c: #8e9aa3">Unread</span><span style="--c: #8e9aa3">Groups</span></p></div>
+                  <div style="--c: #f26d7d"><b>Favorites</b><span>The people who matter most.</span><p><span style="--c: #f26d7d">Favorites</span></p></div>
                 </div>
-                <div class="kinds-base">One Lists system</div>
+                <div class="kinds-join" aria-hidden="true"></div>
+                <div class="kinds-rail"><small>One row of filters at the top of Chats</small><div class="wa-chips"><span class="is-on">All</span><span style="--c: #8e9aa3"><i></i>Unread</span><span style="--c: #f26d7d"><i></i>Favorites</span><span style="--c: #53bdeb"><i></i>Qualified lead</span><span style="--c: #f5b13d"><i></i>New order</span><span style="--c: #8e9aa3"><i></i>Groups</span><span style="--c: #f5b13d"><i></i>Paid</span><span style="--c: #53bdeb"><i></i>Wednesday</span></div>
+                </div>
               </div>
               <figcaption>Four kinds of lists, one system underneath, so new features can build on it instead of adding another way to organize.</figcaption>
             </figure>
