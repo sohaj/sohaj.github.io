@@ -6,19 +6,20 @@
   padding: clamp(32px, 5vw, 64px) 0 clamp(72px, 8vw, 104px);
 }
 
-.hai-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--col-gap); align-items: center; }
+.hai-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--col-gap); align-items: center; }
 
 .hai .hero-status { margin-bottom: 0; text-decoration: none; }
-.hai h1 { margin: 0; font-size: clamp(48px, 6.4vw, 108px); line-height: 0.95; letter-spacing: -0.05em; }
+.hai h1 { margin: 0; max-width: 9.5em; font-size: clamp(44px, 5.4vw, 96px); line-height: 0.95; letter-spacing: -0.05em; }
 .hai h1 .serif { font-size: 1.06em; }
-.hai-sub { margin: 24px 0 0; max-width: 44ch; font-size: clamp(16px, 1.15vw, 18px); line-height: 1.55; color: var(--ink-2); }
+.hai-sub { margin: 24px 0 0; max-width: 48ch; font-size: clamp(16px, 1.15vw, 18px); line-height: 1.55; color: var(--ink-2); }
 .hai-sub .nowrap { white-space: nowrap; }
 .hai-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-.hai-stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: clamp(20px, 2.4vw, 36px); margin: 36px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
-.hai-stats dt { white-space: nowrap; font-size: clamp(20px, 1.7vw, 26px); font-weight: 600; letter-spacing: -0.03em; color: var(--ink); line-height: 1.1; }
-.hai-stats dd { margin: 4px 0 0; max-width: 13ch; font-size: 13px; line-height: 1.35; color: var(--ink-3); }
 
 .hai-stage { position: relative; height: min(80vh, 780px); }
+@media (min-width: 761px) {
+  .hai { min-height: calc(100svh - 214px); padding-bottom: 56px; }
+  .hai-stage { height: clamp(400px, calc(100svh - 340px), 720px); }
+}
 .hai-stage::before {
   content: ""; position: absolute; inset: 4% 8% 0; z-index: -1; pointer-events: none;
   background: radial-gradient(closest-side at 50% 60%, var(--surface-2), transparent);
