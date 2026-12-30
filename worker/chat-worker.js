@@ -38,7 +38,7 @@ Team vs. surface: my teams have been WhatsApp Business (current) and Monetizatio
 - **2009 to 2014:** customer experience work for Commonfloor, JP Morgan Chase, Startgrid, CDCLabs and others.
 
 ## Outside the day job
-- **Sikh AI:** a spiritual companion I designed and coded myself. 60K+ installs, rated 4.7, featured by SikhNet. Answers in three languages and cites its sources.
+- **Sikh AI:** a spiritual companion I designed and coded myself. 65K+ downloads, rated 4.8, featured by SikhNet. Answers in three languages and cites its sources.
 - **Mentoring and judging:** three-time ADPList Top 100 mentor (200+ designers mentored). Judge for the Sanofi THRIVE Challenge and the Indigo Design Awards; reviewer for DIS and MobileHCI; guest critic at CCA.
 - **Writing:** UX Collective and UX Planet, on AI for designers, getting into interaction design, landing a UX job, designing for behaviour change, thinking about thinking, and chatbots.
 - **Art:** charcoal, oil, digital art and photography, shared with 120K+ followers.
