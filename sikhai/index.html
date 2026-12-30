@@ -952,7 +952,8 @@
       position: relative;
       z-index: 2;
     }
-    .features-screen-img {
+    .features-screen-img,
+    .features-screen-img-b {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -961,7 +962,8 @@
       opacity: 0;
       transition: opacity 0.35s ease;
     }
-    .features-screen-img.active { opacity: 1; }
+    .features-screen-img.active,
+    .features-screen-img-b.active { opacity: 1; }
     .features-meta-stack {
       position: relative;
       z-index: 3;
@@ -1183,6 +1185,18 @@
       pointer-events: none;
       transform: translateZ(var(--half-depth));
       z-index: 4;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    /* Front-mounted hardware bits — hide on the back so they don't
+       bleed through when the device flips 180° between features. */
+    .device-camera,
+    .device-screen-glass,
+    .device-proximity,
+    .device-earpiece,
+    .device-front {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
     }
 
     .device-side { display: none; }
@@ -1202,6 +1216,8 @@
         inset 0 0 0 0.5px #000,
         inset 0 0 8px 2px rgba(0,0,0,0.7),
         0 0 0 0.5px rgba(255,255,255,0.03);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
     }
     .device-screen img,
     .device-screen video {
@@ -1209,6 +1225,11 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+    /* Mirror screen on the back face so the phone always shows content
+       as it rotates 180° between features (Elva-style flip). */
+    .device-screen-back {
+      transform: translateZ(calc(var(--half-depth) * -1 - 1px)) rotateY(180deg);
     }
 
     /* Screen glass reflection */
@@ -1880,8 +1901,19 @@
       border-radius: 4px var(--radius-lg) var(--radius-lg) 4px;
       padding: 48px 48px 48px 56px;
       overflow: hidden;
-      min-height: 320px;
+      /* Lock the book page to a fixed height. The shabad loads from a
+         remote API after page load; if the page can grow when that
+         response arrives, every ScrollTrigger pin below it (especially
+         the Features section's pinned phone) ends up on a stale
+         Y-coordinate and activates while the user is still scrolling
+         through Hukamnama / Screenshots. A fixed height + overflow:hidden
+         keeps the section's footprint identical before and after the
+         fetch resolves. */
+      height: 720px;
       box-shadow: inset 4px 0 12px rgba(0,0,0,0.15);
+    }
+    @media (max-width: 768px) {
+      .book-page { height: auto; min-height: 560px; }
     }
     [data-theme="light"] .book-page {
       background:
@@ -1924,7 +1956,9 @@
     .book-page-turn-back {
       position: absolute; inset: 0;
       background: linear-gradient(135deg, #1a1a1a 0%, #111 50%, #0e0e0e 100%);
+      border: 1px solid var(--color-border);
       border-radius: var(--radius-lg) 4px 4px var(--radius-lg);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5);
       backface-visibility: hidden;
       transform: rotateY(180deg);
     }
@@ -1971,15 +2005,12 @@
       .book-page-turn-front { padding: 28px 20px 28px 28px; }
     }
 
-    /* ── INK REVEAL ── */
-    .ink-reveal {
-      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 20%, transparent 45%);
-      mask-image: linear-gradient(to right, #000 0%, #000 20%, transparent 45%);
-      -webkit-mask-size: 300% 100%;
-      mask-size: 300% 100%;
-      -webkit-mask-position: 100% 0;
-      mask-position: 100% 0;
-    }
+    /* ── INK REVEAL ──
+       Legacy class kept on the Gurmukhi/English elements but the mask
+       is no longer applied — the Hukamnama reveal is now driven by a
+       blur-to-clear opacity animation in JS (Scene 3). Leaving the mask
+       on by default would hide the text if JS fails or hasn't run yet. */
+    .ink-reveal { /* intentionally empty */ }
 
     @media (max-width: 768px) {
       .book-page { padding: 28px 20px 28px 28px; }
@@ -2002,7 +2033,7 @@
       aspect-ratio: 1; margin: 0 auto;
       will-change: transform;
     }
-    #globeViz { width: 100%; height: 100%; border-radius: 50%; }
+    #globeViz { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; }
     .globe-aura {
       position: absolute; top: 50%; left: 50%;
       width: 110%; height: 110%; transform: translate(-50%,-50%);
@@ -2021,16 +2052,59 @@
       92% { transform: translate(-50%,-50%) scale(1); opacity: 0.5; }
       100% { transform: translate(-50%,-50%) scale(1.08); opacity: 1; }
     }
+    /* ── Globe ripple rings ──
+       Concentric gold rings that radiate outward from the globe while
+       meditation is active. Same visual language as the .highlight-ring
+       circles in the 100 Gurbani Quotes section, but self-animating
+       (continuous sonar-style emission) instead of scroll-driven. */
+    .globe-ripples {
+      position: absolute; top: 50%; left: 50%;
+      width: 100%; height: 100%;
+      transform: translate(-50%,-50%);
+      pointer-events: none;
+    }
+    .globe-ripple {
+      position: absolute; top: 50%; left: 50%;
+      width: 100%; height: 100%;
+      border: 1.5px solid var(--color-primary);
+      border-radius: 50%;
+      opacity: 0;
+      transform: translate(-50%,-50%) scale(1);
+      will-change: transform, opacity;
+    }
+    /* General sibling combinator: when the .globe-aura inside the same
+       .globe-container picks up .active (toggleSimran), every ripple
+       ring inside the sibling .globe-ripples wrapper starts animating. */
+    .globe-aura.active ~ .globe-ripples .globe-ripple {
+      animation: globe-ripple-out 8s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+    }
+    .globe-aura.active ~ .globe-ripples .globe-ripple:nth-child(2) { animation-delay: 1.6s; }
+    .globe-aura.active ~ .globe-ripples .globe-ripple:nth-child(3) { animation-delay: 3.2s; }
+    .globe-aura.active ~ .globe-ripples .globe-ripple:nth-child(4) { animation-delay: 4.8s; }
+    .globe-aura.active ~ .globe-ripples .globe-ripple:nth-child(5) { animation-delay: 6.4s; }
+    @keyframes globe-ripple-out {
+      0% {
+        transform: translate(-50%,-50%) scale(1);
+        opacity: 0.28;
+        border-width: 1.5px;
+      }
+      60% { opacity: 0.09; }
+      100% {
+        transform: translate(-50%,-50%) scale(2.2);
+        opacity: 0;
+        border-width: 0.5px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .globe-aura.active ~ .globe-ripples .globe-ripple { animation: none; }
+    }
     .floating-text {
       position: absolute; pointer-events: none; white-space: nowrap;
       color: var(--color-primary); font-weight: 500;
-      animation: float-out 3s ease-out forwards;
-    }
-    @keyframes float-out {
-      0% { opacity: 0; transform: translate(-50%,-50%) scale(0.8); }
-      10% { opacity: 0.7; }
-      40% { opacity: 0.5; }
-      100% { opacity: 0; transform: translate(-50%, -180px) scale(0.6); }
+      transform: translate(-50%,-50%);
+      /* Animation is driven per-element via Web Animations API in
+         spawnParticle() so each label can drift along its own outward
+         surface-normal vector instead of a single shared keyframe. */
     }
 
     .breath-particle {
@@ -2174,8 +2248,9 @@
 
     /* ── QR CODE ── */
     .qr-section {
-      display: flex; align-items: center; justify-content: center;
-      gap: 40px; flex-wrap: wrap;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 32px;
     }
     .qr-box {
       width: 140px; height: 140px; padding: 10px;
@@ -2325,7 +2400,7 @@
     /* ── LOADER ── */
     .loader-overlay {
       position: fixed; inset: 0; z-index: 9999;
-      background: #050505;
+      background: #FAFAFA;
       display: flex; align-items: center; justify-content: center;
       flex-direction: column; gap: 24px;
     }
@@ -2338,45 +2413,48 @@
     }
     .loader-svg {
       width: 100%; height: 100%;
+      /* Hidden until the converging particles have landed on the
+         outline, then cross-faded in under them. */
+      opacity: 0;
+      transition: opacity 0.5s ease;
     }
+    .loader-svg.formed { opacity: 1; }
     .loader-svg path {
       fill: none;
-      stroke: #D4A853;
+      stroke: #A67C1F;
       stroke-width: 4;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
-    .ik-stroke {
-      stroke-dasharray: var(--len);
-      stroke-dashoffset: var(--len);
-    }
-    .ik-stroke.drawing {
-      animation: strokeDraw var(--dur) cubic-bezier(0.65,0,0.35,1) var(--delay) forwards;
-    }
-    .ik-stroke.drawn {
-      stroke-dashoffset: 0;
-    }
     .ik-stroke.filling {
-      stroke-dashoffset: 0;
-      fill: #D4A853;
+      fill: #A67C1F;
       fill-opacity: 0;
-      animation: strokeFill 0.6s ease forwards;
+      animation: strokeFill 0.9s ease forwards;
     }
-    @keyframes strokeDraw {
-      to { stroke-dashoffset: 0; }
+    /* Inner-detail subpaths punch out the hole by filling with the
+       loader background color on top of the outer gold fill. Without
+       this they fill gold too and the glyph looks like a solid blob. */
+    .ik-stroke-inner.filling {
+      fill: #FAFAFA;
+      animation: strokeFillInner 0.9s ease forwards;
     }
     @keyframes strokeFill {
       0%   { fill-opacity: 0; stroke-opacity: 1; }
       100% { fill-opacity: 1; stroke-opacity: 0.3; }
     }
+    @keyframes strokeFillInner {
+      0%   { fill-opacity: 0; stroke-opacity: 1; }
+      100% { fill-opacity: 1; stroke-opacity: 0; }
+    }
     .loader-canvas {
       position: absolute; inset: -100px;
       width: calc(100% + 200px); height: calc(100% + 200px);
       pointer-events: none;
+      transition: opacity 0.5s ease;
     }
     .loader-tagline {
       font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
-      color: rgba(212,168,83,0.5);
+      color: rgba(122,92,0,0.6);
       opacity: 0;
       transition: opacity 0.6s ease;
     }
@@ -2437,6 +2515,14 @@
       .fade-up { opacity: 1; transform: none; }
       .book-cover { transform: rotateY(-165deg) !important; }
       .ink-reveal { mask-position: 0% 0 !important; -webkit-mask-position: 0% 0 !important; }
+      /* Skip the Hukamnama blur-to-clear entrance under reduced motion. */
+      #hukamnamaContent .hukamnama-meta,
+      #hukamnamaContent .hukamnama-gurmukhi,
+      #hukamnamaContent .hukamnama-english,
+      #hukamnamaContent .hukamnama-footer {
+        opacity: 1 !important;
+        filter: none !important;
+      }
       .loader-overlay { display: none; }
       .cursor-dot { display: none; }
     }
@@ -2730,8 +2816,16 @@
   <div class="loader-overlay" id="loader">
     <div class="loader-svg-wrap" id="loaderWrap">
       <svg class="loader-svg" id="loaderSvg" viewBox="0 0 804 758" xmlns="http://www.w3.org/2000/svg">
-        <path class="ik-stroke" d="M146.686 146.578C147.933 146.312 152.937 146.242 154.562 146.223C169.869 145.956 185.033 149.218 198.876 155.756C224.313 167.733 241.84 188.347 252.091 214.095C269.484 257.784 266.165 297.114 257.067 342.168C253.833 356.747 251.654 372.626 247.521 386.936C231.92 440.947 221.567 492.955 232.95 548.998C239.607 582.365 252.955 614.039 272.189 642.106C275.619 647.158 279.146 652.127 283.008 656.948C291.085 667.024 300.404 675.845 309.763 684.748C316.138 690.616 332.987 704.928 326.439 715.103C314.524 733.611 271.432 707.621 259.396 700.771C233.322 684.543 209.744 665.164 191.901 639.915C156.642 589.002 141.637 526.769 149.82 465.383C152.149 447.043 156.2 428.076 159.589 409.858C160.856 403.039 163.026 396.519 164.235 389.451C158.023 389.796 151.71 390.497 145.429 390.877C84.3816 394.568 45.1607 344.412 38.9812 287.875C31.2401 217.048 72.9423 154.138 146.686 146.578ZM151.449 322.347C155.76 323.171 173.692 326.716 175.737 324.155C179.838 319.019 183.7 297.492 184.412 291.04C185.038 285.566 185.242 280.053 185.02 274.548C183.942 251.414 173.84 227.408 146.803 229.018C108.141 231.189 97.3269 285.773 123.531 309.12C131.354 316.09 141.398 320.006 151.449 322.347Z"/>
-        <path class="ik-stroke" d="M739.444 25.188C739.806 25.2214 740.163 25.2601 740.52 25.304C748.54 26.3201 747.649 37.5782 746.691 43.4651C741.737 73.8746 728.633 104.865 707.94 127.937C702.197 134.344 694.742 139.988 688.013 145.32C674.661 155.455 659.983 162.897 643.706 166.848C620.67 172.438 601.347 167.915 580.309 158.257C575.068 155.852 569.211 152.761 563.993 150.52C550.073 144.54 533.525 138.497 518.525 136.468C493.294 132.926 467.71 139.816 447.669 155.547C428.648 170.253 413.526 192.991 405.18 215.438C403.413 220.193 401.297 225.083 400.646 230.098C405.741 231.835 416.635 232.184 422.21 232.711C459.006 236.187 494.421 234.459 530.938 228.924C565.772 223.645 602.336 228.251 630.897 250.793C652.532 267.74 666.409 292.706 669.377 320.028C674.52 365.917 650.679 397.909 620.583 428.916C617.078 432.551 613.446 436.068 609.693 439.456C606.651 442.203 601.814 446.109 599.478 449.246C601.752 452.665 606.651 456.826 609.619 459.907C650.141 501.984 662.177 564.367 641.367 618.906C631.116 645.764 615.833 669.215 591.592 686.636C574.075 699.833 553.967 709.176 532.587 714.055C491.417 723.739 448.089 716.52 412.282 694.019C350.446 655.107 315.041 579.358 299.522 510.317C296.07 494.258 293.464 478.027 291.714 461.689C282.471 384.375 288.371 305.999 309.086 230.938C311.937 220.951 314.937 210.525 318.57 200.796C327.012 178.699 337.669 157.513 350.379 137.562C377.545 94.6633 411.324 67.475 459.505 51.7757C487.523 42.6467 514.976 42.821 543.308 50.4787C555.867 54.0061 568.245 58.1384 580.407 62.8615C587.104 65.4974 593.892 68.3759 600.483 70.9584C644.641 88.2574 689.556 71.8048 721.299 38.8089C725.335 34.613 733.842 26.4513 739.444 25.188ZM559.785 592.59C566.058 578.109 567.499 563.75 561.599 548.79C554.536 530.891 538.935 518.435 521.622 511.059C494.856 499.664 462.115 502.824 433.94 506.38C427.4 507.204 417.479 509.721 411.237 508.885C405.506 508.115 401.525 505.238 399.323 499.927C394.784 488.987 391.574 444.892 392.586 431.75C392.825 428.688 393.43 425.599 394.643 422.765C396.253 418.996 398.604 416.967 402.353 415.487C409.455 412.68 433.359 414.47 442.596 414.4C461.998 414.246 485.109 413.363 503.693 408.001C530.95 400.138 557.559 378.324 574.503 356.021C577.942 351.496 581.455 346.849 583.87 341.68C585.569 338.03 587.136 333.264 585.648 329.321C584.4 326.014 581.019 324.042 577.902 322.771C562.56 316.516 545.585 317.502 529.435 317.353C503.285 319.301 480.292 322.338 453.483 323.271C440.747 323.728 428.004 323.948 415.261 323.931C405.427 323.96 395.401 323.674 385.611 324.619C381.969 324.97 376.549 325.779 374.002 328.624C366.716 336.765 362.763 396.504 362.56 408.716C362.379 419.554 362.81 430.698 363.825 441.489C369.194 498.565 389.031 571.33 435.043 609.344C454.629 625.442 479.742 633.234 505.001 631.044C521.414 629.505 539.076 622.011 549.649 609.014C552.365 605.674 558.729 596.602 559.785 592.59Z"/>
+        <!-- Each glyph is split into its outer outline + its inner detail
+             so the inner paths can punch out holes when the glyph fills. -->
+        <!-- ੧ outer body -->
+        <path class="ik-stroke" d="M146.686 146.578C147.933 146.312 152.937 146.242 154.562 146.223C169.869 145.956 185.033 149.218 198.876 155.756C224.313 167.733 241.84 188.347 252.091 214.095C269.484 257.784 266.165 297.114 257.067 342.168C253.833 356.747 251.654 372.626 247.521 386.936C231.92 440.947 221.567 492.955 232.95 548.998C239.607 582.365 252.955 614.039 272.189 642.106C275.619 647.158 279.146 652.127 283.008 656.948C291.085 667.024 300.404 675.845 309.763 684.748C316.138 690.616 332.987 704.928 326.439 715.103C314.524 733.611 271.432 707.621 259.396 700.771C233.322 684.543 209.744 665.164 191.901 639.915C156.642 589.002 141.637 526.769 149.82 465.383C152.149 447.043 156.2 428.076 159.589 409.858C160.856 403.039 163.026 396.519 164.235 389.451C158.023 389.796 151.71 390.497 145.429 390.877C84.3816 394.568 45.1607 344.412 38.9812 287.875C31.2401 217.048 72.9423 154.138 146.686 146.578Z"/>
+        <!-- ੧ inner detail -->
+        <path class="ik-stroke ik-stroke-inner" d="M151.449 322.347C155.76 323.171 173.692 326.716 175.737 324.155C179.838 319.019 183.7 297.492 184.412 291.04C185.038 285.566 185.242 280.053 185.02 274.548C183.942 251.414 173.84 227.408 146.803 229.018C108.141 231.189 97.3269 285.773 123.531 309.12C131.354 316.09 141.398 320.006 151.449 322.347Z"/>
+        <!-- Onkar outer body -->
+        <path class="ik-stroke" d="M739.444 25.188C739.806 25.2214 740.163 25.2601 740.52 25.304C748.54 26.3201 747.649 37.5782 746.691 43.4651C741.737 73.8746 728.633 104.865 707.94 127.937C702.197 134.344 694.742 139.988 688.013 145.32C674.661 155.455 659.983 162.897 643.706 166.848C620.67 172.438 601.347 167.915 580.309 158.257C575.068 155.852 569.211 152.761 563.993 150.52C550.073 144.54 533.525 138.497 518.525 136.468C493.294 132.926 467.71 139.816 447.669 155.547C428.648 170.253 413.526 192.991 405.18 215.438C403.413 220.193 401.297 225.083 400.646 230.098C405.741 231.835 416.635 232.184 422.21 232.711C459.006 236.187 494.421 234.459 530.938 228.924C565.772 223.645 602.336 228.251 630.897 250.793C652.532 267.74 666.409 292.706 669.377 320.028C674.52 365.917 650.679 397.909 620.583 428.916C617.078 432.551 613.446 436.068 609.693 439.456C606.651 442.203 601.814 446.109 599.478 449.246C601.752 452.665 606.651 456.826 609.619 459.907C650.141 501.984 662.177 564.367 641.367 618.906C631.116 645.764 615.833 669.215 591.592 686.636C574.075 699.833 553.967 709.176 532.587 714.055C491.417 723.739 448.089 716.52 412.282 694.019C350.446 655.107 315.041 579.358 299.522 510.317C296.07 494.258 293.464 478.027 291.714 461.689C282.471 384.375 288.371 305.999 309.086 230.938C311.937 220.951 314.937 210.525 318.57 200.796C327.012 178.699 337.669 157.513 350.379 137.562C377.545 94.6633 411.324 67.475 459.505 51.7757C487.523 42.6467 514.976 42.821 543.308 50.4787C555.867 54.0061 568.245 58.1384 580.407 62.8615C587.104 65.4974 593.892 68.3759 600.483 70.9584C644.641 88.2574 689.556 71.8048 721.299 38.8089C725.335 34.613 733.842 26.4513 739.444 25.188Z"/>
+        <!-- Onkar inner bottom curve (the "inner line" that used to flash early) -->
+        <path class="ik-stroke ik-stroke-inner" d="M559.785 592.59C566.058 578.109 567.499 563.75 561.599 548.79C554.536 530.891 538.935 518.435 521.622 511.059C494.856 499.664 462.115 502.824 433.94 506.38C427.4 507.204 417.479 509.721 411.237 508.885C405.506 508.115 401.525 505.238 399.323 499.927C394.784 488.987 391.574 444.892 392.586 431.75C392.825 428.688 393.43 425.599 394.643 422.765C396.253 418.996 398.604 416.967 402.353 415.487C409.455 412.68 433.359 414.47 442.596 414.4C461.998 414.246 485.109 413.363 503.693 408.001C530.95 400.138 557.559 378.324 574.503 356.021C577.942 351.496 581.455 346.849 583.87 341.68C585.569 338.03 587.136 333.264 585.648 329.321C584.4 326.014 581.019 324.042 577.902 322.771C562.56 316.516 545.585 317.502 529.435 317.353C503.285 319.301 480.292 322.338 453.483 323.271C440.747 323.728 428.004 323.948 415.261 323.931C405.427 323.96 395.401 323.674 385.611 324.619C381.969 324.97 376.549 325.779 374.002 328.624C366.716 336.765 362.763 396.504 362.56 408.716C362.379 419.554 362.81 430.698 363.825 441.489C369.194 498.565 389.031 571.33 435.043 609.344C454.629 625.442 479.742 633.234 505.001 631.044C521.414 629.505 539.076 622.011 549.649 609.014C552.365 605.674 558.729 596.602 559.785 592.59Z"/>
       </svg>
       <canvas class="loader-canvas" id="loaderCanvas"></canvas>
     </div>
@@ -2790,6 +2884,20 @@
       <div class="hero-globe fade-up">
         <div class="globe-container">
           <div class="globe-aura" id="globeAura"></div>
+          <!-- Concentric ripple rings that radiate outward from the globe
+               whenever meditation is active. Mirrors the .highlight-ring
+               look from the 100 Gurbani Quotes section, but self-animating
+               in a continuous sonar-like cycle instead of being driven by
+               scroll. Sits behind #globeViz in source order so the rings
+               render behind the globe disk and only the portion outside
+               the globe is visible. -->
+          <div class="globe-ripples" aria-hidden="true">
+            <div class="globe-ripple"></div>
+            <div class="globe-ripple"></div>
+            <div class="globe-ripple"></div>
+            <div class="globe-ripple"></div>
+            <div class="globe-ripple"></div>
+          </div>
           <div id="globeViz"></div>
         </div>
       </div>
@@ -2863,23 +2971,61 @@
     </div>
   </section>
 
-
-  <!-- Screenshots Carousel -->
-  <section class="screenshots" id="screenshots">
-    <div class="container">
-      <div class="screenshots-header">
-        <div class="section-label fade-up" data-i18n="screenshotsLabel">&#9670; See it in Action</div>
-        <h2 class="section-title fade-up" data-i18n="screenshotsTitle">Designed with care,<br>built for your daily practice</h2>
+  <!-- Gurbani Highlight -->
+  <section class="highlight" id="gurbaniHighlight">
+    <div class="highlight-pin">
+      <div class="highlight-tunnel" id="highlightTunnel">
+        <div class="highlight-ring" style="width:60px;height:60px;"></div>
+        <div class="highlight-ring" style="width:140px;height:140px;"></div>
+        <div class="highlight-ring" style="width:260px;height:260px;"></div>
+        <div class="highlight-ring" style="width:400px;height:400px;"></div>
+        <div class="highlight-ring" style="width:580px;height:580px;"></div>
+        <div class="highlight-ring" style="width:780px;height:780px;"></div>
+        <div class="highlight-ring" style="width:1020px;height:1020px;"></div>
+        <div class="highlight-ring" style="width:1300px;height:1300px;"></div>
+        <div class="highlight-ring" style="width:1650px;height:1650px;"></div>
+        <div class="highlight-ring" style="width:2100px;height:2100px;"></div>
       </div>
-      <div class="screenshots-track">
-        <div class="phone-frame"><div class="phone-screen"><img src="img/ss1-hukamnama.png" alt="Daily Hukamnama" loading="lazy"></div></div>
-        <div class="phone-frame"><div class="phone-screen"><img src="img/ss3-ai.png" alt="Chardi Kala AI" loading="lazy"></div></div>
-        <div class="phone-frame"><div class="phone-screen"><img src="img/ss2-kirtan.png" alt="Live Kirtan" loading="lazy"></div></div>
-        <div class="phone-frame"><div class="phone-screen"><img src="img/ss5-nitnem.png" alt="Gurbani & Nitnem" loading="lazy"></div></div>
-        <div class="phone-frame"><div class="phone-screen"><img src="img/ss8-saakhi.png" alt="Interactive Saakhi" loading="lazy"></div></div>
-        <div class="phone-frame"><div class="phone-screen"><img src="img/ss6-stories.png" alt="Sikh Stories" loading="lazy"></div></div>
-        <div class="phone-frame"><div class="phone-screen"><img src="img/ss4-simran.png" alt="Naam Simran Globe" loading="lazy"></div></div>
-        <div class="phone-frame"><div class="phone-screen"><img src="img/ss7-sewa.png" alt="Sewa Pulse" loading="lazy"></div></div>
+      <div class="highlight-fly-quote" data-fly="0" data-angle="30" data-depth="0.15">ਵਾਹਿਗੁਰੂ</div>
+      <div class="highlight-fly-quote" data-fly="1" data-angle="150" data-depth="0.2">ੴ ਸਤਿ ਨਾਮੁ</div>
+      <div class="highlight-fly-quote" data-fly="2" data-angle="210" data-depth="0.25">ਗੁਰ ਪ੍ਰਸਾਦਿ</div>
+      <div class="highlight-fly-quote" data-fly="3" data-angle="330" data-depth="0.3">ਨਾਨਕ ਨਾਮ ਚੜ੍ਹਦੀ ਕਲਾ</div>
+      <div class="highlight-fly-quote" data-fly="4" data-angle="70" data-depth="0.22">ਜਪੁ ਜੀ ਸਾਹਿਬ</div>
+      <div class="highlight-fly-quote" data-fly="5" data-angle="250" data-depth="0.18">ਤੇਰੇ ਭਾਣੇ ਸਰਬੱਤ ਦਾ ਭਲਾ</div>
+      <div class="highlight-fly-quote" data-fly="6" data-angle="110" data-depth="0.35">ਦੇਗ ਤੇਗ ਫਤਹਿ</div>
+      <div class="highlight-fly-quote" data-fly="7" data-angle="290" data-depth="0.28">ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ</div>
+      <div class="highlight-fly-quote" data-fly="8" data-angle="0" data-depth="0.4">ਧੰਨ ਗੁਰੂ ਨਾਨਕ</div>
+      <div class="highlight-fly-quote" data-fly="9" data-angle="180" data-depth="0.33">ਮੂਲ ਮੰਤਰ</div>
+      <div class="highlight-fly-quote" data-fly="10" data-angle="45" data-depth="0.42">ਅਕਾਲ ਮੂਰਤਿ</div>
+      <div class="highlight-fly-quote" data-fly="11" data-angle="225" data-depth="0.38">ਕਰਤਾ ਪੁਰਖੁ</div>
+      <div class="highlight-fly-quote" data-fly="12" data-angle="315" data-depth="0.17">ਇਕ ਓਂਕਾਰ</div>
+      <div class="highlight-fly-quote" data-fly="13" data-angle="135" data-depth="0.44">ਨਿਰਭਉ</div>
+      <div class="highlight-fly-quote" data-fly="14" data-angle="60" data-depth="0.27">ਅਜੂਨੀ ਸੈਭਂ</div>
+      <div class="highlight-fly-quote" data-fly="15" data-angle="240" data-depth="0.32">ਗੁਰਬਾਣੀ</div>
+      <div class="highlight-fly-quote" data-fly="16" data-angle="15" data-depth="0.45">ਹੁਕਮਨਾਮਾ</div>
+      <div class="highlight-fly-quote" data-fly="17" data-angle="195" data-depth="0.21">ਰਹਿਰਾਸ</div>
+      <div class="highlight-fly-quote" data-fly="18" data-angle="270" data-depth="0.36">ਕੀਰਤਨ</div>
+      <div class="highlight-fly-quote" data-fly="19" data-angle="90" data-depth="0.41">ਆਨੰਦੁ</div>
+      <div class="highlight-fly-quote" data-fly="20" data-angle="345" data-depth="0.24">ਸਤਿਨਾਮੁ</div>
+      <div class="highlight-fly-quote" data-fly="21" data-angle="165" data-depth="0.47">ਨਿਤਨੇਮ</div>
+      <div class="highlight-fly-quote" data-fly="22" data-angle="80" data-depth="0.50">ਜਪੁ ਤਪੁ ਸੰਜਮ</div>
+      <div class="highlight-fly-quote" data-fly="23" data-angle="200" data-depth="0.52">ਮਿਟ੍ਤ ਪਿਆਰਾ</div>
+      <div class="highlight-fly-quote" data-fly="24" data-angle="310" data-depth="0.48">ਗੁਰਮੁਖਿ</div>
+      <div class="highlight-fly-quote" data-fly="25" data-angle="40" data-depth="0.54">ਹੁਕਮੁ ਰਜਾਈ</div>
+      <div class="highlight-fly-quote" data-fly="26" data-angle="170" data-depth="0.56">ਪੰਜ ਪਿਆਰੇ</div>
+      <div class="highlight-fly-quote" data-fly="27" data-angle="260" data-depth="0.51">ਖਾਲਸਾ ਰਾਜ</div>
+      <div class="highlight-fly-quote" data-fly="28" data-angle="120" data-depth="0.58">ਚੜ੍ਹਦੀ ਕਲਾ</div>
+      <div class="highlight-fly-quote" data-fly="29" data-angle="340" data-depth="0.53">ਸੇਵਾ</div>
+      <div class="highlight-fly-quote" data-fly="30" data-angle="190" data-depth="0.60">ਵੰਡ ਛਕੋ</div>
+      <div class="highlight-fly-quote" data-fly="31" data-angle="55" data-depth="0.55">ਸਿਮਰਨ</div>
+      <div class="highlight-fly-quote" data-fly="32" data-angle="280" data-depth="0.62">ਸੰਗਤ</div>
+      <div class="highlight-dots" id="highlightDots"></div>
+      <div class="highlight-vignette"></div>
+      <div class="container" style="position:relative;z-index:5;">
+        <div class="highlight-card" id="highlightCard">
+          <h2 class="gurmukhi" id="gurbaniGurmukhi" style="font-weight:700;margin-bottom:16px;color:var(--color-text);">100+ Gurbani Quotes</h2>
+          <div class="translation" id="gurbaniTranslation" style="opacity:0">Curated verses from Sri Guru Granth Sahib Ji. Share as beautiful images or text with family, friends, and the world.</div>
+        </div>
       </div>
     </div>
   </section>
@@ -2922,16 +3068,41 @@
                 <a href="https://play.google.com/store/apps/details?id=com.anhadapp" class="btn-secondary" style="padding:10px 24px;font-size:0.85rem" target="_blank" rel="noopener" data-i18n="hukamnamaCta">Read Full Hukamnama in App</a>
               </div>
             </div>
-            <div class="book-page-turn" id="bookPageTurn">
-              <div class="book-page-turn-front" id="bookTurnFront"></div>
-              <div class="book-page-turn-back"></div>
-            </div>
             <div class="book-page-turn-shadow book-page-turn-shadow--right" id="bookShadowR"></div>
             <div class="book-page-turn-shadow book-page-turn-shadow--left" id="bookShadowL"></div>
             <div class="book-page-dots" id="bookDots"></div>
             <div class="book-drag-hint" id="bookDragHint">&#8592; Swipe to turn pages</div>
           </div>
+          <!-- Page-turn overlay lives outside .book-page so the rotating
+               sheet can extend into the negative-x space (off the book to
+               the left) without being clipped by .book-page's
+               overflow:hidden. .book has no overflow clipping, so the
+               sheet can swing in from the spine like a real page. -->
+          <div class="book-page-turn" id="bookPageTurn">
+            <div class="book-page-turn-front" id="bookTurnFront"></div>
+            <div class="book-page-turn-back"></div>
+          </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screenshots Carousel -->
+  <section class="screenshots" id="screenshots">
+    <div class="container">
+      <div class="screenshots-header">
+        <div class="section-label fade-up" data-i18n="screenshotsLabel">&#9670; See it in Action</div>
+        <h2 class="section-title fade-up" data-i18n="screenshotsTitle">Designed with care,<br>built for your daily practice</h2>
+      </div>
+      <div class="screenshots-track">
+        <div class="phone-frame"><div class="phone-screen"><img src="img/ss1-hukamnama.png" alt="Daily Hukamnama" loading="lazy"></div></div>
+        <div class="phone-frame"><div class="phone-screen"><img src="img/ss3-ai.png" alt="Chardi Kala AI" loading="lazy"></div></div>
+        <div class="phone-frame"><div class="phone-screen"><img src="img/ss2-kirtan.png" alt="Live Kirtan" loading="lazy"></div></div>
+        <div class="phone-frame"><div class="phone-screen"><img src="img/ss5-nitnem.png" alt="Gurbani & Nitnem" loading="lazy"></div></div>
+        <div class="phone-frame"><div class="phone-screen"><img src="img/ss8-saakhi.png" alt="Interactive Saakhi" loading="lazy"></div></div>
+        <div class="phone-frame"><div class="phone-screen"><img src="img/ss6-stories.png" alt="Sikh Stories" loading="lazy"></div></div>
+        <div class="phone-frame"><div class="phone-screen"><img src="img/ss4-simran.png" alt="Naam Simran Globe" loading="lazy"></div></div>
+        <div class="phone-frame"><div class="phone-screen"><img src="img/ss7-sewa.png" alt="Sewa Pulse" loading="lazy"></div></div>
       </div>
     </div>
   </section>
@@ -3096,65 +3267,6 @@
       </div>
       <div class="proof-text" data-i18n="proofText">Join <span>50,000+</span> Sikhs worldwide</div>
       <div class="proof-sub" data-i18n="proofSub">Growing every day through the power of Sangat</div>
-    </div>
-  </section>
-
-  <!-- Gurbani Highlight -->
-  <section class="highlight" id="gurbaniHighlight">
-    <div class="highlight-pin">
-      <div class="highlight-tunnel" id="highlightTunnel">
-        <div class="highlight-ring" style="width:60px;height:60px;"></div>
-        <div class="highlight-ring" style="width:140px;height:140px;"></div>
-        <div class="highlight-ring" style="width:260px;height:260px;"></div>
-        <div class="highlight-ring" style="width:400px;height:400px;"></div>
-        <div class="highlight-ring" style="width:580px;height:580px;"></div>
-        <div class="highlight-ring" style="width:780px;height:780px;"></div>
-        <div class="highlight-ring" style="width:1020px;height:1020px;"></div>
-        <div class="highlight-ring" style="width:1300px;height:1300px;"></div>
-        <div class="highlight-ring" style="width:1650px;height:1650px;"></div>
-        <div class="highlight-ring" style="width:2100px;height:2100px;"></div>
-      </div>
-      <div class="highlight-fly-quote" data-fly="0" data-angle="30" data-depth="0.15">ਵਾਹਿਗੁਰੂ</div>
-      <div class="highlight-fly-quote" data-fly="1" data-angle="150" data-depth="0.2">ੴ ਸਤਿ ਨਾਮੁ</div>
-      <div class="highlight-fly-quote" data-fly="2" data-angle="210" data-depth="0.25">ਗੁਰ ਪ੍ਰਸਾਦਿ</div>
-      <div class="highlight-fly-quote" data-fly="3" data-angle="330" data-depth="0.3">ਨਾਨਕ ਨਾਮ ਚੜ੍ਹਦੀ ਕਲਾ</div>
-      <div class="highlight-fly-quote" data-fly="4" data-angle="70" data-depth="0.22">ਜਪੁ ਜੀ ਸਾਹਿਬ</div>
-      <div class="highlight-fly-quote" data-fly="5" data-angle="250" data-depth="0.18">ਤੇਰੇ ਭਾਣੇ ਸਰਬੱਤ ਦਾ ਭਲਾ</div>
-      <div class="highlight-fly-quote" data-fly="6" data-angle="110" data-depth="0.35">ਦੇਗ ਤੇਗ ਫਤਹਿ</div>
-      <div class="highlight-fly-quote" data-fly="7" data-angle="290" data-depth="0.28">ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ</div>
-      <div class="highlight-fly-quote" data-fly="8" data-angle="0" data-depth="0.4">ਧੰਨ ਗੁਰੂ ਨਾਨਕ</div>
-      <div class="highlight-fly-quote" data-fly="9" data-angle="180" data-depth="0.33">ਮੂਲ ਮੰਤਰ</div>
-      <div class="highlight-fly-quote" data-fly="10" data-angle="45" data-depth="0.42">ਅਕਾਲ ਮੂਰਤਿ</div>
-      <div class="highlight-fly-quote" data-fly="11" data-angle="225" data-depth="0.38">ਕਰਤਾ ਪੁਰਖੁ</div>
-      <div class="highlight-fly-quote" data-fly="12" data-angle="315" data-depth="0.17">ਇਕ ਓਂਕਾਰ</div>
-      <div class="highlight-fly-quote" data-fly="13" data-angle="135" data-depth="0.44">ਨਿਰਭਉ</div>
-      <div class="highlight-fly-quote" data-fly="14" data-angle="60" data-depth="0.27">ਅਜੂਨੀ ਸੈਭਂ</div>
-      <div class="highlight-fly-quote" data-fly="15" data-angle="240" data-depth="0.32">ਗੁਰਬਾਣੀ</div>
-      <div class="highlight-fly-quote" data-fly="16" data-angle="15" data-depth="0.45">ਹੁਕਮਨਾਮਾ</div>
-      <div class="highlight-fly-quote" data-fly="17" data-angle="195" data-depth="0.21">ਰਹਿਰਾਸ</div>
-      <div class="highlight-fly-quote" data-fly="18" data-angle="270" data-depth="0.36">ਕੀਰਤਨ</div>
-      <div class="highlight-fly-quote" data-fly="19" data-angle="90" data-depth="0.41">ਆਨੰਦੁ</div>
-      <div class="highlight-fly-quote" data-fly="20" data-angle="345" data-depth="0.24">ਸਤਿਨਾਮੁ</div>
-      <div class="highlight-fly-quote" data-fly="21" data-angle="165" data-depth="0.47">ਨਿਤਨੇਮ</div>
-      <div class="highlight-fly-quote" data-fly="22" data-angle="80" data-depth="0.50">ਜਪੁ ਤਪੁ ਸੰਜਮ</div>
-      <div class="highlight-fly-quote" data-fly="23" data-angle="200" data-depth="0.52">ਮਿਟ੍ਤ ਪਿਆਰਾ</div>
-      <div class="highlight-fly-quote" data-fly="24" data-angle="310" data-depth="0.48">ਗੁਰਮੁਖਿ</div>
-      <div class="highlight-fly-quote" data-fly="25" data-angle="40" data-depth="0.54">ਹੁਕਮੁ ਰਜਾਈ</div>
-      <div class="highlight-fly-quote" data-fly="26" data-angle="170" data-depth="0.56">ਪੰਜ ਪਿਆਰੇ</div>
-      <div class="highlight-fly-quote" data-fly="27" data-angle="260" data-depth="0.51">ਖਾਲਸਾ ਰਾਜ</div>
-      <div class="highlight-fly-quote" data-fly="28" data-angle="120" data-depth="0.58">ਚੜ੍ਹਦੀ ਕਲਾ</div>
-      <div class="highlight-fly-quote" data-fly="29" data-angle="340" data-depth="0.53">ਸੇਵਾ</div>
-      <div class="highlight-fly-quote" data-fly="30" data-angle="190" data-depth="0.60">ਵੰਡ ਛਕੋ</div>
-      <div class="highlight-fly-quote" data-fly="31" data-angle="55" data-depth="0.55">ਸਿਮਰਨ</div>
-      <div class="highlight-fly-quote" data-fly="32" data-angle="280" data-depth="0.62">ਸੰਗਤ</div>
-      <div class="highlight-dots" id="highlightDots"></div>
-      <div class="highlight-vignette"></div>
-      <div class="container" style="position:relative;z-index:5;">
-        <div class="highlight-card" id="highlightCard">
-          <h2 class="gurmukhi" id="gurbaniGurmukhi" style="font-weight:700;margin-bottom:16px;color:var(--color-text);">100+ Gurbani Quotes</h2>
-          <div class="translation" id="gurbaniTranslation" style="opacity:0">Curated verses from Sri Guru Granth Sahib Ji. Share as beautiful images or text with family, friends, and the world.</div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -3529,6 +3641,13 @@
     function initAnimations() {
       if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
         document.querySelectorAll('.fade-up').forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; });
+        // Also reveal the Hukamnama shabad text — without GSAP the blur
+        // entrance can't run, so drop the initial filter/opacity so the
+        // content is visible as soon as the API resolves.
+        document.querySelectorAll('#hukamnamaContent .hukamnama-meta, #hukamnamaContent .hukamnama-gurmukhi, #hukamnamaContent .hukamnama-english, #hukamnamaContent .hukamnama-footer').forEach(el => {
+          el.style.opacity = '1';
+          el.style.filter = 'none';
+        });
         return;
       }
       gsap.registerPlugin(ScrollTrigger);
@@ -3617,58 +3736,90 @@
         );
       });
 
-      /* ═══ SCENE 3 — 3D Book scrub open ═══ */
+      /* ═══ SCENE 3 — 3D Book one-shot open + blur-to-clear text reveal ═══
+         Previously this used a scrub timeline tied to scroll position, which
+         meant the user had to scroll precisely through the section for the
+         text to fully appear. Now the entire reveal plays as a single
+         self-contained animation the moment the section enters the
+         viewport. The shabad text fades in from a blurred state for a
+         calm, "ink settling on the page" feel. */
       const bookScene = document.getElementById('bookScene');
       const bookCover = document.getElementById('bookCover');
       const bookShadow = document.getElementById('bookCoverShadow');
       if (bookScene && bookCover) {
-        const bookTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: bookScene,
-            start: 'top 80%',
-            end: 'top 15%',
-            scrub: 0.6,
-            toggleActions: 'play reverse play reverse'
+        var hukamTextSel = '#hukamnamaContent .hukamnama-meta, ' +
+                           '#hukamnamaContent .hukamnama-gurmukhi, ' +
+                           '#hukamnamaContent .hukamnama-english, ' +
+                           '#hukamnamaContent .hukamnama-footer';
+
+        // Initial state — book closed, ink-reveal mask neutralized (we
+        // use opacity+blur for the entrance instead), text invisible
+        // and softly blurred.
+        gsap.set(bookCover, { rotateY: 0, z: 0 });
+        gsap.set('.ink-reveal', { maskPosition: '0% 0', webkitMaskPosition: '0% 0' });
+        gsap.set(hukamTextSel, { opacity: 0, filter: 'blur(14px)' });
+
+        // Coordinate scroll-into-view with the async Hukamnama API
+        // response: whichever happens second triggers the animation, so
+        // the blur reveal always plays once both the section is visible
+        // and the content has been populated.
+        var scrolledIn = false;
+        var contentReady = document.getElementById('hukamnamaContent') &&
+                           document.getElementById('hukamnamaContent').style.display !== 'none';
+        var hasPlayed = false;
+
+        function playHukamReveal() {
+          if (hasPlayed || !scrolledIn || !contentReady) return;
+          hasPlayed = true;
+          var tl = gsap.timeline();
+          if (bookShadow) {
+            tl.fromTo(bookShadow, { opacity: 0 },
+              { opacity: 0.65, duration: 0.45, ease: 'power1.in' }, 0);
+            tl.to(bookShadow, { opacity: 0, duration: 0.5, ease: 'power1.out' }, 0.75);
           }
-        });
-        if (bookShadow) {
-          bookTl.fromTo(bookShadow, { opacity: 0 }, { opacity: 0.7, duration: 0.3, ease: 'power1.in' }, 0);
-          bookTl.to(bookShadow, { opacity: 0, duration: 0.4, ease: 'power1.out' }, 0.6);
+          tl.to(bookCover, { rotateY: -8, z: 20, duration: 0.35, ease: 'power2.out' }, 0);
+          tl.to(bookCover, { rotateY: -165, z: 0, duration: 1.05, ease: 'power3.inOut' }, 0.25);
+          // Stagger the text in — meta first, then Gurmukhi, then English,
+          // then footer. Each line eases out of blur into crisp focus.
+          tl.to('#hukamnamaContent .hukamnama-meta',
+            { opacity: 1, filter: 'blur(0px)', duration: 0.7, ease: 'power2.out' }, 0.85);
+          tl.to('#hukamnamaContent .hukamnama-gurmukhi',
+            { opacity: 1, filter: 'blur(0px)', duration: 1.0, ease: 'power2.out' }, 1.05);
+          tl.to('#hukamnamaContent .hukamnama-english',
+            { opacity: 1, filter: 'blur(0px)', duration: 1.0, ease: 'power2.out' }, 1.30);
+          tl.to('#hukamnamaContent .hukamnama-footer',
+            { opacity: 1, filter: 'blur(0px)', duration: 0.6, ease: 'power2.out' }, 1.55);
         }
-        bookTl.fromTo(bookCover,
-          { rotateY: 0, z: 0 },
-          { rotateY: -8, z: 20, duration: 0.25, ease: 'power2.out' }, 0.1
-        );
-        bookTl.to(bookCover, {
-          rotateY: -165, z: 0, duration: 0.65, ease: 'power3.inOut'
-        }, 0.3);
-        bookTl.fromTo('#hukamnamaContent .hukamnama-meta',
-          { opacity: 0, y: 12 },
-          { opacity: 1, y: 0, duration: 0.2, ease: 'power2.out' }, 0.55
-        );
-        bookTl.to('.ink-reveal', {
-          maskPosition: '0% 0',
-          webkitMaskPosition: '0% 0',
-          duration: 0.35,
-          ease: 'power1.inOut',
-          stagger: 0.08
-        }, 0.6);
-        bookTl.fromTo('#hukamnamaContent .hukamnama-footer',
-          { opacity: 0, y: 10 },
-          { opacity: 1, y: 0, duration: 0.15, ease: 'power2.out' }, 0.88
-        );
 
         ScrollTrigger.create({
           trigger: bookScene,
-          start: 'top 40%',
+          start: 'top 75%',
           once: true,
-          onEnter: function() {
-            gsap.set('#hukamnamaContent .hukamnama-meta', { opacity: 1, y: 0 });
-            gsap.set('.ink-reveal', { maskPosition: '0% 0', webkitMaskPosition: '0% 0' });
-            gsap.set('#hukamnamaContent .hukamnama-footer', { opacity: 1, y: 0 });
-          }
+          onEnter: function() { scrolledIn = true; playHukamReveal(); }
         });
+
+        // Expose so loadHukamnama() can flag when the API content has
+        // populated and trigger the reveal if the user is already in
+        // view (e.g. on a fast scroll past Highlight pin).
+        window.__hukamRevealReady = function() {
+          contentReady = true;
+          playHukamReveal();
+        };
       }
+
+      /* ═══ SCENE 5 — Gurbani Typography (PINNED zoom tunnel) ═══
+         IMPORTANT: this pin must be registered BEFORE Scene 4's Features
+         pin. ScrollTrigger calculates each pin's start position from the
+         current document layout at the moment the pin is created. The
+         Gurbani Highlight pin adds a ~350vh pin-spacer that pushes every
+         section below it (Hukamnama, Screenshots, Features) further down
+         the page. If we created the Features pin first, its start would
+         be locked to the pre-spacer Y-coordinate (~350vh too early) and
+         the Features phone would activate while the user is still in the
+         Gurbani / Hukamnama / Screenshots area. Creating Highlight first
+         means Features' offsetTop measurement already includes the
+         spacer. Pins should always be created top-to-bottom in DOM order. */
+      initGurbaniParticles();
 
       /* ═══ SCENE 4 — Pinned Phone with Y-axis Flip (Elva-style) ═══
          Pure rotateY per feature: 0°, 180°, 360°, 540°, …
@@ -3779,8 +3930,9 @@
         });
       })();
 
-      /* ═══ SCENE 5 — Gurbani Typography with Particle Convergence ═══ */
-      initGurbaniParticles();
+      /* Scene 5 (Gurbani Typography) is initialized BEFORE Scene 4 above
+         so its pin is registered first; see the comment there for why
+         pin creation order matters. */
 
       /* ═══ SCENE 6 — Voices from the Sangat ═══
          Reviews ride on their own globe.gl instance inside #sangat,
@@ -4605,23 +4757,38 @@
         if (!p) return;
         var isToday = idx === 0;
         var dateStr = isToday ? 'LIVE' : formatDateLabel(p.dateObj, false);
+        // Match the resting page: Gurmukhi uses --color-primary (gold),
+        // not --color-text (white). Otherwise the text colour visibly
+        // shifts the moment the user starts dragging.
         turnFront.innerHTML =
           '<div style="margin-bottom:12px"><span style="font-size:0.8rem;color:var(--color-text-muted)">' + dateStr + '</span> &nbsp; <span style="font-size:0.8rem;color:var(--color-text-muted)">' + p.ang + '</span></div>' +
-          '<div style="font-family:var(--font-display);font-size:1.3rem;line-height:1.9;margin-bottom:16px;color:var(--color-text)">' + p.gurmukhi + '</div>' +
-          '<div style="font-size:0.95rem;line-height:1.8;color:var(--color-text-secondary)">' + p.english + '</div>' +
-          '<div style="margin-top:16px;font-size:0.88rem;color:var(--color-text-muted)">' + p.writer + '</div>';
+          '<div style="font-family:var(--font-display);font-size:1.3rem;line-height:2;font-weight:500;margin-bottom:24px;color:var(--color-primary)">' + p.gurmukhi + '</div>' +
+          '<div style="font-size:1rem;line-height:1.8;font-style:italic;color:var(--color-text-secondary)">' + p.english + '</div>' +
+          '<div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--color-border-light);font-size:0.88rem;color:var(--color-text-muted)">' + p.writer + '</div>';
       }
 
       function setTurn(angle, origin) {
         turnEl.style.transformOrigin = origin;
         turnEl.style.transform = 'rotateY(' + angle + 'deg)';
         turnEl.style.display = 'block';
-        var progress = Math.abs(angle) / 180;
-        if (origin === 'right center') {
-          shadowL.style.opacity = progress * 0.8;
+        // Drop a soft shadow on whichever side of the book the page is
+        // currently swinging through. The shadow fades to 0 when the
+        // page is fully flat (angle = 0) or fully flipped (|angle| = 180)
+        // and peaks at the perpendicular point (|angle| = 90).
+        var abs = Math.abs(angle);
+        var lift = (abs <= 90 ? abs : 180 - abs) / 90;
+        // angle < 0 means the page is leaning toward the left side of
+        // the book (NEXT direction — page leaving left, or PREV direction
+        // mid-sweep where it hasn't reached flat yet). Shadow goes on the
+        // right edge for NEXT, left edge for PREV (depending on phase).
+        if (angle <= 0 && abs > 90) {
+          // Page is on the left half of its arc: shadow on left edge.
+          shadowL.style.opacity = lift * 0.8;
           shadowR.style.opacity = 0;
         } else {
-          shadowR.style.opacity = progress * 0.8;
+          // Page is in the right half of its arc (closer to flat): shadow
+          // on right edge.
+          shadowR.style.opacity = lift * 0.8;
           shadowL.style.opacity = 0;
         }
       }
@@ -4664,19 +4831,28 @@
           dragDir = dx < 0 ? 1 : -1;
           var nextIdx = dragDir === 1 ? hukamIndex + 1 : hukamIndex - 1;
           if (nextIdx < 0 || nextIdx >= hukamPages.length) { dragging = false; return; }
+          // Both directions hinge on the spine — the LEFT edge of the
+          // single-page book — so the rotation feels like a real page
+          // turn instead of folding off the right edge. For NEXT (drag
+          // left) we put the current page on the front face and flip it
+          // away to the left. For PREV (drag right) we put the previous
+          // page on the front face and the user drags the page in from
+          // off-screen-left until it lays flat.
+          turnEl.style.transformOrigin = 'left center';
           if (dragDir === 1) {
             fillTurnFront(hukamIndex);
-            turnEl.style.transformOrigin = 'left center';
           } else {
             fillTurnFront(nextIdx);
-            turnEl.style.transformOrigin = 'right center';
           }
         }
         var ratio = Math.min(1, Math.max(0, Math.abs(dx) / pageW));
         if (dragDir === 1) {
+          // Current page rotates from flat (0°) to flipped left (-180°).
           setTurn(-ratio * 180, 'left center');
         } else {
-          setTurn(ratio * 180, 'right center');
+          // Prev page swings in from -180° (folded behind the spine to
+          // the left, off-screen) to 0° (flat on top of the book).
+          setTurn(-180 + ratio * 180, 'left center');
         }
       }
 
@@ -4684,22 +4860,26 @@
         if (!dragging || dragDir === 0) { dragging = false; resetTurn(); return; }
         dragging = false;
         var angle = parseFloat(turnEl.style.transform.replace(/[^0-9.\-]/g, '')) || 0;
-        var ratio = Math.abs(angle) / 180;
+        // Progress toward the committed-flip end-state, regardless of
+        // direction: NEXT travels 0 → -180, PREV travels -180 → 0.
+        var ratio = dragDir === 1
+          ? Math.abs(angle) / 180
+          : (180 - Math.abs(angle)) / 180;
 
         if (ratio >= THRESHOLD) {
           hukamFlipping = true;
           var targetIdx = dragDir === 1 ? hukamIndex + 1 : hukamIndex - 1;
-          var origin = dragDir === 1 ? 'left center' : 'right center';
-          var targetAngle = dragDir === 1 ? -180 : 180;
-          animateTo(targetAngle, origin, function() {
+          var targetAngle = dragDir === 1 ? -180 : 0;
+          animateTo(targetAngle, 'left center', function() {
             hukamIndex = targetIdx;
             renderHukamPage(hukamIndex);
             resetTurn();
             hukamFlipping = false;
           });
         } else {
-          var origin = dragDir === 1 ? 'left center' : 'right center';
-          animateTo(0, origin, function() { resetTurn(); });
+          // Snap back to the start state for this direction.
+          var snapAngle = dragDir === 1 ? 0 : -180;
+          animateTo(snapAngle, 'left center', function() { resetTurn(); });
         }
       }
 
@@ -4755,6 +4935,18 @@
       buildDots(hukamPages.length);
       document.getElementById('hukamnamaLoading').style.display = 'none';
       document.getElementById('hukamnamaContent').style.display = 'block';
+      // Tell the Scene 3 animation that the shabad text is now in the
+      // DOM. It will play the blur-to-clear reveal once both this and
+      // the scroll-into-view trigger have fired.
+      if (typeof window.__hukamRevealReady === 'function') {
+        window.__hukamRevealReady();
+      }
+      // No ScrollTrigger.refresh() here on purpose: the .book-page is locked
+      // to a fixed height (see CSS) so swapping in the loaded shabad doesn't
+      // change the section's footprint. Calling refresh() while the user is
+      // inside the Gurbani Highlight pin causes GSAP to momentarily collapse
+      // its pin-spacer during remeasurement, which records the Features pin's
+      // start at a much smaller Y and makes it activate too early.
     })();
 
     /* ── 3D GLOBE ── */
@@ -5040,25 +5232,66 @@
     function spawnParticle() {
       const container = document.querySelector('.globe-container');
       if (!container) return;
+      const rect = container.getBoundingClientRect();
+      const halfSize = rect.width * 0.5;
+      if (halfSize <= 0) return;
+
       const texts = ['\u0A35\u0A3E\u0A39\u0A3F\u0A17\u0A41\u0A30\u0A42', 'Waheguru'];
+      const sizes = [14, 18, 22, 28, 36];
+
       const el = document.createElement('div');
       el.className = 'floating-text';
-      el.textContent = texts[Math.floor(Math.random()*texts.length)];
-      const sizes = [14,18,22,28,36];
-      el.style.fontSize = sizes[Math.floor(Math.random()*sizes.length)] + 'px';
-      el.style.left = (30 + Math.random()*40) + '%';
-      el.style.top = (30 + Math.random()*40) + '%';
-      el.style.animationName = 'float-out';
-      el.style.transform = 'rotate(' + (Math.random()*30-15) + 'deg)';
+      el.textContent = texts[Math.floor(Math.random() * texts.length)];
+      el.style.fontSize = sizes[Math.floor(Math.random() * sizes.length)] + 'px';
+
+      // Spawn anchor: a random point on the globe's circumference.
+      // The container is square with the globe filling it as a circle,
+      // so the surface lies at radius = 50% of container size from center.
+      const angle = Math.random() * Math.PI * 2;
+      el.style.left = (50 + Math.cos(angle) * 50) + '%';
+      el.style.top  = (50 + Math.sin(angle) * 50) + '%';
+
       container.appendChild(el);
-      setTimeout(() => el.remove(), 3000);
+
+      // Outward travel in the surface-normal direction. 60-110% of the
+      // globe radius — far enough for labels to clear the ripple band
+      // before fading out.
+      const travel = halfSize * (0.6 + Math.random() * 0.5);
+      const tx = Math.cos(angle) * travel;
+      const ty = Math.sin(angle) * travel;
+      const rot = (Math.random() * 30 - 15);
+
+      const keyframes = [
+        { opacity: 0,    transform: 'translate(calc(-50% + 0px), calc(-50% + 0px)) scale(0.55) rotate(' + rot + 'deg)' },
+        { opacity: 0.65, offset: 0.18,
+          transform: 'translate(calc(-50% + ' + (tx * 0.20).toFixed(2) + 'px), calc(-50% + ' + (ty * 0.20).toFixed(2) + 'px)) scale(0.95) rotate(' + rot + 'deg)' },
+        { opacity: 0.45, offset: 0.55,
+          transform: 'translate(calc(-50% + ' + (tx * 0.55).toFixed(2) + 'px), calc(-50% + ' + (ty * 0.55).toFixed(2) + 'px)) scale(1) rotate(' + rot + 'deg)' },
+        { opacity: 0,    offset: 1.0,
+          transform: 'translate(calc(-50% + ' + tx.toFixed(2) + 'px), calc(-50% + ' + ty.toFixed(2) + 'px)) scale(0.7) rotate(' + rot + 'deg)' }
+      ];
+      const duration = 4200;
+      // Older browsers without WAAPI fall back to immediate removal.
+      if (typeof el.animate === 'function') {
+        el.animate(keyframes, { duration: duration, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+      }
+      setTimeout(() => el.remove(), duration + 200);
     }
 
-    /* ── BREATHING PARTICLES ── */
+    /* ── BREATHING PARTICLES — always-outward emission ──
+       Each particle has its own continuous outward lifecycle: it spawns
+       at the globe center, drifts outward to its maxR, fades, then
+       respawns. The breath cycle modulates EMISSION SPEED (faster on
+       exhale, slower on inhale) and the globe scale, so the meditation
+       rhythm is preserved while particle motion never reverses. */
     let breathingActive = false, breathRafId = null, breathParticles = [], breathCenterTimer = null;
     const BREATH_INHALE = 3000, BREATH_HOLD_IN = 600, BREATH_EXHALE = 3200, BREATH_HOLD_OUT = 400;
     const BREATH_CYCLE = BREATH_INHALE + BREATH_HOLD_IN + BREATH_EXHALE + BREATH_HOLD_OUT;
-    const PARTICLE_COUNT = 90;
+    const PARTICLE_COUNT = 500;          // ↑ from 90 — denser, more immersive field
+    // Slow base drift so each dot floats from center → edge over ~7.5s,
+    // giving the field a meditative, exhale-paced feel rather than a
+    // rushed sparkle.
+    const LIFE_DURATION_MS = 7500;       // base time for one center→edge drift
 
     function getBreathPhase(t) {
       var p = t % BREATH_CYCLE;
@@ -5080,15 +5313,21 @@
       for (var i = 0; i < PARTICLE_COUNT; i++) {
         var el = document.createElement('div');
         el.className = 'breath-particle';
-        var size = 3 + Math.random() * 7;
+        // Slightly larger size range so dots read clearly at any density.
+        var size = 3 + Math.random() * 9;        // 3..12px
         el.style.width = size + 'px';
         el.style.height = size + 'px';
-        var angle = (i / PARTICLE_COUNT) * Math.PI * 2 + (Math.random() - 0.5) * 0.8;
-        var maxR = 20 + Math.random() * 45;
+        // Fully random angle — dense cloud rather than visible spokes.
+        var angle = Math.random() * Math.PI * 2;
+        // sqrt-biased maxR so most particles travel further (richer outer band).
+        var maxR = 25 + Math.sqrt(Math.random()) * 70;   // 25..95 (% of half-hero)
+        // Per-particle staggering so the field looks continuous, not pulsing.
+        var lifeOffset = Math.random();          // 0..1 initial phase
+        var lifeSpeedMul = 0.75 + Math.random() * 0.5;   // 0.75..1.25 variation
         el.style.left = '0';
         el.style.top = '0';
         hero.appendChild(el);
-        breathParticles.push({ el: el, angle: angle, maxR: maxR, phase: Math.random() * 0.4, size: size });
+        breathParticles.push({ el: el, angle: angle, maxR: maxR, lifeOffset: lifeOffset, lifeSpeedMul: lifeSpeedMul, size: size });
       }
       var startTime = performance.now();
       var globeRect, heroRect, cx, cy, pxX, pxY;
@@ -5104,38 +5343,63 @@
       updateCenter();
       breathCenterTimer = setInterval(updateCenter, 1000);
 
+      // Time-warp accumulator so changing emission speed per frame
+      // doesn't snap particle phases — it integrates smoothly.
+      var warpedTime = 0, lastNow = performance.now();
+
       function tick(now) {
         if (!breathingActive) return;
-        var elapsed = now - startTime;
-        var avgR = 0;
+
+        var dt = now - lastNow;
+        lastNow = now;
+
+        // Breath state drives both globe scale and particle emission rate.
+        var bp = getBreathPhase(now - startTime);
+        var speedMul, globeScale;
+        if (bp.phase === 'inhale') {
+          // Breathing in — energy gathering. Slow emission, expand globe.
+          speedMul = 0.35 + 0.20 * (1 - bp.progress);   // 0.55 → 0.35
+          globeScale = 1.0 + 0.06 * easeInOutSine(bp.progress);
+        } else if (bp.phase === 'hold-in') {
+          speedMul = 0.30;
+          globeScale = 1.06;
+        } else if (bp.phase === 'exhale') {
+          // Breathing out — energy releasing. Gentle outward drift.
+          speedMul = 0.55 + 0.45 * bp.progress;          // 0.55 → 1.0
+          globeScale = 1.06 - 0.06 * easeInOutSine(bp.progress);
+        } else {
+          speedMul = 0.55;
+          globeScale = 1.0;
+        }
+
+        warpedTime += dt * speedMul;
+        var basePhase = warpedTime / LIFE_DURATION_MS;
+
         for (var i = 0; i < breathParticles.length; i++) {
-          var bp = breathParticles[i];
-          var t = elapsed + bp.phase * BREATH_CYCLE;
-          var state = getBreathPhase(t);
-          var r;
-          if (state.phase === 'inhale') {
-            r = bp.maxR * (1 - easeInOutSine(state.progress));
-          } else if (state.phase === 'hold-in') {
-            r = 0;
-          } else if (state.phase === 'exhale') {
-            r = bp.maxR * easeInOutSine(state.progress);
-          } else {
-            r = bp.maxR;
-          }
-          avgR += r / bp.maxR;
-          var x = cx + Math.cos(bp.angle) * r;
-          var y = cy + Math.sin(bp.angle) * r;
-          var closeness = 1 - r / bp.maxR;
-          var opacity = (state.phase === 'hold-in' || state.phase === 'hold-out') ? 0.15 : 0.1 + 0.75 * closeness;
+          var pt = breathParticles[i];
+          var raw  = pt.lifeOffset + basePhase * pt.lifeSpeedMul;
+          var life = raw - Math.floor(raw);           // wrap to 0..1
+          var r = life * pt.maxR;                     // always growing outward
+
+          // Bell-curve alpha: 0 at life=0 and life=1, peak near life=0.25
+          // so dots fade in near the globe and fade out at the edge —
+          // the wrap-back to center is invisible.
+          var fadeIn  = Math.min(1, life / 0.15);
+          var fadeOut = 1 - Math.max(0, (life - 0.6) / 0.4);
+          // Softer peak opacity — keeps the dots present without making
+          // them feel busy alongside the new ripple rings.
+          var opacity = fadeIn * fadeOut * 0.45;
+
+          var x = cx + Math.cos(pt.angle) * r;
+          var y = cy + Math.sin(pt.angle) * r;
+          // Scale grows slightly as they drift away from center, then settles.
+          var scale = 0.5 + 0.7 * (1 - Math.abs(life - 0.35));
           // transform only: moving left/top forced a layout every frame.
-          bp.el.style.opacity = opacity;
-          bp.el.style.transform = 'translate(' + (x * pxX).toFixed(1) + 'px,' + (y * pxY).toFixed(1) + 'px) translate(-50%,-50%) scale(' + (0.5 + 1.0 * closeness) + ')';
+          pt.el.style.opacity = opacity;
+          pt.el.style.transform = 'translate(' + (x * pxX).toFixed(1) + 'px,' + (y * pxY).toFixed(1) + 'px) translate(-50%,-50%) scale(' + scale.toFixed(3) + ')';
         }
-        avgR /= breathParticles.length;
-        if (globeEl) {
-          var s = 1 + 0.06 * (1 - avgR);
-          globeEl.style.transform = 'scale(' + s + ')';
-        }
+
+        if (globeEl) globeEl.style.transform = 'scale(' + globeScale + ')';
         breathRafId = requestAnimationFrame(tick);
       }
       breathRafId = requestAnimationFrame(tick);
@@ -5383,22 +5647,18 @@
       var canvas = document.getElementById('loaderCanvas');
       var tagline = document.getElementById('loaderTagline');
       var svgEl = document.getElementById('loaderSvg');
+      var loaderWrap = document.getElementById('loaderWrap');
       var strokes = document.querySelectorAll('.ik-stroke');
-      if (!loader || !canvas || !strokes.length) return;
+      if (!loader || !canvas || !svgEl || !loaderWrap || !strokes.length) return;
 
-      var totalDrawTime = 0;
-      var durations = [1.2, 1.6];
-      var gaps = [0, 0.1];
-
-      strokes.forEach(function(s, i) {
-        var len = s.getTotalLength();
-        s.style.setProperty('--len', len);
-        var dur = durations[i] || 0.4;
-        s.style.setProperty('--dur', dur + 's');
-        var delay = totalDrawTime;
-        s.style.setProperty('--delay', delay + 's');
-        totalDrawTime += dur + (gaps[i + 1] || 0);
-      });
+      var PARTICLE_RGB = '166,124,31';
+      var MAX_STAGGER = 0.6;
+      var FLIGHT_MIN = 1.5;
+      var FLIGHT_JITTER = 0.5;
+      var CONVERGE_TOTAL = MAX_STAGGER + FLIGHT_MIN + FLIGHT_JITTER;
+      var MAX_FRAME_STEP = 1 / 30;
+      var FILL_DURATION_MS = 900;
+      var HOLD_MS = 600;
 
       function revealSite() {
         loader.classList.add('phase-out');
@@ -5414,10 +5674,23 @@
         }
       }
 
-      function dissolveToParticles() {
-        var wrap = document.getElementById('loaderWrap');
+      function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+      function formGlyph() {
+        svgEl.classList.add('formed');
+        canvas.style.opacity = '0';
+        setTimeout(function() {
+          strokes.forEach(function(s) { s.classList.add('filling'); });
+          setTimeout(revealSite, FILL_DURATION_MS + HOLD_MS);
+        }, 300);
+      }
+
+      // Mirror of a radial dissolve: each particle starts scattered,
+      // faded and large out past its point on the outline, then flies
+      // inward, sharpening and shrinking as it lands on the stroke.
+      function convergeFromParticles() {
         var svgRect = svgEl.getBoundingClientRect();
-        var wrapRect = wrap.getBoundingClientRect();
+        var wrapRect = loaderWrap.getBoundingClientRect();
         canvas.width = canvas.offsetWidth * 2;
         canvas.height = canvas.offsetHeight * 2;
         var ctx = canvas.getContext('2d');
@@ -5437,69 +5710,63 @@
           var count = Math.max(10, Math.round(len / 3));
           for (var i = 0; i < count; i++) {
             var pt = s.getPointAtLength((i / count) * len);
-            var px = ox + pt.x * scaleX;
-            var py = oy + pt.y * scaleY;
-            var dx = px - cx;
-            var dy = py - cy;
+            var tx = ox + pt.x * scaleX;
+            var ty = oy + pt.y * scaleY;
+            var dx = tx - cx;
+            var dy = ty - cy;
             var dist = Math.sqrt(dx * dx + dy * dy) || 1;
-            var speed = 0.3 + Math.random() * 0.5;
+            var travel = 90 + Math.random() * 160;
             particles.push({
-              x: px, y: py,
-              vx: (dx / dist) * speed,
-              vy: (dy / dist) * speed,
-              size: 1.2 + Math.random() * 2,
-              maxSize: 3 + Math.random() * 4,
+              sx: tx + (dx / dist) * travel + (Math.random() - 0.5) * 40,
+              sy: ty + (dy / dist) * travel + (Math.random() - 0.5) * 40,
+              tx: tx, ty: ty,
+              startSize: 3 + Math.random() * 4,
+              endSize: 1 + Math.random() * 0.8,
               alpha: 0.85 + Math.random() * 0.15,
-              decay: 0.004 + Math.random() * 0.005
+              delay: Math.random() * MAX_STAGGER,
+              flight: FLIGHT_MIN + Math.random() * FLIGHT_JITTER
             });
           }
         });
 
-        svgEl.style.opacity = '0';
-        var start = performance.now();
+        // Advance by painted frames, not wall-clock time: on a cached
+        // reload the main thread is busy booting the rest of the page
+        // right after `load`, and a wall-clock timeline would finish
+        // before a single particle frame is ever shown.
+        var elapsed = 0;
+        var last = null;
         function frame(now) {
-          var elapsed = (now - start) / 1000;
+          if (last !== null) elapsed += Math.min((now - last) / 1000, MAX_FRAME_STEP);
+          last = now;
           ctx.clearRect(0, 0, canvas.width / 2, canvas.height / 2);
-          var alive = false;
           for (var i = 0; i < particles.length; i++) {
             var p = particles[i];
-            if (p.alpha <= 0) continue;
-            alive = true;
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vx *= 0.998;
-            p.vy *= 0.998;
-            p.alpha -= p.decay;
-            if (p.alpha < 0) p.alpha = 0;
-            var grow = 1 - p.alpha / 0.85;
-            var r = p.size + (p.maxSize - p.size) * grow;
+            var t = (elapsed - p.delay) / p.flight;
+            if (t <= 0) continue;
+            var e = easeOutCubic(Math.min(t, 1));
+            var a = p.alpha * e;
             ctx.beginPath();
-            ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(212,168,83,' + (p.alpha * p.alpha).toFixed(3) + ')';
+            ctx.arc(
+              p.sx + (p.tx - p.sx) * e,
+              p.sy + (p.ty - p.sy) * e,
+              p.startSize + (p.endSize - p.startSize) * e,
+              0, Math.PI * 2
+            );
+            ctx.fillStyle = 'rgba(' + PARTICLE_RGB + ',' + (a * a).toFixed(3) + ')';
             ctx.fill();
           }
-          if (alive && elapsed < 3.5) {
+          if (elapsed < CONVERGE_TOTAL) {
             requestAnimationFrame(frame);
           } else {
-            revealSite();
+            formGlyph();
           }
         }
         requestAnimationFrame(frame);
       }
 
       function startSequence() {
-        strokes.forEach(function(s) { s.classList.add('drawing'); });
-        if (tagline) setTimeout(function() { tagline.classList.add('visible'); }, 600);
-
-        var fillDelay = (totalDrawTime + 0.15) * 1000;
-        setTimeout(function() {
-          strokes.forEach(function(s) {
-            s.classList.remove('drawing');
-            s.classList.add('filling');
-          });
-          if (tagline) setTimeout(function() { tagline.style.opacity = '0'; }, 400);
-          setTimeout(dissolveToParticles, 650);
-        }, fillDelay);
+        if (tagline) setTimeout(function() { tagline.classList.add('visible'); }, 1000);
+        convergeFromParticles();
       }
 
       if (document.readyState === 'complete') {

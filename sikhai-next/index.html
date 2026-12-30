@@ -434,21 +434,21 @@
       transition: opacity 0.9s ease,
                   transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
                   visibility 0s linear 0s;
-      /* Centre the globe vertically inside the area BELOW the fixed
-         nav. .hero-globe is top:0/height:100vh, so a vanilla
-         align-items:center centres in the whole viewport and the
-         top of the planet slips under the 66px nav on short
-         windows. Reserving padding-top (nav + breathing space) and
-         a little padding-bottom keeps the centre of the available
-         area dead-on the planet centre. box-sizing keeps the 100vh
-         constraint intact. */
+      /* Section header ("◆ VOICES / Voices from the Sangat /
+         subtitle") sits at ~y:55-160 from the top of the section.
+         The previous numbers (top:160-220 vs bottom:40-88) over-
+         reserved the top AND under-reserved the bottom, pushing
+         the planet ~100px below the viewport's optical centre and
+         clipping pins along the bottom edge. Now top just clears
+         the header (~140-200) and bottom is light (~60-120), so
+         the planet's centre lands only ~30-40px below true viewport
+         centre — well under the perceptual threshold for "off-
+         centre" — while still keeping a clean gap between header
+         and planet. (Larger padding-top pushes the planet down;
+         smaller pushes it up.) */
       box-sizing: border-box;
-      /* Bumped from 88px → 160px so there's a real visible gap
-         between the fixed nav and the top of the planet, giving
-         the section header ("◆ VOICES / Voices from the Sangat")
-         room to breathe above the globe. */
-      padding-top: clamp(160px, 18vh, 220px);
-      padding-bottom: clamp(40px, 6vh, 88px);
+      padding-top: clamp(140px, 17vh, 200px);
+      padding-bottom: clamp(60px, 9vh, 120px);
       align-items: center;
     }
     body.globe-sangat .hero-globe .globe-container {
@@ -704,23 +704,23 @@
       position: relative;
       overflow: hidden;
     }
-    /* About-intro copy is anchored flush-left to the same x-axis as
-       the nav brand (`.nav .container` uses padding: 0 28px). We
-       override the global .container's 24px padding to 28px here so
-       the first character of the paragraph sits directly beneath the
-       Sikh AI logo. The grid column is then clamped by a viewport-
-       aware min() so the right edge of the text can never collide
-       with the globe lane (~50vw on desktop) — the 80px reserve is
-       the buffer between the copy and the globe. */
+    /* About-intro copy sits in the left column, offset from the
+       viewport edge with a clamped inset so it reads as deliberately
+       indented from the nav brand rather than glued to it. The
+       grid column width is clamped by a viewport-aware min() so
+       the right edge of the text can never collide with the globe
+       lane (~50vw on desktop) — the 80px reserve is the buffer
+       between the copy and the globe. */
     .about-intro .container {
       width: 100%;
       max-width: none;
       margin: 0;
-      padding: 0 28px;
+      padding-left: clamp(48px, 6vw, 112px);
+      padding-right: 28px;
       position: relative;
       z-index: 2;
       display: grid;
-      grid-template-columns: minmax(0, min(560px, calc(50vw - 80px)));
+      grid-template-columns: minmax(0, min(560px, calc(50vw - 140px)));
       align-items: center;
     }
     .about-text {
@@ -812,14 +812,20 @@
     }
     @media (max-width: 1024px) {
       /* At this breakpoint the globe lane widens to 55vw, so we tighten
-         the text column to 45vw minus a 60px buffer. */
-      .about-intro .container { grid-template-columns: minmax(0, min(440px, calc(45vw - 60px))); }
+         the text column to 45vw minus a 120px buffer (60px globe-gap +
+         the bumped left inset). */
+      .about-intro .container { grid-template-columns: minmax(0, min(440px, calc(45vw - 120px))); }
     }
     @media (max-width: 768px) {
       .about-intro { padding: 80px 0; min-height: auto; }
       /* On mobile the globe is a full-width backdrop, so the about-text
-         returns to the natural single-column / full-width treatment. */
-      .about-intro .container { grid-template-columns: 1fr; }
+         returns to the natural single-column / full-width treatment.
+         Reset the desktop indent so the copy reads edge-comfortable. */
+      .about-intro .container {
+        grid-template-columns: 1fr;
+        padding-left: 24px;
+        padding-right: 24px;
+      }
       .about-text { font-size: clamp(1.05rem, 4vw, 1.4rem); }
     }
 
@@ -2661,11 +2667,12 @@
     }
     .sangat-card-text {
       margin: 0 0 8px;
-      font-family: var(--font-display);
-      font-style: italic;
-      font-variation-settings: 'opsz' 32, 'SOFT' 80, 'wght' 380;
-      font-size: 0.88rem;
-      line-height: 1.4;
+      font-family: var(--font-body);
+      font-style: normal;
+      font-weight: 400;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      letter-spacing: -0.005em;
       color: var(--color-text);
       /* Three-line clamp keeps every card the same vertical density
          even when reviews vary in length. */
@@ -2688,9 +2695,12 @@
       letter-spacing: -0.005em;
     }
     .sangat-card-place {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-variation-settings: 'opsz' 24, 'SOFT' 60, 'wght' 400;
+      font-family: var(--font-body);
+      font-style: normal;
+      font-weight: 400;
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       color: var(--color-text-muted);
       white-space: nowrap;
       overflow: hidden;
@@ -2714,6 +2724,302 @@
     @media (prefers-reduced-motion: reduce) {
       .sangat-card-pulse { animation: none; opacity: 0.4; }
       .sangat-card { transition: none; }
+    }
+
+    /* ── SIKHI STORY ── */
+    /* Globe body class for the story flyover. Reuses the same fixed
+       planet as sangat but zooms tight over Punjab. Overrides
+       globe-receded (which sangat's onLeave sets) so the globe
+       reappears the moment the story section enters the viewport. */
+    body.globe-story .hero-globe {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.95);
+      transition: opacity 0.6s ease,
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0s linear 0.6s;
+    }
+    body.globe-story .globe-ripples,
+    body.globe-story .breath-particles-layer,
+    body.globe-story .globe-badge {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+    /* Let story pins extend outside the globe circle (same fix as sangat). */
+    body.globe-story #globeViz {
+      overflow: visible;
+      border-radius: 0;
+    }
+    body.globe-story #globeViz canvas {
+      border-radius: 50%;
+    }
+    /* Globe hidden in story mode — no transform needed. */
+    body.globe-story .hero-globe .globe-container {
+      transform: none;
+    }
+    /* Chapter 4 (Sangat) — bring globe back while still inside the story section */
+    body.globe-story.globe-story-4 .hero-globe {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+      transition: opacity 1.2s ease,
+                  transform 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0s linear 0s;
+    }
+    body.globe-story.globe-story-4 .globe-ripples,
+    body.globe-story.globe-story-4 .breath-particles-layer,
+    body.globe-story.globe-story-4 .globe-badge {
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+
+    .sikhi-story {
+      position: relative;
+      background: var(--color-bg);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Left copy panel — sits in the globe's left lane */
+    .story-inner {
+      position: relative;
+      z-index: 6;
+      width: 100%;
+      max-width: 480px;
+      padding: clamp(100px, 14vh, 160px) 28px clamp(60px, 9vh, 100px) clamp(48px, 6vw, 112px);
+    }
+
+    /* Vertical timeline bar + 5 chapter dots */
+    .story-timeline {
+      position: absolute;
+      left: clamp(18px, 2.5vw, 42px);
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 7;
+      height: min(340px, 62vh);
+    }
+    .story-timeline-track {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: var(--color-border);
+    }
+    .story-timeline-fill {
+      position: absolute;
+      top: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--color-primary), rgba(232,196,74,0.4));
+      height: 0%;
+      transition: height 0.1s linear;
+    }
+    .story-timeline-dot {
+      position: absolute;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      border: 1.5px solid var(--color-border);
+      background: var(--color-bg);
+      left: 50%;
+      transform: translateX(-50%);
+      transition: border-color 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+    }
+    .story-timeline-dot.active {
+      border-color: var(--color-primary);
+      background: var(--color-primary);
+      box-shadow: 0 0 10px rgba(232,196,74,0.7);
+    }
+
+    /* Chapter copy blocks — all stacked, only .active is visible */
+    .story-chapter {
+      position: absolute;
+      top: 50%;
+      transform: translateY(calc(-50% + 20px));
+      width: 100%;
+      opacity: 0;
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+    .story-chapter.active {
+      opacity: 1;
+      transform: translateY(-50%);
+      pointer-events: auto;
+    }
+    .story-chapter-label {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-primary);
+      margin-bottom: 14px;
+    }
+    .story-gurmukhi {
+      display: block;
+      font-family: var(--font-display);
+      font-variation-settings: 'opsz' 144, 'SOFT' 100, 'wght' 300;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      color: var(--color-primary);
+      opacity: 0.75;
+      margin-bottom: 10px;
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+    .story-chapter h2 {
+      font-family: var(--font-display);
+      font-variation-settings: var(--fvs-display-soft);
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+      color: var(--color-text);
+    }
+    .story-chapter p {
+      font-family: var(--font-body);
+      font-size: clamp(0.9rem, 1.1vw, 1.05rem);
+      line-height: 1.8;
+      color: var(--color-text-secondary);
+      margin: 0;
+      max-width: 400px;
+    }
+    .story-chapter p em {
+      color: var(--color-text);
+      font-style: italic;
+    }
+
+    /* Story place-marker pins rendered via htmlElementsData */
+    .story-pin {
+      position: absolute;
+      width: 0; height: 0;
+      pointer-events: none;
+    }
+    .story-pin-dot {
+      position: absolute;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      box-shadow: 0 0 18px rgba(232,196,74,0.9);
+      transform: translate(-50%, -50%);
+    }
+    .story-pin-label {
+      position: absolute;
+      left: 18px;
+      top: -8px;
+      white-space: nowrap;
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      opacity: 0.9;
+    }
+    .story-pin-pulse {
+      position: absolute;
+      width: 10px; height: 10px;
+      border: 1.5px solid var(--color-primary);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      animation: storyPinPulse 2.2s ease-out infinite;
+    }
+    @keyframes storyPinPulse {
+      0%   { transform: translate(-50%, -50%) scale(1);   opacity: 0.8; }
+      75%  { transform: translate(-50%, -50%) scale(4.5); opacity: 0;   }
+      100% { transform: translate(-50%, -50%) scale(4.5); opacity: 0;   }
+    }
+
+    /* Story illustration art — fills the full right side now that the
+       globe is hidden. Left edge starts just after the text column;
+       right edge sits 3vw from the viewport edge. */
+    .story-art {
+      position: absolute;
+      top: 50%;
+      left: clamp(280px, 30vw, 420px);
+      right: 3vw;
+      transform: translateY(-50%);
+      width: auto;
+      aspect-ratio: 3 / 2;
+      max-height: 84vh;
+      z-index: 5;
+      pointer-events: auto;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+      overflow: visible;
+    }
+    .story-art.visible { opacity: 1; }
+    /* Each 2D canvas layer appended by dots-story.js */
+    .story-art canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    @media (max-width: 900px) {
+      .story-art { display: none; }
+    }
+
+    /* Scroll hint that fades out once the user starts scrolling */
+    .story-scroll-hint {
+      position: absolute;
+      bottom: clamp(28px, 4vh, 52px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 1;
+      transition: opacity 0.4s ease;
+    }
+    .story-scroll-hint.hidden { opacity: 0; pointer-events: none; }
+    .story-scroll-hint span {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+    .story-scroll-arrow {
+      width: 18px; height: 18px;
+      border-right: 1.5px solid var(--color-text-muted);
+      border-bottom: 1.5px solid var(--color-text-muted);
+      transform: rotate(45deg);
+      animation: storyArrowBob 1.6s ease-in-out infinite;
+    }
+    @keyframes storyArrowBob {
+      0%, 100% { transform: rotate(45deg) translateY(0); }
+      50%       { transform: rotate(45deg) translateY(4px); }
+    }
+
+    /* Mobile — copy panel anchors below the globe */
+    @media (max-width: 768px) {
+      .story-inner {
+        max-width: 100%;
+        padding: 28px 24px 52px;
+        position: absolute;
+        bottom: 0; left: 0; right: 0;
+        background: linear-gradient(to top, var(--color-bg) 72%, transparent);
+      }
+      .story-timeline { display: none; }
+      /* Globe is hidden in story mode — no sizing needed. */
+      .story-chapter h2 { font-size: 1.5rem; }
+      .story-chapter p   { font-size: 0.88rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .story-chapter     { transition: opacity 0.3s ease; }
+      .story-pin-pulse   { animation: none; opacity: 0.4; }
+      .story-scroll-arrow { animation: none; }
     }
 
     /* ── SOCIAL PROOF ── */
@@ -2902,48 +3208,35 @@
          through the blur-to-focus transition. Optical-sizing axis
          (opsz 144) gives display-cut letterforms with open counters
          that hold up at clamp() sizes; SOFT axis warms the terminals
-         to match the meditative tone. Body copy stays in Inter. */
+         to match the meditative tone. Body copy stays in Inter.
+         All five phrases share the SAME variation axes + upright
+         style — only size and letter-spacing vary between them.
+         Previously each phrase had its own weight/SOFT cocktail
+         and the final "Waheguru" was italicised; that produced
+         visible style shifts between phrases and the italic
+         broke the rhythm. Unified settings keep the storytelling
+         reading as a single voice. */
       font-family: var(--font-display);
-      font-variation-settings: var(--fvs-display-soft);
+      font-style: normal;
+      font-variation-settings: 'opsz' 144, 'SOFT' 100, 'wght' 380;
       opacity: 0;
       filter: blur(24px);
       letter-spacing: -0.015em;
       line-height: 1.0;
       will-change: opacity, filter, transform;
     }
-    /* Per-phrase weight + size variants — the variation settings on
-       each modifier lean into Fraunces's axes so we get real range
-       (whisper → invocation) from a single variable font file. */
-    .story-text--sans {
-      font-size: clamp(2.2rem, 4.8vw, 4.2rem);
-      font-variation-settings: 'opsz' 96, 'SOFT' 70, 'wght' 300;
-    }
-    .story-text--serif {
-      font-size: clamp(2.8rem, 6vw, 5.2rem);
-      font-variation-settings: 'opsz' 144, 'SOFT' 80, 'wght' 350;
-    }
-    .story-text--lg  {
-      font-size: clamp(3.2rem, 7vw, 6.0rem);
-      font-variation-settings: 'opsz' 144, 'SOFT' 90, 'wght' 380;
-    }
-    .story-text--xl  {
-      font-size: clamp(5rem, 11vw, 8.5rem);
-      letter-spacing: -0.005em;
-      font-variation-settings: 'opsz' 144, 'SOFT' 100, 'wght' 420;
-    }
-    /* The final invocation ("Waheguru"). Italic + SOFT=100 + low
-       weight gives a hushed, reverent peak rather than a loud one —
-       it's the difference between a shout and a whispered prayer.
-       Wider tracking lets the letterforms breathe at display size. */
-    .story-text--xxl {
-      font-size: clamp(6rem, 13vw, 10.5rem);
-      letter-spacing: 0.005em;
-      font-style: italic;
-      font-variation-settings: 'opsz' 144, 'SOFT' 100, 'wght' 360;
-    }
-    .story-text--sacred {
-      font-variation-settings: 'opsz' 144, 'SOFT' 100, 'wght' 360;
-    }
+    /* Per-phrase size variants only. Style (font-variation-settings,
+       weight, italic) is inherited from .story-text so every phrase
+       stays visually consistent. */
+    .story-text--sans  { font-size: clamp(2.2rem, 4.8vw, 4.2rem); }
+    .story-text--serif { font-size: clamp(2.8rem, 6vw, 5.2rem); }
+    .story-text--lg    { font-size: clamp(3.2rem, 7vw, 6.0rem); }
+    .story-text--xl    { font-size: clamp(5rem, 11vw, 8.5rem);   letter-spacing: -0.005em; }
+    .story-text--xxl   { font-size: clamp(6rem, 13vw, 10.5rem);  letter-spacing: 0.005em; }
+    /* .story-text--sacred kept as a no-op hook so JS / markup
+       referencing it doesn't break. Visual style is now inherited
+       from the base .story-text. */
+    .story-text--sacred {}
     @media (max-width: 768px) {
       .story-text--xl  { font-size: clamp(3.5rem, 13vw, 6rem); }
       .story-text--xxl { font-size: clamp(4rem, 15vw, 7rem); }
@@ -3232,6 +3525,14 @@
        motion users get nothing here (the tunnel itself collapses
        in that mode). */
     .tunnel-progress {
+      /* Tunnel progress hairline removed (May 2026). The post-globe
+         dwell that justified its existence is gone — the planet
+         materialises right at the pin-end, so a "you are here in a
+         long journey" signal is no longer needed. Hidden via CSS so
+         the JS hooks (--progress writes, .visible toggles) keep
+         working without errors, and the bar can be revived later
+         by removing this display:none. */
+      display: none !important;
       position: fixed;
       top: 50%;
       right: 28px;
@@ -3771,23 +4072,23 @@
   </section>
 
   <!-- Headline stats. Moved here (just above reviews) so the page
-       lands the social-proof beat — "50K+ downloads · 5.0 rating ·
-       2.1K+ reviews · Free" — immediately before the testimonial wall, instead of
+       lands the social-proof beat — "65K+ downloads · 4.8 rating ·
+       2.2K+ reviews · Free" — immediately before the testimonial wall, instead of
        earlier in the flow where it interrupted the meditation
        narrative right after about-intro. -->
   <section class="stats">
     <div class="container">
       <div class="stats-grid">
         <div class="stat-item fade-up">
-          <h3><span data-count="50000" data-suffix="K+" data-divide="1000">0</span></h3>
+          <h3><span data-count="65000" data-suffix="K+" data-divide="1000">0</span></h3>
           <p data-i18n="statDownloads">Downloads</p>
         </div>
         <div class="stat-item fade-up">
-          <h3>&#9733; <span data-count="50" data-suffix="" data-divide="10" data-decimals="1">0</span></h3>
+          <h3>&#9733; <span data-count="48" data-suffix="" data-divide="10" data-decimals="1">0</span></h3>
           <p data-i18n="statRating">Play Store Rating</p>
         </div>
         <div class="stat-item fade-up">
-          <h3><span data-count="21" data-suffix="K+" data-divide="10" data-decimals="1">0</span></h3>
+          <h3><span data-count="22" data-suffix="K+" data-divide="10" data-decimals="1">0</span></h3>
           <p data-i18n="statReviews">Play Store Reviews</p>
         </div>
         <div class="stat-item fade-up">
@@ -3815,6 +4116,87 @@
       <h2 class="section-title fade-up" data-i18n="reviewsTitle">Voices from the Sangat</h2>
       <p class="sangat-subtitle fade-up" data-i18n="reviewsSubtitle">Each pin is a sevadar somewhere in the world. Scroll to spin the planet.</p>
     </div>
+  </section>
+
+  <!-- Sikhi Story — scroll-driven globe flyover from Punjab to the world.
+       The same fixed globe.gl instance from sangat is reused; JS adds
+       body.globe-story to bring it back into view and drives the camera
+       with pointOfView() on every ScrollTrigger frame. -->
+  <section class="sikhi-story" id="sikhi-story">
+
+    <!-- Vertical progress timeline (desktop only) -->
+    <div class="story-timeline" aria-hidden="true">
+      <div class="story-timeline-track"></div>
+      <div class="story-timeline-fill" id="storyTimelineFill"></div>
+      <div class="story-timeline-dot" id="storyDot0" style="top:0%"></div>
+      <div class="story-timeline-dot" id="storyDot1" style="top:25%"></div>
+      <div class="story-timeline-dot" id="storyDot2" style="top:50%"></div>
+      <div class="story-timeline-dot" id="storyDot3" style="top:75%"></div>
+      <div class="story-timeline-dot" id="storyDot4" style="top:100%"></div>
+    </div>
+
+    <!-- Copy panel — only the .active chapter is visible -->
+    <div class="story-inner">
+
+      <!-- Chapter 0 · The Land -->
+      <div class="story-chapter active" data-chapter="0">
+        <div class="story-chapter-label">Origin &middot; 1469 CE</div>
+        <span class="story-gurmukhi" aria-hidden="true">ੴ</span>
+        <h2>A story begins<br>in Punjab</h2>
+        <p>In 1469, in the village of Talwandi&nbsp;— now Nankana Sahib, Pakistan&nbsp;— a child was born who would change the world. His name was Nanak.</p>
+      </div>
+
+      <!-- Chapter 1 · Guru Nanak -->
+      <div class="story-chapter" data-chapter="1">
+        <div class="story-chapter-label">Guru Nanak Dev Ji</div>
+        <span class="story-gurmukhi" aria-hidden="true">ਨਾਨਕ</span>
+        <h2>One Creator,<br>one humanity</h2>
+        <p>Guru Nanak Dev Ji walked thousands of miles across Asia and the Middle East, teaching <em>Ik Onkar</em>&nbsp;— one creator. He challenged caste, fed the hungry, and sat with everyone.</p>
+      </div>
+
+      <!-- Chapter 2 · The Khalsa -->
+      <div class="story-chapter" data-chapter="2">
+        <div class="story-chapter-label">The Khalsa &middot; 1699 CE</div>
+        <span class="story-gurmukhi" aria-hidden="true">ਖ਼ਾਲਸਾ</span>
+        <h2>A community<br>of the pure</h2>
+        <p>At Anandpur Sahib in 1699, Guru Gobind Singh Ji created the Khalsa&nbsp;— a brotherhood and sisterhood bound by courage, equality, and selfless service to all of humanity.</p>
+      </div>
+
+      <!-- Chapter 3 · Sri Harmandir Sahib -->
+      <div class="story-chapter" data-chapter="3">
+        <div class="story-chapter-label">Sri Harmandir Sahib</div>
+        <span class="story-gurmukhi" aria-hidden="true">ਅੰਮ੍ਰਿਤਸਰ</span>
+        <h2>A temple open<br>to all</h2>
+        <p>The Golden Temple has no doors&nbsp;— it opens in all four directions, welcoming everyone regardless of faith or creed. Its <em>langar</em> feeds 100,000 people every single day.</p>
+      </div>
+
+      <!-- Chapter 4 · The Global Sangat -->
+      <div class="story-chapter" data-chapter="4">
+        <div class="story-chapter-label">Today &middot; 30 million Sikhs</div>
+        <span class="story-gurmukhi" aria-hidden="true">ਸੰਗਤ</span>
+        <h2>The light carried<br>across the world</h2>
+        <p>Today, 30 million Sikhs carry this light across every continent. Each dot on this globe is a living thread of that story&nbsp;— a soul practicing Naam, Nitnem, and Sewa every day.</p>
+      </div>
+
+    </div>
+
+    <!-- Scroll nudge — fades once scrolling begins -->
+    <div class="story-scroll-hint" id="storyScrollHint" aria-hidden="true">
+      <span>Scroll to explore</span>
+      <div class="story-scroll-arrow"></div>
+    </div>
+
+    <!-- Dot illustration art — WebGL canvas, one image per chapter -->
+    <div class="story-art" id="storyArt" aria-hidden="true">
+      <canvas class="story-art-canvas" id="storyArtCanvas"
+        data-ch0="img/story-ch0-punjab.webp"
+        data-ch1="img/story-ch1-nanak.webp"
+        data-ch2="img/story-ch2-khalsa.webp"
+        data-ch3="img/story-ch3-temple.webp"
+        data-ch4="">
+      </canvas>
+    </div>
+
   </section>
 
   <!-- SEO Blog Articles -->
@@ -4035,6 +4417,7 @@
   <!-- Globe.GL -->
   <script src="js/three.min.js"></script>
   <script src="js/globe.gl.min.js"></script>
+  <script src="js/dots-story.js" defer></script>
   <!-- GSAP -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
@@ -5458,6 +5841,341 @@
         });
       })();
 
+      /* ═══ SCENE 6a-2 — Sikhi Story globe flyover ═══
+         Five chapters, each a 100vh band of the 500vh pinned section.
+         onUpdate drives globe.pointOfView() every scroll frame, lerping
+         between chapter POV waypoints.  Story copy and timeline dots
+         update when the chapter index changes. */
+      (function() {
+        var storySection = document.querySelector('#sikhi-story');
+        if (!storySection) return;
+
+        // Each entry is the camera resting point FOR that chapter.
+        // Chapter i: globe lerps from CHAPTERS[i] → CHAPTERS[i+1].
+        var CHAPTERS = [
+          { lat: 31.40, lng:  73.70, alt: 1.10 },  // 0 — Punjab overview
+          { lat: 31.45, lng:  73.68, alt: 0.38 },  // 1 — Nankana Sahib close
+          { lat: 31.22, lng:  76.50, alt: 0.45 },  // 2 — Anandpur Sahib
+          { lat: 31.62, lng:  74.88, alt: 0.40 },  // 3 — Amritsar
+          { lat: 22.00, lng:  20.00, alt: 2.40 },  // 4 — global zoom-out
+        ];
+
+        // Pin label shown while the globe rests at each chapter location.
+        // null = no pin (used for global view).
+        var CHAPTER_PINS = [
+          null,
+          { lat: 31.45, lng: 73.68, label: 'Nankana Sahib' },
+          { lat: 31.22, lng: 76.50, label: 'Anandpur Sahib' },
+          { lat: 31.62, lng: 74.88, label: 'Sri Harmandir Sahib' },
+          null,
+        ];
+
+        function easeInOut(t) {
+          return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+        }
+        function lerp(a, b, t) { return a + (b - a) * t; }
+        // Longitude lerp that always takes the short arc (-180..180).
+        function lerpLng(a, b, t) {
+          var diff = ((b - a + 540) % 360) - 180;
+          return a + diff * t;
+        }
+
+        var currentChapterIdx = -1;
+
+        // We intercept globe.pointsData / ringsData so that async fetch
+        // callbacks (fetchRegisteredUsers every 5 min, fetchActiveUsers every
+        // 10 s) don't re-paint dots onto the canvas while we're zoomed in.
+        // The patch caches every write; when dotsHidden is true the canvas
+        // stays empty and the cached value is returned to callers (so filter
+        // chains in addUserToGlobe etc. still work correctly).
+        var savedPointsData = [];
+        var savedRingsData  = [];
+        var dotsHidden = false;
+        var _origPD = null;   // original bound pointsData fn
+        var _origRD = null;   // original bound ringsData fn
+
+        function ensureGlobePatched() {
+          var g = window._globe;
+          if (!g || g._storyPatched || _origPD) return;
+          _origPD = g.pointsData.bind(g);
+          _origRD = g.ringsData.bind(g);
+          g._storyPatched = true;
+
+          g.pointsData = function(data) {
+            if (arguments.length === 0) {
+              // getter — return cached when hidden so filter-chains work
+              return dotsHidden ? savedPointsData : _origPD();
+            }
+            // setter — always cache the latest data
+            savedPointsData = Array.isArray(data) ? data : [];
+            // only write to canvas when not blocking
+            if (!dotsHidden) _origPD(savedPointsData);
+            return g;  // chainable
+          };
+
+          g.ringsData = function(data) {
+            if (arguments.length === 0) {
+              return dotsHidden ? savedRingsData : _origRD();
+            }
+            savedRingsData = Array.isArray(data) ? data : [];
+            if (!dotsHidden) _origRD(savedRingsData);
+            return g;
+          };
+        }
+
+        function hideGlobeDots() {
+          ensureGlobePatched();
+          if (dotsHidden) return;
+          // Snapshot what's currently on canvas before clearing it
+          if (_origPD) savedPointsData = _origPD().slice();
+          if (_origRD) savedRingsData  = _origRD().slice();
+          dotsHidden = true;
+          if (_origPD) _origPD([]);
+          if (_origRD) _origRD([]);
+          // Set ringColor transparent to kill any in-flight ring animations
+          // — clearing ringsData stops new rings but animated ones finish
+          // their cycle unless we also zero the color.
+          try { window._globe.ringColor(function() { return 'rgba(0,0,0,0)'; }); } catch(e) {}
+        }
+
+        function showGlobeDots() {
+          if (!dotsHidden) return;
+          dotsHidden = false;
+          if (_origPD) _origPD(savedPointsData);
+          if (_origRD) _origRD(savedRingsData);
+          // Restore ring color to match current theme
+          try {
+            var _isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+            window._globe.ringColor(function() {
+              return _isDark ? 'rgba(232,196,74,0.6)' : 'rgba(122,92,0,0.5)';
+            });
+          } catch(e) {}
+        }
+
+        function buildStoryPin(d) {
+          var el = document.createElement('div');
+          el.className = 'story-pin';
+          el.innerHTML =
+            '<div class="story-pin-dot"></div>' +
+            '<div class="story-pin-pulse"></div>' +
+            '<span class="story-pin-label">' + d.label + '</span>';
+          return el;
+        }
+
+        function setStoryPin(pinData) {
+          var g = window._globe;
+          if (!g) return;
+          try {
+            if (pinData) {
+              g.htmlElementsData([pinData])
+               .htmlElement(function(d) { return buildStoryPin(d); })
+               .htmlAltitude(0.01);
+            } else {
+              g.htmlElementsData([]);
+            }
+          } catch(e) {}
+        }
+
+        function updateChapter(idx) {
+          if (idx === currentChapterIdx) return;
+          currentChapterIdx = idx;
+
+          // Story copy
+          document.querySelectorAll('.story-chapter').forEach(function(el, i) {
+            el.classList.toggle('active', i === idx);
+          });
+
+          // Timeline dots — light up all dots up to and including active
+          document.querySelectorAll('.story-timeline-dot').forEach(function(el, i) {
+            el.classList.toggle('active', i <= idx);
+          });
+
+          // Globe pin
+          setStoryPin(CHAPTER_PINS[idx] || null);
+
+          // Meditator cloud: hidden for chapters 0-3 (zoomed into Punjab),
+          // revealed only at chapter 4 when the camera pulls back to Earth.
+          if (idx < 4) {
+            document.body.classList.remove('globe-story-4');
+            hideGlobeDots();
+            // Dot illustration — cross-fade to current chapter's art
+            if (window.DotsStory) window.DotsStory.setChapter(idx);
+          } else {
+            // Chapter 4 — finale: story dots fly from Golden Temple onto the globe
+            showGlobeDots();
+            document.body.classList.add('globe-story-4'); // override globe-hidden CSS
+
+            if (window.DotsStory) {
+              var artEl   = document.getElementById('storyArt');
+              var artRect = artEl ? artEl.getBoundingClientRect() : null;
+              var dotPos  = getGlobeDotScreenPositions();
+              window.DotsStory.transitionToGlobe(dotPos, artRect);
+            }
+          }
+
+          // Hide scroll hint after first chapter change
+          var hint = document.getElementById('storyScrollHint');
+          if (hint && idx > 0) hint.classList.add('hidden');
+        }
+
+        /* Project globe meditating-user dots to viewport screen coords.
+           Returns [{x, y}] for dots on the visible front face of the globe. */
+        function getGlobeDotScreenPositions() {
+          if (!window._globe || typeof THREE === 'undefined') return [];
+          try {
+            var pts = window._globe.pointsData ? window._globe.pointsData() : [];
+            // Fall back to saved cache (dots are hidden during story, cached in savedPointsData)
+            if (!pts || !pts.length) pts = savedPointsData || [];
+            if (!pts.length) return [];
+
+            var cam = window._globe.camera ? window._globe.camera() : null;
+            var el  = window._globe.renderer ? window._globe.renderer().domElement : null;
+            if (!cam || !el) return [];
+            var r   = el.getBoundingClientRect();
+            if (!r.width) return [];
+
+            var out = [];
+            pts.forEach(function(pt) {
+              try {
+                var lat = pt.lat || pt.Lat || 0;
+                var lng = pt.lng || pt.Lng || pt.lon || pt.Lon || 0;
+                var c   = window._globe.getCoords(lat, lng, 0.02);
+                if (!c) return;
+                var v = new THREE.Vector3(c.x, c.y, c.z);
+                v.project(cam);
+                if (v.z > 1) return; // on back face of globe — skip
+                out.push({
+                  x:  ( v.x * 0.5 + 0.5) * r.width  + r.left,
+                  y:  (-v.y * 0.5 + 0.5) * r.height + r.top,
+                });
+              } catch(e) {}
+            });
+            return out;
+          } catch(e) { return []; }
+        }
+
+        // Pre-clear rings/dots BEFORE the section is fully in view so
+        // there's no single frame where rings are visible on entry.
+        ScrollTrigger.create({
+          trigger: storySection,
+          start: 'top 90%',   // fires when section is just peeking in from the bottom
+          end:   'bottom top',
+          onEnter:     function() { hideGlobeDots(); },
+          onEnterBack: function() { hideGlobeDots(); },
+        });
+
+        ScrollTrigger.create({
+          trigger: storySection,
+          start: 'top top',
+          end: '+=500%',
+          pin: true,
+          pinSpacing: true,
+          scrub: 1.4,
+          invalidateOnRefresh: true,
+
+          onEnter: function() {
+            document.body.classList.add('globe-story');
+            document.body.classList.remove('globe-story-4');
+            document.body.classList.remove('globe-receded');
+            document.body.classList.remove('globe-sangat');
+            document.body.classList.remove('globe-side-right');
+            try {
+              var ctrl = window._globe && window._globe.controls();
+              if (ctrl) {
+                ctrl.autoRotate = false;
+                ctrl.enableRotate = false;
+              }
+              // Arrive at chapter 0 POV immediately
+              if (window._globe) {
+                window._globe.pointOfView(CHAPTERS[0], 0);
+              }
+            } catch(e) {}
+            hideGlobeDots();
+            updateChapter(0);
+          },
+
+          onUpdate: function(self) {
+            if (!window._globe) return;
+            var p = self.progress;
+
+            // Which chapter band are we in (0–4)?
+            var idx  = Math.min(Math.floor(p * 5), 4);
+            var t    = easeInOut(Math.min((p * 5) % 1, 1));
+            var from = CHAPTERS[idx];
+            var to   = CHAPTERS[Math.min(idx + 1, 4)];
+
+            try {
+              window._globe.pointOfView({
+                lat:      lerp(from.lat, to.lat, t),
+                lng:      lerpLng(from.lng, to.lng, t),
+                altitude: lerp(from.alt, to.alt, t)
+              }, 0);
+            } catch(e) {}
+
+            updateChapter(idx);
+
+            // Advance timeline fill bar
+            var fill = document.getElementById('storyTimelineFill');
+            if (fill) fill.style.height = (p * 100).toFixed(1) + '%';
+          },
+
+          onEnterBack: function() {
+            document.body.classList.add('globe-story');
+            document.body.classList.remove('globe-story-4');
+            document.body.classList.remove('globe-receded');
+            document.body.classList.remove('globe-sangat');
+            document.body.classList.remove('globe-side-right');
+            try {
+              var ctrl = window._globe && window._globe.controls();
+              if (ctrl) { ctrl.autoRotate = false; ctrl.enableRotate = false; }
+            } catch(e) {}
+            // onUpdate will fire immediately and call updateChapter which
+            // handles dot visibility per chapter — no manual toggle needed here.
+            var hint = document.getElementById('storyScrollHint');
+            if (hint) hint.classList.remove('hidden');
+          },
+
+          onLeave: function() {
+            // Heading down into the blog section — hide globe.
+            document.body.classList.remove('globe-story');
+            document.body.classList.remove('globe-story-4');
+            document.body.classList.add('globe-receded');
+            setStoryPin(null);
+            showGlobeDots();
+            currentChapterIdx = -1;
+            if (window.DotsStory) window.DotsStory.hide();
+            try {
+              var ctrl = window._globe && window._globe.controls();
+              if (ctrl) {
+                ctrl.autoRotate = true;
+                ctrl.autoRotateSpeed = 0.5;
+                ctrl.enableRotate = !!window._globeAllowRotate;
+              }
+            } catch(e) {}
+          },
+
+          onLeaveBack: function() {
+            // Heading back up into sangat. Remove story class and let
+            // sangat's own onEnterBack re-add globe-sangat cleanly.
+            document.body.classList.remove('globe-story');
+            document.body.classList.remove('globe-story-4');
+            document.body.classList.add('globe-receded');
+            setStoryPin(null);
+            showGlobeDots();
+            currentChapterIdx = -1;
+            if (window.DotsStory) window.DotsStory.hide();
+            try {
+              var ctrl = window._globe && window._globe.controls();
+              if (ctrl) {
+                ctrl.autoRotate = true;
+                ctrl.autoRotateSpeed = 0.5;
+                ctrl.enableRotate = !!window._globeAllowRotate;
+              }
+            } catch(e) {}
+          }
+        });
+      })();
+
       /* ═══ SCENE 6b — Blog cards ═══ */
       gsap.utils.toArray('.blog-card').forEach((el, i) => {
         gsap.fromTo(el,
@@ -5784,26 +6502,26 @@
       //   you're crossing the last stretch of distance toward
       //   the destination". Adds ~0.6 viewports of pure cosmic
       //   travel for free.
-      // OPACITY_FADE_FROM/UNTIL — opacity ramp is now snappier
-      //   (0.92 → 0.96) so the globe doesn't crossfade slowly
-      //   through the emerging stage; it materialises crisply
-      //   in the final beats.
-      // SETTLE_AT (0.98) — Earth locks at scale 1.0 here, leaving
-      //   only the last 2% of the pin as a hold (~0.13 viewports
-      //   on a 650% pin) before release. Previously this was
-      //   0.95 with a longer hold; now the hold is almost
-      //   imperceptible and the pin hands off to about-intro
-      //   immediately after Earth lands.
-      // SCALE_EXP (1.6) — slightly more back-loaded growth so
-      //   the globe stays a distant speck through 0.92 → 0.96
-      //   and only rushes to full size in the final beat,
-      //   reinforcing "arrival" rather than "gradual reveal".
+      // OPACITY_FADE_FROM/UNTIL — opacity ramp (0.92 → 0.97). The
+      //   upper bound was nudged forward from 0.96 → 0.97 to give the
+      //   globe a touch more fade-in time now that growth runs to
+      //   the very end of the pin (no trailing dwell).
+      // SETTLE_AT (1.0) — Earth locks at scale 1.0 at the EXACT
+      //   pin-end. Previously this was 0.98 with a 2% tail dwell
+      //   (~7% of one viewport on a 350% pin); the user found any
+      //   post-arrival dwell jarring, so the pin now releases the
+      //   instant the planet finishes growing. The about-intro
+      //   stage takes over immediately on the next scroll tick.
+      // SCALE_EXP (1.6) — slightly more back-loaded growth so the
+      //   globe stays a distant speck through 0.92 → 0.96 and only
+      //   rushes to full size in the final beat, reinforcing
+      //   "arrival" rather than "gradual reveal".
       var STORY_END = 0.92;
       var SCALE_MIN = 0.001;
-      var SETTLE_AT = 0.98;
+      var SETTLE_AT = 1.0;
       var SCALE_EXP = 1.6;
       var OPACITY_FADE_FROM = STORY_END;
-      var OPACITY_FADE_UNTIL = 0.96;
+      var OPACITY_FADE_UNTIL = 0.97;
       var globeRevealed = false;
       function renderGlobe(p) {
         if (!heroGlobeEl) return;
@@ -5870,21 +6588,22 @@
       ScrollTrigger.create({
         trigger: section,
         start: 'top top',
-        // Pin length sized for a long storytelling journey through
-        // space. Desktop: 650% (6.5 screens of pinned scroll). Mobile:
-        // 400% (4 screens) because a phone's vh is much smaller and
-        // 650% on a 390×844 viewport = ~5,500px of pinned scroll —
-        // feels endless and triggers Awwwards "stuck on this section"
-        // complaints. 4 screens still lets the five story phrases
-        // play out at a meditative pace; the proportions inside
-        // (STORY_END=0.92, SETTLE_AT=0.98) stay the same so the
-        // narrative rhythm is identical, just compressed in total
-        // time. Layout across the desktop 6.5-screen pin:
-        //   • 0.00 → 0.82  — five story phrases play (~5.33 screens)
-        //   • 0.82 → 0.92  — silent cosmic travel (~0.65 screens)
-        //   • 0.92 → 0.98  — globe materialises and lands (~0.39 screens)
-        //   • 0.98 → 1.00  — micro-hold before release (~0.13 screens)
-        end: window.matchMedia('(max-width: 768px)').matches ? '+=400%' : '+=650%',
+        // Pin length compressed (May 2026 iteration). Previous values
+        // (650% desktop / 400% mobile) made the tail dwell after the
+        // globe materialises feel endless — users complained about a
+        // long stretch of scroll after the planet had already
+        // arrived but before about-intro engaged. The same five-
+        // phrase narrative + space-travel ambience + globe-from-
+        // speck animation now plays out in roughly half the scroll
+        // distance, so the storytelling stays intact (every phrase
+        // still reads at a meditative pace) while the post-arrival
+        // dwell is much tighter. Internal phase proportions
+        // (STORY_END=0.92, SETTLE_AT=0.98) are unchanged.
+        //   • 0.00 → 0.82  — five story phrases (~2.87 screens)
+        //   • 0.82 → 0.92  — silent cosmic travel (~0.35 screens)
+        //   • 0.92 → 0.98  — globe materialises (~0.21 screens)
+        //   • 0.98 → 1.00  — micro-hold before release (~0.07 screens)
+        end: window.matchMedia('(max-width: 768px)').matches ? '+=220%' : '+=350%',
         pin: pin,
         scrub: false,
         anticipatePin: 1,
