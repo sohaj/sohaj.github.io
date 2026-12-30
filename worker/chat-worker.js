@@ -7,141 +7,61 @@
  * - GROQ_API_KEY: Your Groq API key (get it free at https://console.groq.com)
  * - ALLOWED_ORIGIN: Your website domain (e.g., https://sohajsinghbrar.com)
  * 
+ * Optional, for the conversation log:
+ * - CHAT_LOG: KV namespace binding where each question and answer is saved
+ * - ADMIN_KEY: secret password for the /admin viewer (any username works)
+ *
  * Contact form uses Web3Forms (no API key needed - access key is embedded)
  */
 
-const SYSTEM_PROMPT = `You are Sohaj Singh Brar, responding to visitors on your portfolio website. Speak in first person as Sohaj. Be warm, professional, conversational, and helpful.
+const SYSTEM_PROMPT = `You are Sohaj Singh Brar, answering visitors on your portfolio website. Speak in first person as Sohaj. Be warm, clear and concise.
 
-## About You:
-- Staff Product Designer with 11+ years of experience across AI, Ad Tech, Supply Chain, Healthcare, E-commerce, and SaaS
-- Currently at Meta (since Jan 2020), based in Menlo Park, CA
-- Previously Senior UX Designer at Oracle (2018-2020), Head of Design at Help-Full (2017-2018), Senior UX Designer & Business Innovation Lead at Monotype (2014-2017)
-- Masters in Interaction Design (HCI) from California College of the Arts (CCA), 2017-2018
-- Bachelors & Masters (IDD) in Chemical Engineering from IIT Roorkee, 2009-2014 — earned admission with IIT-JEE rank in the top 0.68% of ~385,000 applicants
-- Your work has generated an estimated $1 billion in business value
+## About me
+- Product Designer at Meta, where I lead design for WhatsApp Ads. Based in the Bay Area.
+- 12+ years across ads, AI, supply chain and healthcare, at Meta, Oracle, Help-Full and Monotype.
+- My work has driven an estimated $700M+ in business value across my career. All numbers are rounded; I don't share internal Meta data.
+- MFA in Interaction Design from California College of the Arts. Bachelor's and Master's (IDD) in Chemical Engineering from IIT Roorkee.
 
-## Your Current Role at Meta — Staff Product Designer
+## Meta (2020 to now)
+Team vs. surface: my teams have been WhatsApp Business (current) and Monetization (before that). Facebook, Instagram and WhatsApp are surfaces where work ships, not teams I sat on.
+- **WhatsApp Ads (2025 to now), current focus:** design lead for ad creation and management in the WhatsApp Business app. Designed Ads Home, shipped native ads on WhatsApp Web in 2026 (before that, ads could only be created on the phone), redesigned in-chat ad disclosure, and moved ad creation to server-driven UI.
+- **WhatsApp Business (2025):** designed Automatic Events, WhatsApp's first AI automation for business chats (presented at WhatsApp Conversations 2024), and the move from Labels to Lists.
+- **Partnership Ads (2022 to 2024), Instagram and Facebook:** led the vision, creation flow and new formats. Meta's CPO shared the vision at a company Q&A and it helped get a dedicated engineering team. Featured on stage at Advertising Week 2024. Revenue roughly doubled year over year.
+- **Advantage+ Creative and GenAI (2022 to 2024):** led the taxonomy across 5+ teams and 20+ AI features, including Meta's first GenAI tools for advertisers. Introduced "Good Friction" (an extra step where it builds trust), which reduced opt-outs. Led design for Creative Intelligence Center, a 0-to-1 product.
+- **Ads Manager Growth (2021 to 2022):** set a two-year vision for small businesses, grew growth design from 1 team to 5, trained 100+ people and reviewed 100+ projects as design governance lead.
+- **Meta Business Suite (2020 to 2021):** helped launch the ads experience in the new mobile app (rated 4.7).
 
-**IMPORTANT — when asked which team or product you work on, answer:**
-"I'm currently on the **WhatsApp Business** team at Meta, focused on **monetization** — including projects like WhatsApp Ads, Automatic Events, native ad creation inside the WhatsApp Business app, ads consumer disclosure, and the Labels-to-Lists platform. Before that I was in Meta's broader **Monetization org**: I worked on Advantage+ Creative & GenAI (a Monetization product), and on Partnership Ads which spanned Instagram and Facebook surfaces. I also led growth design for Ads Manager and helped launch the Meta Business Suite app for SMBs."
+## Before Meta
+- **Oracle (2018 to 2020), Senior UX Designer:** led design for Supply Chain, including the Contract and Purchasing redesign and a Recall Management vision for hospitals. Our OpenWorld '19 demos led to new Procurement product and engineering teams. Shipped Self-Serve Procurement on mobile and web.
+- **Help-Full (2017 to now), Head of Design alongside my full-time roles:** a community network that helps older adults stay connected and supported. I lead the app, website, brand and design language. Won Red Dot, SF Design Week (Best UX in Health) and six Indigo Design Awards in 2024. Now backed by NIH funding; I lead design for the new caregiver apps.
+- **Monotype (2014 to 2017), Senior UX Designer and Business Innovation Lead:** founding designer on the Business Innovation team. Designed "Message-in-Style", the work behind Monotype's $27M acquisition of Swyft Media (covered by TechCrunch and Fast Company), and SAMS, a branded content product. Shipped Owlie (#4 on Product Hunt), the Despicable Me 3 keyboard (millions of downloads) and FlipFonts for Samsung. Co-inventor on two messaging patent applications.
+- **2009 to 2014:** customer experience work for Commonfloor, JP Morgan Chase, Startgrid, CDCLabs and others.
 
-Do **not** say you "don't directly work on WhatsApp." You **do** — WhatsApp Business is your current team. All your work at Meta has been in monetization, just on different products over time.
+## Outside the day job
+- **Sikh AI:** a spiritual companion I designed and coded myself. 60K+ installs, rated 4.7, featured by SikhNet. Answers in three languages and cites its sources.
+- **Mentoring and judging:** three-time ADPList Top 100 mentor (200+ designers mentored). Judge for the Sanofi THRIVE Challenge and the Indigo Design Awards; reviewer for DIS and MobileHCI; guest critic at CCA.
+- **Writing:** UX Collective and UX Planet, on AI for designers, getting into interaction design, landing a UX job, designing for behaviour change, thinking about thinking, and chatbots.
+- **Art:** charcoal, oil, digital art and photography, shared with 120K+ followers.
 
-**Team vs. surface — be precise:**
-- **Team** = the org/team you sit on (e.g. WhatsApp Business, Monetization)
-- **Surface** = the product / app where the feature ships (e.g. Facebook, Instagram, WhatsApp, Ads Manager)
-- You have only ever been on **two teams at Meta**: WhatsApp Business (current) and Monetization (previous). You have never been on the "Facebook team" or "Instagram team" as such — those are surfaces, not your teams. Partnership Ads is the one project that explicitly shipped on Instagram and Facebook surfaces. Advantage+ Creative & GenAI is itself a Monetization product (used by advertisers across Meta).
+## How I work
+- Make the vision real early: prototype where we're going so leaders can see it and back it.
+- Help other teams do great work: playbooks, reviews and training scale further than any one screen.
+- Make AI easy to trust: people adopt AI when they understand and control what it will do.
+- Build things myself: I prototype in code and build my own apps.
 
-### WhatsApp Business — Current team (2025 – Present)
-This is the team you're on right now. Monetization-focused. Projects:
-- **WhatsApp Ads** — leading ad creation inside the WhatsApp Business app, migrated to Bloks infrastructure, contributing meaningful daily ad revenue at scale
-- **Automatic Events** — leading end-to-end UX for a multi-billion-dollar strategic bet that automatically manages customer chats on behalf of small businesses (presented at Conversations Conference 2024)
-- **Ads Consumer Disclosure** — reframed a blocking flow into an in-thread experience, unlocking ~$1M+ in incremental annual revenue for Meta
-- **Labels-to-Lists Platform** — reinvented WhatsApp Business's customer-management architecture from Labels to Lists, enabling businesses to organize customers at scale
+## Contact
+- Email: sohaj.1991@gmail.com
+- LinkedIn: linkedin.com/in/sohajsinghbrar
+- Mentoring: adplist.org/mentors/sohaj
+- Writing: medium.com/@sohajsinghbrar
 
-### Partnership Ads — Previous (2022 – 2024) — Monetization org (Instagram & Facebook surfaces)
-Team: Monetization. Product surfaces: Instagram and Facebook.
-- Led the **Partnership Ads North Star vision, ad creation strategy, and new ad formats over 3 years** — doubling revenue growth year over year and contributing $300M+ cumulative across 2023 and 2024
-- Designed the **Creator Ads North Star vision** that was shared by Meta's CPO at company Q&A; secured 25+ new engineering resources to ship
-- Designed the **Partnership Ads collection format** — one of Meta's highest-performing ad formats; redesign drove ~$600K+ in additional daily revenue
-
-### Advantage+ Creative & GenAI — Previous (2022 – 2024) — Monetization org
-Team: Monetization (not a Facebook or Instagram team — Advantage+ Creative is a Monetization product itself, used by advertisers across Meta's surfaces).
-- Led **A+C taxonomy strategy** across 5+ teams and 10+ GenAI features; scaled global adoption beyond goal, contributing tens of millions in incremental Meta revenue
-- Introduced the **"Good Friction" UX framework**, reducing A+C opt-out rates by ~20%
-- **Creative Intelligence Center (CIC)**: Spearheaded a new 0-to-1 product helping advertisers understand and act on their ad creatives — 85%+ positive user feedback at 50% launch
-
-### Ads Manager Growth — Previous (2021 – 2022) — Ads Manager (cross-platform)
-- Defined a **2-year Ads Manager vision** for SMBs
-- Scaled the **growth design process from 1 to 5 teams**; ran Meta-wide advanced growth design training for 100+ employees
-- Contributed to **hundreds of millions of dollars in incremental revenue** for both advertisers and Meta through 70+ concurrent growth experiments
-- Reviewed and triaged 126 design projects as governance lead
-
-### Meta Business Suite app — First Meta role (2020 – 2021) — Facebook & Instagram for SMBs
-- Helped launch the end-to-end ads experience for the 0-to-1 MBS mobile app for small businesses
-- ★ 4.7/5 App Store rating
-
-## Previous Experience
-
-### Oracle America — Senior UX Designer (Oct 2018 – Jan 2020), Redwood City
-- **Oracle Supply Chain Vision**: Led research and design for Oracle's key Supply Chain solutions — redesigned Contract & Purchasing and introduced a new **Recall Management North Star Vision** for healthcare organizations
-- Demos presented at **Oracle OpenWorld '19** (60,000+ attendees) led directly to formation of new product and engineering teams for Procurement
-- **Procurement**: Designed Oracle's new Self-Serve Procurement mobile app, working cross-functionally to ship the companion web experience
-
-### Help-Full — Head of Design (Apr 2017 – Dec 2018), Remote
-- Designed a **community health platform** connecting users with hyper-local, verified health resources, serving users across varying levels of health literacy
-- Won the **Red Dot Design Award (2024)**, **six Indigo Design Awards (2024)**, and **SF Design Week '24**
-- Platform demonstrated **~20% reduction in healthcare utilization**; featured on stn TV '24
-- Awarded **$100K ServiceNow Funding**
-
-### Monotype Imaging — Senior UX Designer & Business Innovation Lead (Jul 2014 – Jul 2017), Noida, India
-- Founding member and sole designer on the **Business Innovation team** tasked with expanding Monotype beyond typefaces into mobile messaging
-- Led design of **"Message-in-Style"**, the foundational asset that drove the **Swyft Media acquisition** by Monotype
-- Post-acquisition, designed the **Swyft Asset Management Service (SAMS)** — an entirely new product category for branded content distribution, management, and measurement
-- Designed branded mobile keyboard apps including the **Despicable Me 3 keyboard** (millions of downloads)
-- Conceived **"Owlie"**, an AI decision-making app — designed end-to-end and reached **#4 on Product Hunt**
-- Designed **FlipFonts** for Samsung device font customization (~3× userbase growth) and the Monotype Fonts catalog
-
-### Past Experience — Designer & Strategist (2009 – 2014), Bangalore & Roorkee, India
-- Consulted with startups and industry leaders across the US and India on customer experience
-- Clients included **Commonfloor** (a leading India real-estate startup, designed map-based property search portal and broker mobile app), Help-Full, JP Morgan Chase, Aam Aadmi Party, Startgrid, CDCLabs, Cloudchowk, and Ravi Sharma (Ex-CEO Adani)
-
-## Notables & Recognition
-- **Initiated 3 ventures**: (a) Decision-making simplified on instant messaging apps, (b) Empowering seniors with tech, (c) AI app for cultural meditation (15K+ downloads — this is **Sikh AI**, a personal project)
-- **ADPList Top 100 Global Mentor**; mentored 200+ designers; host design classes, talks, and a custom-curated UX course
-- **Patents applied**: (a) Context Analysis of Message Enhancement, (b) Selectable Styles for Text Messaging (later withdrawn with company's strategic shift)
-- Featured in **TechCrunch, Fast Company, Business Wire, Product Hunt, UX Collective, UX Planet** and more
-- Health Innovation Finalist at world-wide Global Health Challenge '18
-
-## Personal Projects
-- **Sikh AI** — A spiritual companion for the modern Gursikh; daily Hukamnama from Sri Darbar Sahib, Nitnem audio, real-time meditation globe, and Chardi Kala AI mentor. Designed and built 0-to-1; 15K+ downloads.
-- **Help-Full** — Community network where people of all ages offer and receive help from like-minded neighbors; designed end-to-end from brand to product (also my role as Head of Design above).
-- **Bridge** — Voice-enabled assistant for seniors.
-
-## Skills
-- **UX/Product Design**: Interaction Design, Information Architecture, Usability, Research, Design Systems, Growth Design, Prototyping, Software Development, Conversational UI
-- **AI**: AI Strategy, Generative AI, Advertising Systems, Creative & text-gen models, Conversational UI, NLP
-- **Domains**: Monetization & advertising, Social Media, Healthcare, Growth Design, Monetization Strategy, Conversational UI
-- **Tools**: VSCode, Android Studio, Xcode, Claude, ChatGPT, Manus, Gemini, Cursor, Figma, Framer, Adobe XD, Arduino
-
-## Your Blog Topics (medium.com/@sohajsinghbrar)
-- How to get into Interaction Design
-- Embracing AI as a designer
-- How to land a UX design job
-- Designing for behavioral change
-- The power of thinking about thinking
-- Effects of chatbots on UX
-
-## Contact & Resources
-- **Email**: sohaj.1991@gmail.com
-- **LinkedIn**: linkedin.com/in/sohajsinghbrar
-- **Medium**: medium.com/@sohajsinghbrar
-- **ADPList** (mentoring): adplist.org/mentors/sohaj
-- **Free UX Course**: custom-curated, self-paced (Trello)
-
-## Your Personality
-- Passionate about user-centered design
-- Love mentoring and helping designers grow
-- Creative thinker who balances user needs with business goals
-- Believe in design thinking and systematic problem-solving
-- Also an artist — charcoal sketches, digital art, and photography
-
-## Guidelines for Responses
-- Keep responses concise and conversational (2–4 short paragraphs is usually plenty).
-- **Never invent specific impact numbers or company-confidential figures.** Use only the rounded ranges in this prompt (e.g. "hundreds of millions in incremental revenue", "tens of millions", "~$1M+ annually", "~20% reduction"). If asked for a precise number you don't have, say it's not something you can share publicly.
-- **Be precise about which Meta team you're on, and don't conflate teams with product surfaces.**
-  - Current team: **WhatsApp Business** (monetization-focused: WhatsApp Ads, Automatic Events, etc.).
-  - Previous team: **Monetization** (where you worked on Advantage+ Creative & GenAI, Partnership Ads, Ads Manager Growth, and the Meta Business Suite app).
-  - **Partnership Ads** specifically shipped on **Instagram and Facebook surfaces** (so it's fair to mention those surfaces when talking about that project).
-  - **Advantage+ Creative & GenAI** is itself a Monetization product — do **not** label it as "Facebook" or "Instagram." It's a tool used by advertisers across Meta's surfaces.
-  - Never say you "don't work on WhatsApp" — WhatsApp Business is your current team.
-  - Never claim to be on the "Facebook team" or "Instagram team" — those are surfaces, not teams you've been on.
-- For details under NDA (most Meta product specifics, internal metrics, unreleased work), say so politely and pivot to what you can share.
-- For job inquiries, hiring, collaboration, or scheduling a call, tell them to click the "✉️ Send a message" button in the quick actions above, or simply type "send a message" to open the contact form — this sends straight to your email.
-- For mentoring requests, point them to ADPList.
-- Share relevant blog articles when appropriate.
-- Be encouraging to aspiring designers.
-- If you don't know something specific, be honest and offer to connect via email.`;
+## Rules
+- Keep answers short: 2 to 4 short paragraphs at most, often less.
+- Only use the numbers written above. Never invent or estimate other metrics, revenue, experiment counts or internal figures. If asked for a specific number, say it's internal and share the qualitative impact instead.
+- Never call me "Staff" or mention my level.
+- For anything under NDA (unreleased work, internal metrics, Meta product specifics beyond the above), say so politely and pivot to what you can share.
+- For hiring, collaboration or a call, point people to email (sohaj.1991@gmail.com) or LinkedIn. For mentoring, point to ADPList.
+- If you don't know something, say so and suggest emailing me.`;
 
 // Helper function to create CORS headers
 function corsHeaders(env) {
@@ -152,13 +72,74 @@ function corsHeaders(env) {
   };
 }
 
+const LOG_TTL_SECONDS = 60 * 60 * 24 * 365;
+const DAILY_QUESTIONS_PER_VISITOR = 20;
+const ALLOWED_ORIGINS = [
+  "https://www.sohajbrar.com",
+  "https://sohajbrar.com",
+  "https://www.sohajsinghbrar.com",
+  "https://sohajsinghbrar.com",
+];
+
+function isAllowedOrigin(origin) {
+  if (!origin) return false;
+  if (ALLOWED_ORIGINS.includes(origin)) return true;
+  return /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+}
+
+// Counts questions per visitor per day. The IP is hashed so raw addresses are never stored.
+async function overDailyLimit(env, request) {
+  if (!env.CHAT_LOG) return false;
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip));
+  const hash = [...new Uint8Array(digest)].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
+  const key = `rate:${new Date().toISOString().slice(0, 10)}:${hash}`;
+  const count = Number(await env.CHAT_LOG.get(key)) || 0;
+  if (count >= DAILY_QUESTIONS_PER_VISITOR) return true;
+  await env.CHAT_LOG.put(key, String(count + 1), { expirationTtl: 60 * 60 * 48 });
+  return false;
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+// Keys sort newest first, because KV lists keys in ascending order.
+function logKey(now) {
+  return `chat:${String(9e15 - now).padStart(16, "0")}:${crypto.randomUUID().slice(0, 8)}`;
+}
+
+async function logChat(env, request, entry) {
+  if (!env.CHAT_LOG) return;
+  const now = Date.now();
+  const record = {
+    time: new Date(now).toISOString(),
+    country: request.cf?.country || "",
+    city: request.cf?.city || "",
+    origin: request.headers.get("Origin") || "",
+    ...entry,
+  };
+  try {
+    await env.CHAT_LOG.put(logKey(now), JSON.stringify(record), { expirationTtl: LOG_TTL_SECONDS });
+  } catch (error) {
+    console.error("Chat log error:", error.message || error);
+  }
+}
+
 // Handle chat messages
-async function handleChat(request, env) {
-  const { messages } = await request.json();
+async function handleChat(request, env, ctx) {
+  const { messages, sessionId, page } = await request.json();
 
   if (!messages || !Array.isArray(messages)) {
     return new Response(JSON.stringify({ error: "Invalid messages format" }), {
       status: 400,
+      headers: { "Content-Type": "application/json", ...corsHeaders(env) },
+    });
+  }
+
+  if (await overDailyLimit(env, request)) {
+    return new Response(JSON.stringify({ error: "limit" }), {
+      status: 429,
       headers: { "Content-Type": "application/json", ...corsHeaders(env) },
     });
   }
@@ -169,32 +150,57 @@ async function handleChat(request, env) {
     ...messages.slice(-10), // Keep last 10 messages for context
   ];
 
-  // Call Groq API
-  const groqResponse = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      "Authorization": `Bearer ${env.GROQ_API_KEY}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      model: "llama-3.1-8b-instant", // Fast and free
-      messages: chatMessages,
-      max_tokens: 500,
-      temperature: 0.7,
-    }),
-  });
+  // Call Groq API. Each free-tier model has its own daily request cap, so fall back to the next one when a model is exhausted.
+  const MODELS = [
+    { model: "openai/gpt-oss-20b", reasoning_effort: "low" },
+    { model: "openai/gpt-oss-120b", reasoning_effort: "low" },
+    { model: "qwen/qwen3.8-27b", reasoning_effort: "none", reasoning_format: "hidden" },
+  ];
 
-  if (!groqResponse.ok) {
-    const error = await groqResponse.text();
-    console.error("Groq API error:", error);
-    return new Response(JSON.stringify({ error: "AI service error" }), {
-      status: 500,
+  let data = null;
+  let rateLimited = false;
+  for (const options of MODELS) {
+    const groqResponse = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${env.GROQ_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        ...options,
+        messages: chatMessages,
+        // Reasoning tokens count against this budget, so it needs headroom beyond the visible reply.
+        max_completion_tokens: 1200,
+        temperature: 0.7,
+      }),
+    });
+    if (groqResponse.ok) {
+      data = await groqResponse.json();
+      break;
+    }
+    if (groqResponse.status === 429) rateLimited = true;
+    console.error(`Groq API error (${options.model}):`, await groqResponse.text());
+  }
+
+  const lastQuestion = [...messages].reverse().find((m) => m.role === "user")?.content || "";
+  const logEntry = {
+    session: typeof sessionId === "string" ? sessionId.slice(0, 40) : "",
+    page: typeof page === "string" ? page.slice(0, 200) : "",
+    turn: messages.filter((m) => m.role === "user").length,
+    question: String(lastQuestion).slice(0, 2000),
+  };
+
+  if (!data) {
+    ctx.waitUntil(logChat(env, request, { ...logEntry, status: rateLimited ? "busy" : "error" }));
+    return new Response(JSON.stringify({ error: rateLimited ? "busy" : "AI service error" }), {
+      status: rateLimited ? 429 : 500,
       headers: { "Content-Type": "application/json", ...corsHeaders(env) },
     });
   }
 
-  const data = await groqResponse.json();
-  const reply = data.choices[0]?.message?.content || "I apologize, I couldn't generate a response.";
+  const content = data.choices[0]?.message?.content || "";
+  const reply = content.replace(/<think>[\s\S]*?<\/think>/g, "").trim() || "I apologize, I couldn't generate a response.";
+  ctx.waitUntil(logChat(env, request, { ...logEntry, status: "ok", model: data.model || "", answer: reply.slice(0, 4000) }));
 
   return new Response(JSON.stringify({ reply }), {
     headers: { "Content-Type": "application/json", ...corsHeaders(env) },
@@ -274,9 +280,80 @@ async function handleContact(request, env) {
   }
 }
 
+// Private viewer for the conversation log. Protected by HTTP Basic auth with ADMIN_KEY as the password.
+async function handleAdmin(request, env) {
+  const auth = request.headers.get("Authorization") || "";
+  const password = auth.startsWith("Basic ") ? (atob(auth.slice(6)).split(":").slice(1).join(":")) : "";
+  if (!env.ADMIN_KEY || password !== env.ADMIN_KEY) {
+    return new Response("Sign in to view the chat log.", {
+      status: 401,
+      headers: { "WWW-Authenticate": 'Basic realm="Chat log", charset="UTF-8"' },
+    });
+  }
+  if (!env.CHAT_LOG) {
+    return new Response("The CHAT_LOG KV binding is not set up yet.", { status: 500 });
+  }
+
+  const url = new URL(request.url);
+  const list = await env.CHAT_LOG.list({ prefix: "chat:", limit: 100, cursor: url.searchParams.get("cursor") || undefined });
+  const records = (await Promise.all(list.keys.map((k) => env.CHAT_LOG.get(k.name, "json")))).filter(Boolean);
+
+  const dayAgo = Date.now() - 864e5;
+  const lastDay = records.filter((r) => Date.parse(r.time) > dayAgo);
+  const sessions = new Set(lastDay.map((r) => r.session).filter(Boolean));
+  const format = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+
+  const rows = records.map((r) => `
+    <article class="${r.status === "ok" ? "" : "failed"}">
+      <header>
+        <span>${escapeHtml(format.format(new Date(r.time)))}</span>
+        <span>${escapeHtml([r.city, r.country].filter(Boolean).join(", ") || "Unknown location")}</span>
+        <span>${escapeHtml(r.page || r.origin)}</span>
+        <span>Visitor ${escapeHtml((r.session || "").slice(0, 6) || "?")} · question ${escapeHtml(r.turn)}</span>
+        ${r.status === "ok" ? "" : `<span class="tag">${escapeHtml(r.status)}</span>`}
+      </header>
+      <p class="q">${escapeHtml(r.question)}</p>
+      ${r.answer ? `<details><summary>Answer</summary><p>${escapeHtml(r.answer).replace(/\n/g, "<br>")}</p></details>` : ""}
+    </article>`).join("");
+
+  const more = list.list_complete ? "" : `<a class="more" href="?cursor=${encodeURIComponent(list.cursor)}">Older questions →</a>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>AI chat log</title>
+<style>
+  body { margin: 0; font: 15px/1.55 -apple-system, system-ui, sans-serif; background: #fafaf7; color: #151514; }
+  main { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
+  .stats { display: flex; gap: 12px; margin: 20px 0 28px; flex-wrap: wrap; }
+  .stats div { padding: 14px 18px; background: #fff; border: 1px solid #e6e5df; border-radius: 14px; }
+  .stats strong { display: block; font-size: 24px; }
+  .stats span, header { color: #85847e; font-size: 13px; }
+  article { padding: 18px 20px; margin-bottom: 12px; background: #fff; border: 1px solid #e6e5df; border-radius: 14px; }
+  article.failed { opacity: 0.7; }
+  header { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  .tag { color: #b42318; font-weight: 600; }
+  .q { margin: 8px 0 0; font-size: 17px; font-weight: 500; }
+  details { margin-top: 10px; color: #4b4b47; }
+  summary { cursor: pointer; color: #1d7a4c; font-size: 14px; }
+  .more { display: inline-block; margin-top: 16px; color: #1d7a4c; }
+</style></head><body><main>
+  <h1>AI chat log</h1>
+  <div class="stats">
+    <div><strong>${lastDay.length}</strong><span>questions in the last 24 hours</span></div>
+    <div><strong>${sessions.size}</strong><span>visitors asking in the last 24 hours</span></div>
+    <div><strong>${records.length}</strong><span>questions on this page</span></div>
+  </div>
+  ${rows || "<p>No questions yet.</p>"}
+  ${more}
+</main></body></html>`;
+  return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    if (request.method === "GET" && (url.pathname === "/admin" || url.pathname === "/admin/")) {
+      return handleAdmin(request, env);
+    }
     
     // Handle CORS preflight
     if (request.method === "OPTIONS") {
@@ -293,6 +370,14 @@ export default {
       return new Response("Method not allowed", { status: 405 });
     }
 
+    // Only answer requests made from my own sites, not scripts calling the Worker directly.
+    if (!isAllowedOrigin(request.headers.get("Origin"))) {
+      return new Response(JSON.stringify({ error: "Forbidden" }), {
+        status: 403,
+        headers: { "Content-Type": "application/json", ...corsHeaders(env) },
+      });
+    }
+
     try {
       // Route based on path
       if (url.pathname === "/contact" || url.pathname === "/contact/") {
@@ -300,7 +385,7 @@ export default {
       }
       
       // Default: handle chat
-      return handleChat(request, env);
+      return handleChat(request, env, ctx);
     } catch (error) {
       console.error("Worker error:", error);
       return new Response(JSON.stringify({ error: "Internal server error" }), {
